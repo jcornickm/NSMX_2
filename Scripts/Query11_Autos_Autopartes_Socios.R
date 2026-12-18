@@ -2,7 +2,10 @@
 # Importaciones de EUA de autos (HS 8703) y autopartes (HS 8708) provenientes de
 # México, Japón, Corea del Sur y Alemania (proxy de la UE: el agregado de la UE
 # cambia de composición con el Brexit), mensual desde 2010, todos los niveles del
-# SA bajo cada partida (HS4, HS6, HS10).
+# SA bajo cada partida (HS4, HS6, HS10) en la descarga cruda; imp_autos_socios.rds
+# llega solo hasta HS6 (decisión del 2026-12-18: se trabaja hasta HS6; el HS10 de
+# Japón, Corea y Alemania queda en raw_df_autos_socios.rds y el de México en
+# df10_mex_vnm_twn.rds).
 # Fuente: US Census Bureau — International Trade API
 #
 # MÉXICO no se descarga aquí: se deriva de RDS/raw_df_mex_vnm_twn.rds (fuente
@@ -202,6 +205,7 @@ imp_autos_socios <- bind_rows(
     Val_mes  = GEN_VAL_MO,
     Val_acum = GEN_VAL_YR
   ) |>
+  filter(nivel != "HS10") |>   # se trabaja hasta HS6; ver nota en el encabezado
   select(Pais, fecha, partida, nivel, cod, Desc_api = I_COMMODITY_LDESC, Val_mes, Val_acum) |>
   arrange(Pais, partida, nivel, cod, fecha)
 
@@ -231,7 +235,7 @@ meta_query11 <- list(
   url            = "https://api.census.gov/data/timeseries/intltrade/imports/hs",
   fecha_descarga = Sys.time(),
   países         = "Japón (5880), Corea del Sur (5800), Alemania (4280); México derivado de raw_df_mex_vnm_twn.rds (Query02)",
-  partidas       = "8703 (autos) y 8708 (autopartes), con todas sus subpartidas (HS6, HS10)",
+  partidas       = "8703 (autos) y 8708 (autopartes), con sus subpartidas HS6 (el HS10 se descarga, pero imp_autos_socios lo descarta)",
   período        = paste(format(min(imp_autos_socios$fecha)), "a", format(max(imp_autos_socios$fecha))),
   solape_desde   = if (!is.null(desde)) format(desde) else NA_character_,
   ultimo_mes     = ultimo_mes,
@@ -244,6 +248,7 @@ meta_query11 <- list(
     "Val_mes y Val_acum: importaciones generales (GEN_VAL_MO / GEN_VAL_YR), dólares corrientes.",
     "Alemania como proxy de la UE: el agregado de Census cambia de composición tras el Brexit.",
     "Sin cantidades (QTY) por ahora, para mantener simetría con los datos de México.",
+    "imp_autos_socios llega hasta HS6; el HS10 de Japón, Corea y Alemania queda en raw_df_autos_socios.rds.",
     "El último año es parcial — no comparar contra años completos sin comparar los mismos meses."
   )
 )

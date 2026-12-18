@@ -13,7 +13,7 @@
 #
 # ACTUALIZACIÓN INCREMENTAL: no se vuelve a bajar toda la historia. Se descarga
 # desde ANIO_SOLAPE hasta el último mes disponible (Census revisa los años
-# recientes) y se reemplaza ese tramo en RDS/raw_df_mex_vnm_twn.rds; lo anterior
+# recientes) y se reemplaza ese tramo en RDS/df10_mex_vnm_twn.rds; lo anterior
 # no se toca. Cada país-año descargado queda en RDS/raw/raw_hs_<CTY>_<año>.rds
 # (si una descarga se cae, lo ya bajado no se pierde). Para regenerar solo los
 # derivados sin llamar al API: DESCARGAR <- FALSE.
@@ -22,8 +22,16 @@
 # de manera independiente para cada país, sus partidas más relevantes, y luego
 # intersectar esas listas con las de México (partidas "en competencia").
 #
-# Entradas:  RDS/raw_df_mex_vnm_twn.rds (versión actual), API de Census
-# Salidas:   RDS/raw_df_mex_vnm_twn.rds, RDS/imp_competidores_hs4.rds,
+# DOS ARCHIVOS CRUDOS (desde 2026-12-18): df10_mex_vnm_twn.rds guarda todo lo que
+# devuelve el API (hasta HS10) y no viaja a git (.gitignore). raw_df_mex_vnm_twn.rds es
+# su derivado hasta HS6 (total, HS2, HS4, HS6), con el nombre de siempre para que
+# Prep01, Prep02 y Query11 no cambien; ese es el que va a git. El derivado se escribe
+# siempre, también con DESCARGAR <- FALSE (basta correr el script así para regenerarlo).
+#
+# Entradas:  RDS/df10_mex_vnm_twn.rds (versión actual, todos los niveles), API de Census
+# Salidas:   RDS/df10_mex_vnm_twn.rds (todos los niveles; en .gitignore),
+#            RDS/raw_df_mex_vnm_twn.rds (derivado: total, HS2, HS4 y HS6),
+#            RDS/imp_competidores_hs4.rds,
 #            RDS/meta_query02.rds, RDS/revision_q02.rds (qué cambió)
 
 #   NOTAS SOBRE EL API                                                      ####
@@ -46,7 +54,7 @@ source(here("Scripts", "funciones_datos.R"))  # census_*(), actualizar_rds()
 
 #  Sección 1. Parámetros                                                    ####
 
-DESCARGAR      <- TRUE    # FALSE: no llama al API; solo regenera los derivados
+DESCARGAR      <- TRUE   # FALSE: no llama al API; solo regenera los derivados
 ANIO_SOLAPE    <- 2023L   # primer año que se vuelve a descargar
 VIGENCIA_HORAS <- 12      # un archivo raw más viejo que esto se vuelve a descargar
 
@@ -63,8 +71,9 @@ capitulos_es <- hs_tablas()$capitulos |> tibble::as_tibble()   # Capítulo, Secc
 
 #  Sección 2. Datos crudos: actualización con solape                       ####
 
-ruta_raw <- here("RDS", "raw_df_mex_vnm_twn.rds")
-raw_df   <- readRDS(ruta_raw)
+ruta_df10 <- here("RDS", "df10_mex_vnm_twn.rds")   # todos los niveles (hasta HS10); en .gitignore
+ruta_raw  <- here("RDS", "raw_df_mex_vnm_twn.rds")  # derivado hasta HS6; lo leen Prep01, Prep02 y Query11
+raw_df    <- readRDS(ruta_df10)
 if (!"fecha" %in% names(raw_df))
   raw_df <- raw_df |> mutate(fecha = as.Date(paste0(time, "-01")))
 message("Datos crudos actuales: ", nrow(raw_df), " filas, hasta ", format(max(raw_df$fecha)))
@@ -110,13 +119,28 @@ if (DESCARGAR) {
   stopifnot("Los países terminan en meses distintos" = n_distinct(ult_por_pais$ultimo) == 1)
 
   tryCatch({
-    saveRDS(raw_df, ruta_raw)
+    saveRDS(raw_df, ruta_df10)
     saveRDS(list(revision = revision_q02, fecha = Sys.time()), here("RDS", "revision_q02.rds"))
-    message("✔  raw_df_mex_vnm_twn.rds y revision_q02.rds guardados.")
+    message("✔  df10_mex_vnm_twn.rds y revision_q02.rds guardados.")
   }, error = function(e) message("✗  ERROR guardando los datos crudos: ", conditionMessage(e)))
 } else {
   message("\n=== DESCARGAR = FALSE: se usan los datos crudos ya guardados (sin llamar al API) ===")
 }
+
+#  Archivo derivado hasta HS6 (se escribe siempre, también con DESCARGAR <- FALSE) ####
+
+cat("\nCaracteres de I_COMMODITY (1 = total, 2 = HS2, 4 = HS4, 6 = HS6, 10 = HS10):\n")
+print(table(nchar(as.character(raw_df$I_COMMODITY))))
+
+raw_hs6 <- raw_df |> filter(nchar(as.character(I_COMMODITY)) <= 6)
+cat("Filas df10:", nrow(raw_df), "| filas hasta HS6:", nrow(raw_hs6),
+    sprintf("(%.1f%%)", 100 * nrow(raw_hs6) / nrow(raw_df)), "\n")
+
+tryCatch({
+  saveRDS(raw_hs6, ruta_raw)
+  message("✔  raw_df_mex_vnm_twn.rds (hasta HS6) guardado. Filas: ", nrow(raw_hs6))
+}, error = function(e) message("✗  ERROR guardando raw_df_mex_vnm_twn.rds: ", conditionMessage(e)))
+rm(raw_hs6)
 
 cat("Filas en raw_df:", nrow(raw_df), "\n")
 cat("\nFilas por país:\n")
@@ -204,7 +228,8 @@ meta_query02 <- list(
   capítulos           = "Todos (sin restringir) — el filtro a capítulos/partidas de interés se hace en un script posterior",
   nivel               = "Partida (HS4) — filtrado por nchar(I_COMMODITY) == 4",
   archivos            = list(
-    raw_df_mex_vnm_twn   = "Descarga cruda, los tres países, todos los niveles HS mezclados",
+    df10_mex_vnm_twn     = "Descarga cruda, los tres países, todos los niveles HS mezclados (hasta HS10); fuera de git",
+    raw_df_mex_vnm_twn   = "Derivado de df10_mex_vnm_twn: total, HS2, HS4 y HS6 (sin HS10); lo leen Prep01, Prep02 y Query11",
     imp_competidores_hs4 = "Partidas (HS4), los tres países, todos los capítulos"
   ),
   notas               = paste(
