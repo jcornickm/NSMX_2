@@ -11,5 +11,6 @@
 .quarto
 
 RDS/p_immex_mapas.rds
+RDS/df10_mex_vnm_twn.rds
 RDS/Por_eliminar/
 Excel/Por_eliminar/
