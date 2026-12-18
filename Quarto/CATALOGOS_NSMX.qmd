@@ -38,6 +38,7 @@ Este documento describe todo lo que hay en el repositorio NSMX **que alimenta lo
 |:-----------|:---------------------------------------------------------------|
 | Vigente | Lo produce un script actual y lo usa (o puede usar) un documento. |
 | Intermedio | Lo produce y lo consume el pipeline; ningún qmd lo carga directamente. |
+| Transitorio | Lo crea un Query al descargar (caché por año en `RDS/raw/`, registros `revision_*.rds`); se borró el 18-dic-2026 y se vuelve a crear en la próxima actualización. Los datos viven en los RDS integrados. |
 | Heredado | Ya no lo escribe ningún script actual; sigue en disco. Candidato a archivar. |
 | Sin productor | Está en disco pero no se encontró ningún script que lo cree. |
 | Obsoleto | Reemplazado por otro archivo; no debe usarse. |
@@ -48,7 +49,7 @@ Este documento describe todo lo que hay en el repositorio NSMX **que alimenta lo
 | Carpeta | Contenido |
 |:-----------------|:---------------------------------------------------------------|
 | `Scripts/` | `QueryNN_*` (traen datos de fuera), `PrepNN_*` (derivan datos locales), `Explora_*` (exploratorios, fuera del pipeline), `funciones*.R` (ayudantes) y `build_hs_dictionary.R`. |
-| `RDS/` | Todos los datos intermedios y finales. Es un caché: se puede regenerar con los scripts. `RDS/raw/` guarda cada descarga de API por año. `RDS/Por_eliminar/` y `Excel/Por_eliminar/` contienen archivos sin lectores, apartados "por si las dudas". |
+| `RDS/` | Todos los datos intermedios y finales. Es un caché: se puede regenerar con los scripts. `RDS/raw/` guarda cada descarga de API por año (transitoria: se borró el 18-dic-2026 y cada Query la recrea al descargar). `RDS/Por_eliminar/` y `Excel/Por_eliminar/` contienen archivos sin lectores, apartados "por si las dudas". |
 | `Excel/` | Insumos descargados **a mano** (Excel y CSV) y tablas de referencia editables (`hs_nombres_cortos.csv`, `naladisa_2022.xlsx`). No se generan por código. |
 | `Quarto/` | Los capítulos (`.qmd`), `reference-doc.docx`, `references.bib` y este documento. |
 | `Plots/` | Figuras (`.png` y `.pdf`) guardadas por los chunks de figura de los qmd y por algunos scripts. |
@@ -80,11 +81,11 @@ Son los errores que más fácilmente se repetirían al volver al proyecto.
 2. **Los flujos de IED por origen, actividad y tipo son acumulados del año.** Columna `ied_acum_mdd`; el dato anual es `trim == 4`. Nunca sumar trimestres: inflaba las cifras de actividad unas 3.5 veces. En cambio, `ied_pib` e `ied_fbkf` traen el flujo *del trimestre* (`ied_mdd`) y su porcentaje trimestral no está anualizado.
 3. **El año en curso está incompleto.** No comparar un año parcial contra años completos; las tablas del Capítulo 3 comparan enero hasta el último mes disponible (columnas `val_ytd_*`).
 4. **Census devuelve agregados mezclados con países.** Filtrar `CTY_CODE >= 1000` y calcular totales de una consulta aparte; nunca sumando países.
-5. **Census revisa los años recientes.** Por eso los Query descargan desde un año de solape (2023) y reportan qué cambió (`revision_q1.rds`, `revision_q02.rds`).
+5. **Census revisa los años recientes.** Por eso los Query descargan desde un año de solape (2023) y reportan qué cambió (`revision_q1.rds`, `revision_q02.rds`; transitorios, ver trampa 9).
 6. **`Val_mes_sa` cambia en toda la historia** cada vez que se agregan datos, porque X-13 se reestima sobre la serie completa.
 7. **ETEF: las celdas "C" (confidenciales) pasan a NA.** Los totales estatales armados con el Excel por subsector subestiman. Los denominadores correctos son los de `xmex_total_ef.rds` (BIE).
 8. **IMMEX: totales por suma.** `CVE_ENT = "TOT"` es la suma de los 17 estados; `"ZLF"` es la Zona Libre de la Frontera Norte (construida); Baja California se arma sumando municipios. No sumar `TOT` con `ZLF`.
-9. **`raw_hs_*_2026.rds` y `raw_hs_*_2026_ene_jul.rds` coexisten** en `RDS/raw/`: el segundo es la descarga anterior (2026 parcial a julio); el primero, la actual.
+9. **`RDS/raw/` y los `revision_*.rds` son transitorios.** Se borraron el 18-dic-2026 (los datos viven en los RDS integrados, que no los necesitan) y cada Query los vuelve a crear al descargar. Un archivo de `raw/` solo se reutiliza si tiene menos de 12 horas (`VIGENCIA_HORAS`).
 10. **WDI** devuelve "Viet Nam" en dos palabras; unir por `iso2c`, no por nombre.
 
 ## Fuentes y accesos
@@ -137,8 +138,8 @@ En las tablas, "Lo leen" lista los consumidores encontrados en `Scripts/` y en l
 | `imp_por_pais.rds` (29 KB) | Mensual: Total, Top 20 países y "Resto". Columnas `fecha, CTY_CODE, País, rank, Imp_mes, Imp_total, grupo`. El Top 20 es una lista fija (definida en Query01 por valor desde 2024); el script avisa si con datos nuevos cambiaría. | Query01 | Prep04; C2 (`load-imp-pais`) | Vigente |
 | `imp_por_pais_all.rds` (230 KB) | Mensual, todos los códigos de país (unos 235); `País` y `rank` solo para el Top 20. | Query01 | Query01 (su versión previa); Prep01 (verificación del total) | Intermedio |
 | `meta_imp_por_pais.rds` | Procedencia de los dos anteriores. | Query01 | — | Vigente |
-| `revision_q1.rds` | Qué cambió, por año, entre la descarga anterior y la nueva (totales y por país). | Query01 | — | Intermedio |
-| `raw/q1_total_AAAA.rds`, `raw/q1_pais_AAAA.rds` | Caché por año (2023 en adelante) de las dos descargas. | Query01 | Query01 | Intermedio |
+| `revision_q1.rds` | Qué cambió, por año, entre la descarga anterior y la nueva (totales y por país). | Query01 | — | Transitorio |
+| `raw/q1_total_AAAA.rds`, `raw/q1_pais_AAAA.rds` | Caché por año (2023 en adelante) de las dos descargas. | Query01 | Query01 | Transitorio |
 | `impPais_Perc.rds` (6 KB) | Importación anual ajustada estacionalmente y participación por país, año completo. Columnas `año, País, rank, Imp_anual, share`. | Prep04 | C2 (`origAnualPerc`) | Vigente |
 
 ### Fuente maestra de Census: México, Vietnam y Taiwán (Query02)
@@ -148,8 +149,8 @@ En las tablas, "Lo leen" lista los consumidores encontrados en `Scripts/` y en l
 | `raw_df_mex_vnm_twn.rds` (38 MB) | Descarga cruda mensual desde 2010, los tres países, **todos los niveles del SA mezclados** (total, HS2, HS4, HS6, HS10). Columnas `time, I_COMMODITY, I_COMMODITY_LDESC, GEN_VAL_MO, GEN_VAL_YR, CTY_CODE_dl, Pais, fecha`. De aquí se derivan todos los datos de comercio por partida. | Query02 | Prep01, Prep02; Explora_Top_Partidas_Periodos | Vigente |
 | `imp_competidores_hs4.rds` (19.6 MB) | Solo partidas (HS4), los tres países, todos los capítulos, con etiquetas de Sección y Capítulo. | Query02 | Prep03; Explora_Top_Partidas_Competidores | Intermedio |
 | `meta_query02.rds` | Procedencia de la fuente maestra. | Query02 | — | Vigente |
-| `revision_q02.rds` | Cambios por año entre descargas. | Query02 | — | Intermedio |
-| `raw/raw_hs_<CTY>_<año>.rds` | Caché por país (2010, 5520, 5830) y año, 2010 a 2026. Ver trampa 9. | Query02 | Query02 | Intermedio |
+| `revision_q02.rds` | Cambios por año entre descargas. | Query02 | — | Transitorio |
+| `raw/raw_hs_<CTY>_<año>.rds` | Caché por país (2010, 5520, 5830) y año, 2010 a 2026. Ver trampa 9. | Query02 | Query02 | Transitorio |
 | `raw_df.rds` (45 MB), `USallImpMex.rds` (66 MB) | Descargas viejas de México (todos los niveles). **Ningún script actual las escribe y no se encontró código que las lea.** Movidos a `RDS/Por_eliminar/`. | script anterior | — | Por eliminar |
 | `raw/raw_hs6_2010.rds … 2025.rds` | Caché por año de esa descarga vieja de México. Movidos a `RDS/Por_eliminar/raw/`. | script anterior | — | Por eliminar |
 
@@ -160,11 +161,11 @@ En las tablas, "Lo leen" lista los consumidores encontrados en `Scripts/` y en l
 | `raw_df_autos_socios.rds` | Descarga cruda mensual desde 2010 de las partidas 8703 y 8708 con todas sus subpartidas (HS4, HS6, HS10) para Japón, Corea del Sur y Alemania; **no incluye México**. Mismas columnas que `raw_df_mex_vnm_twn.rds`. | Query11 | Query11 | Intermedio |
 | `imp_autos_socios.rds` | Los cuatro países, limpio. Columnas `Pais, fecha, partida, nivel, cod, Desc_api, Val_mes, Val_acum`; `nivel` = HS4, HS6 o HS10. México se deriva de `raw_df_mex_vnm_twn.rds`. Alemania es la aproximación de la UE. | Query11 | C3 (chunk `save-fig-ImpEUA-autos-autopartes`) | Vigente |
 | `imp_autos_mundo.rds` | Total mundial (fila `CTY_CODE == "-"` del API) de 8703 y 8708, solo HS4, 2010 a último mes. Columnas `fecha, partida, Val_mes, Val_acum`. Sirve para calcular Resto = Mundo − México − Japón − Corea del Sur − Alemania. | Query11 (Sección 2b) | C3 (chunk `save-fig-ImpEUA-treemaps-autos-autopartes`) | Vigente |
-| `revision_q11_mundo.rds` | Revisiones del total mundial entre descargas (`NULL` en la primera). | Query11 | — | Intermedio |
-| `raw/raw_autos_mundo_<partida>_<año>.rds` | Caché de la descarga sin filtro de país (todos los países y agregados) para 8703 y 8708. | Query11 | Query11 | Intermedio |
+| `revision_q11_mundo.rds` | Revisiones del total mundial entre descargas (`NULL` en la primera). | Query11 | — | Transitorio |
+| `raw/raw_autos_mundo_<partida>_<año>.rds` | Caché de la descarga sin filtro de país (todos los países y agregados) para 8703 y 8708. | Query11 | Query11 | Transitorio |
 | `meta_query11.rds` | Procedencia. | Query11 | — | Vigente |
-| `revision_q11.rds` | Cambios por año entre descargas (`NULL` en la primera descarga completa). | Query11 | — | Intermedio |
-| `raw/raw_autos_<CTY>_<partida>_<año>.rds` | Caché por país (5880, 5800, 4280), partida (8703, 8708) y año. | Query11 | Query11 | Intermedio |
+| `revision_q11.rds` | Cambios por año entre descargas (`NULL` en la primera descarga completa). | Query11 | — | Transitorio |
+| `raw/raw_autos_<CTY>_<partida>_<año>.rds` | Caché por país (5880, 5800, 4280), partida (8703, 8708) y año. | Query11 | Query11 | Transitorio |
 
 ### Importaciones de EUA desde México, por Sección, Capítulo y Partida (Prep01, Prep02, Prep04, Prep05)
 
