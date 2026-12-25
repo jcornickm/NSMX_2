@@ -1,58 +1,111 @@
 # =============================================================================
-# Query10_NS_MentionsMX.R — Menciones de nearshoring en medios (Media Cloud)
-# Fuente: Media Cloud (search.mediacloud.org), datos diarios desde 2018-01-01
-# Búsqueda (igual para ambos países): "nearshoring OR reshoring" (nombre de la
-#   búsqueda en la UI; en la URL, q = nearshoring,reshoring), plataforma
-#   onlinenews-mediacloud, desde 2018-01-01. Solo cambia la colección:
-#
-#   México (cs = 34412427, Mexico - National), descarga 22-oct-2026, a 2026-10-21:
-#   search.mediacloud.org/search?q=nearshoring%252Creshoring&nq=&start=01-01-2018&end=10-21-2026&p=onlinenews-mediacloud&ss=&cs=34412427&any=any&name=nearshoring%20OR%20reshoring&edit=false
-#
-#   EUA (cs = 34412234), descarga 24-oct-2026, a 2026-10-23:
-#   search.mediacloud.org/search?q=nearshoring%252Creshoring&nq=&start=01-01-2018&end=10-23-2026&p=onlinenews-mediacloud&ss=&cs=34412234&any=any&name=nearshoring%20OR%20reshoring&edit=false
-#
-# CSV manuales (el CSV no guarda la consulta; queda documentada aquí).
-#   Misma colección de México que el bloque Media Cloud-API de Query05, pero la
-#   consulta de Query05 es solo "nearshoring" (aquí se suma "reshoring").
+# Query10_NS_MentionsMX.R — Menciones de "nearshoring" en medios (Media Cloud)
+# Fuente: API de Media Cloud (search.mediacloud.org), conteos diarios
+# Búsqueda (igual para ambos países): "nearshoring"
+# Colecciones: México - National (34412427) y EUA - National (34412234)
+# Requiere MEDIACLOUD_API_KEY en .Renviron
 #
 # Salidas (RDS en formato largo, una columna `pais` = "México" / "EUA"):
 #   RDS/media_cloud_diario.rds  : pais, date, count, total_count, ratio
 #   RDS/media_cloud_mensual.rds : pais, anio_mes, menciones, total_dias,
 #                                 ratio_mensual, mm3 (media móvil 3 meses)
 #   RDS/meta_media_cloud.rds    : una fila por país
-# Figuras: ya no se generan aquí; ver el chunk `save-fig-media-cloud` al inicio
-#   de la Introducción de Quarto/C2_Revised_October_2026_v2.qmd (PNG/PDF en Plots/).
+# Figuras: chunk `save-fig-media-cloud` de
+#   Quarto/C2_C3 Nearshoring en los datos.qmd
 # =============================================================================
 
-pacman::p_load(tidyverse, here, lubridate, zoo, scales)
+reticulate::py_require("mediacloud")
+pacman::p_load(tidyverse, here, lubridate, zoo, reticulate)
 
-# Último mes COMPLETO que se usa en series mensuales y figuras.
-# (oct-2026 es parcial; sept-2026 es el último mes completo a las descargas de oct-2026.)
-ULTIMO_MES <- as.Date("2026-09-01")
+mc_key <- Sys.getenv("MEDIACLOUD_API_KEY")
+stopifnot("MEDIACLOUD_API_KEY no encontrado" = nchar(mc_key) > 0)
+mc_search <- import("mediacloud.api")$SearchApi(mc_key)
 
-# -----------------------------------------------------------------------------
-# 1. Lectura y limpieza (ambos países, mismo procesamiento)
-# -----------------------------------------------------------------------------
+CONSULTA <- "nearshoring"
+INICIO   <- as.Date("2017-01-01")   # incluye el inicio del primer gobierno Trump
+# Último mes COMPLETO (el mes en curso es parcial y queda fuera)
+ULTIMO_MES <- floor_date(Sys.Date(), "month") %m-% months(1)
+FIN        <- ceiling_date(ULTIMO_MES, "month") - days(1)
 
-cols_mc <- cols(
-  date        = col_date(format = "%Y-%m-%d"),
-  count       = col_integer(),
-  total_count = col_integer(),
-  ratio       = col_double()
+colecciones <- tribble(
+  ~pais,    ~coleccion,
+  "México", 34412427L,
+  "EUA",    34412234L
 )
 
-fuentes <- tribble(
-  ~pais,    ~sufijo, ~archivo,                                     ~coleccion, ~descargado,
-  "México", "mex",   "mc-onlinenews-mediacloud-october2026.csv",   34412427,   "2026-10-22",
-  "EUA",    "usa",   "mc-onlinenews-mediacloud_USA.csv",           34412234,   "2026-10-24"
-)
+# -----------------------------------------------------------------------------
+# 1. Descarga: conteos diarios, un año por llamada
+# -----------------------------------------------------------------------------
 
-media_cloud_diario <- map2(fuentes$pais, fuentes$archivo,
-                           \(p, f) read_csv(here::here("Excel", f), col_types = cols_mc) |>
-                             mutate(pais = p, .before = 1)) |>
-  list_rbind()
+# Reintenta ante errores (límite de la API, red); si falla 3 veces, se detiene:
+# es preferible a guardar una serie con huecos.
+# Cada país-año se guarda en RDS/raw/ apenas llega: si la corrida se interrumpe,
+# al relanzar se retoma. El caché vale VIGENCIA_DIAS; después se vuelve a bajar
+# todo, para recoger las revisiones del índice de Media Cloud.
+VIGENCIA_DIAS <- 7
+dir.create(here::here("RDS", "raw"), showWarnings = FALSE, recursive = TRUE)
 
-# Verificaciones básicas por país
+bajar_anio <- function(pais, coleccion, anio, intentos = 3) {
+  ini <- max(INICIO, make_date(anio, 1, 1))
+  fin <- min(FIN,    make_date(anio, 12, 31))
+
+  cache <- here::here("RDS", "raw",
+                      paste0("mc_", CONSULTA, "_", coleccion, "_", anio, ".rds"))
+  if (file.exists(cache) &&
+      difftime(Sys.time(), file.mtime(cache), units = "days") < VIGENCIA_DIAS) {
+    previo <- readRDS(cache)
+    if (nrow(previo) > 0 && max(previo$date) >= fin) {
+      message("• ", pais, " ", anio, ": desde caché")
+      return(previo)
+    }
+  }
+
+  for (i in seq_len(intentos)) {
+    res <- tryCatch(
+      mc_search$story_count_over_time(
+        query          = CONSULTA,
+        start_date     = ini,
+        end_date       = fin,
+        collection_ids = list(coleccion)
+      ),
+      error = function(e) {
+        message("  Error (", pais, " ", anio, ", intento ", i, "): ",
+                conditionMessage(e))
+        NULL
+      }
+    )
+    if (!is.null(res)) break
+    Sys.sleep(30)
+  }
+  if (is.null(res)) stop("No se pudo bajar ", pais, " ", anio)
+
+  message("✓ ", pais, " ", anio, ": ", length(res), " días")
+  Sys.sleep(1)
+
+  datos <- map(res, \(x) tibble(
+    pais        = pais,
+    date        = as.Date(substr(as.character(x$date), 1, 10)),
+    count       = as.integer(x$count),
+    total_count = as.integer(x$total_count),
+    ratio       = as.numeric(x$ratio)
+  )) |>
+    list_rbind()
+
+  saveRDS(datos, cache)
+  datos
+}
+
+llamadas <- expand_grid(colecciones, anio = year(INICIO):year(FIN))
+
+media_cloud_diario <- pmap(list(llamadas$pais, llamadas$coleccion, llamadas$anio),
+                           bajar_anio) |>
+  list_rbind() |>
+  arrange(pais, date)
+
+# -----------------------------------------------------------------------------
+# 2. Verificaciones
+# -----------------------------------------------------------------------------
+
 verif <- media_cloud_diario |>
   group_by(pais) |>
   summarise(
@@ -60,93 +113,60 @@ verif <- media_cloud_diario |>
     desde      = min(date),
     hasta      = max(date),
     duplicadas = sum(duplicated(date)),
-    faltantes  = length(setdiff(seq(min(date), max(date), by = "day"), date)),
+    faltantes  = length(setdiff(seq(INICIO, FIN, by = "day"), date)),
     n_na       = sum(is.na(count) | is.na(total_count)),
     .groups = "drop"
   )
-message("Verificación de los CSV:")
+message("Verificación:")
 print(verif)
+stopifnot("Hay fechas duplicadas" = all(verif$duplicadas == 0),
+          "Hay conteos NA"        = all(verif$n_na == 0))
 
-# Control de revisiones (solo México): traslape fecha por fecha contra la
-# descarga previa (junio-2026, búsqueda "nearshoring Mexico"; se conserva solo para esto)
-ruta_csv_prev    <- here::here("Excel", "mc-onlinenews-mediacloud-20260611141803-counts.csv")
-media_cloud_prev <- read_csv(ruta_csv_prev, col_types = cols_mc)
-
-rev <- inner_join(media_cloud_prev,
-                  filter(media_cloud_diario, pais == "México") |> select(-pais),
-                  by = "date", suffix = c("_prev", "_new")) |>
-  mutate(d_count = count_new - count_prev,
-         d_total = total_count_new - total_count_prev)
-
-message("Traslape con descarga previa (México): ", nrow(rev), " días (",
-        min(rev$date), " a ", max(rev$date), ")")
-message("Días con 'count' revisado: ", sum(rev$d_count != 0, na.rm = TRUE),
-        " | con 'total_count' revisado: ", sum(rev$d_total != 0, na.rm = TRUE))
-
-rev_mes <- rev |>
-  mutate(anio_mes = floor_date(date, "month")) |>
-  group_by(anio_mes) |>
-  summarise(menc_prev = sum(count_prev), menc_new = sum(count_new),
-            d_menc = menc_new - menc_prev,
-            tot_prev = sum(total_count_prev), tot_new = sum(total_count_new),
-            d_tot = tot_new - tot_prev, .groups = "drop") |>
-  filter(d_menc != 0 | d_tot != 0)
-
-if (nrow(rev_mes) > 0) {
-  message("Meses con revisiones (traslape con la descarga previa):")
-  print(rev_mes, n = 30)
-} else message("Sin revisiones en el traslape.")
-
-# Metadatos (una fila por país)
-meta_media_cloud <- fuentes |>
-  left_join(verif, by = "pais") |>
-  transmute(
-    pais,
-    descripcion = "Menciones diarias de 'nearshoring OR reshoring' en medios online (Media Cloud)",
-    fuente      = paste0("Media Cloud Online News Archive (colección ", coleccion, ")"),
-    archivo     = paste0("Excel/", archivo),
-    fecha_inicio = desde,
-    fecha_fin    = hasta,
-    n_filas      = n_dias,
-    descargado,
-    ultimo_mes_completo = ULTIMO_MES,
-    nota = "diario completo (incluye oct-2026 parcial); mensual y figuras cortan en ultimo_mes_completo"
-  )
+# Cobertura por año: un total_count muy bajo (p. ej. en 2017) indica que los
+# ceros de menciones no son comparables con los años siguientes
+message("Cobertura anual:")
+media_cloud_diario |>
+  group_by(pais, anio = year(date)) |>
+  summarise(menciones = sum(count), articulos = sum(total_count),
+            dias = n(), .groups = "drop") |>
+  print(n = Inf)
 
 # -----------------------------------------------------------------------------
-# 2. Agregación mensual (base para las gráficas)
+# 3. Agregación mensual y metadatos
 # -----------------------------------------------------------------------------
 
 media_cloud_mensual <- media_cloud_diario |>
   mutate(anio_mes = floor_date(date, "month")) |>
-  filter(anio_mes <= ULTIMO_MES) |>          # excluye meses parciales
   group_by(pais, anio_mes) |>
   summarise(
-    menciones  = sum(count,       na.rm = TRUE),
-    total_dias = sum(total_count, na.rm = TRUE),
+    menciones  = sum(count),
+    total_dias = sum(total_count),
     .groups    = "drop"
   ) |>
   arrange(pais, anio_mes) |>
-  # Ratio mensual: menciones sobre total de artículos indexados ese mes
   mutate(ratio_mensual = menciones / total_dias) |>
-  # Media móvil de 3 meses sobre el conteo mensual, por país
   group_by(pais) |>
   mutate(mm3 = rollmean(menciones, k = 3, fill = NA, align = "right")) |>
   ungroup()
 
-# Guardar
+meta_media_cloud <- colecciones |>
+  left_join(verif, by = "pais") |>
+  transmute(
+    pais,
+    descripcion = paste0("Menciones diarias de '", CONSULTA,
+                         "' en medios en línea (Media Cloud)"),
+    fuente      = paste0("Media Cloud Online News Archive, API (colección ",
+                         coleccion, ")"),
+    fecha_inicio = desde,
+    fecha_fin    = hasta,
+    n_filas      = n_dias,
+    descargado   = as.character(Sys.Date()),
+    ultimo_mes_completo = ULTIMO_MES
+  )
+
 tryCatch({
   saveRDS(media_cloud_diario,  here::here("RDS", "media_cloud_diario.rds"))
   saveRDS(media_cloud_mensual, here::here("RDS", "media_cloud_mensual.rds"))
   saveRDS(meta_media_cloud,    here::here("RDS", "meta_media_cloud.rds"))
   message("✓ media_cloud_diario.rds, media_cloud_mensual.rds y meta_media_cloud.rds guardados.")
 }, error = function(e) message("✗ Error al guardar: ", e$message))
-
-# -----------------------------------------------------------------------------
-# Las figuras (conteo mensual + media móvil de 3 meses, ventanas _2024 y completa)
-# ya no se generan aquí: el código está en el chunk `save-fig-media-cloud`, al
-# inicio de la Introducción de Quarto/C2_Revised_October_2026_v2.qmd, y lee
-# RDS/media_cloud_mensual.rds.
-# -----------------------------------------------------------------------------
-
-message("✓ Query10 completado: RDS de Media Cloud guardados en RDS/.")

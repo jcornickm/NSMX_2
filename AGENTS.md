@@ -101,7 +101,7 @@ Eres asistente de R dentro de RStudio (Posit Assistant). Trabajas con Jorge, eco
 - Doble formato en `here::here("Plots", ...)`: PDF con `cairo_pdf` (diseñador/Word) y PNG a 150 dpi (Quarto). Dimensiones típicas: `width = 10, height = 5`; `ggsave()` es la única fuente de verdad.
 - Si el archivo existe, bórralo antes de escribir (Windows lo bloquea si está abierto en un visor o en el panel de RStudio); si no se puede, avisa con el nombre del archivo en vez del críptico "agg could not write...". Ese helper (`guardar_fig`) hoy está definido dentro del chunk, no en `funciones.R`.
 - No uses `fig-width`/`fig-height` en los chunks; usa `out.width: "100%"`.
-- Figuras de C2 recortadas a 2024: sufijo `_2024`; las de C3 (datos completos) sin sufijo. México y EUA con nombres simétricos (`_mex`, `_usa`).
+- Las figuras con datos completos van sin sufijo (el sufijo `_2024` queda obsoleto conforme se convierte cada gráfico). México y EUA con nombres simétricos (`_mex`, `_usa`).
 - Ejes duales: `sec_axis()` presupone relación matemática entre series; para ejes independientes se usa el truco de superposición con `grid`/`gtable`.
 - Estimación (X-13, Bai-Perron) sobre la serie completa; se recorta solo al graficar.
 
@@ -140,7 +140,7 @@ Eres asistente de R dentro de RStudio (Posit Assistant). Trabajas con Jorge, eco
 
 ## 9. Períodos y fechas
 
-- C2 termina en diciembre de 2024 (`ANIO_FIN <- 2024L`, `FECHA_FIN <- as.Date("2024-12-31")` en `funciones.R`). C3 usa el último dato disponible de cada serie y NO usa esas constantes.
+- Regla (2026-12-25): los capítulos 2 y 3 se unifican (`Quarto/C2_C3 Nearshoring en los datos.qmd`). Los gráficos se regeneran hasta la última observación disponible; en barras divergentes, treemaps y similares se añaden o cambian los puntos de comparación. Se decide gráfico por gráfico. `ANIO_FIN`/`FECHA_FIN` (2024) siguen en `funciones.R` mientras queden gráficos sin convertir.
 - Períodos de comparación: "2010-2017" y "2018-2024", con crecimiento medido 2010→2017 y 2017→2024 (base 2017). El período 2010-2018 es un error viejo; si lo ves en código o captions, avisa.
 - TCAC (término preferido, no "CAGR"): se calcula sobre totales anuales de la serie ORIGINAL (no desestacionalizada), mientras la línea graficada sí es desestacionalizada. En C3 se comparan los mismos meses de cada año ancla (p. ej. ene-ago), no años completos.
 
@@ -154,7 +154,7 @@ Eres asistente de R dentro de RStudio (Posit Assistant). Trabajas con Jorge, eco
 - IMMEX: `CVE_ENT = "TOT"` es el nacional (suma los 17 estados sin doble conteo de ZLF); `"ZLF"` es el agregado de Zona Libre Frontera Norte (construido).
 - WDI devuelve "Viet Nam"; une por `iso2c`, no por nombre, y normaliza a "Vietnam" antes de usar `paleta_pais`.
 - BigQuery/GDELT: `DATE` es INT64 (sin comillas en el SQL), sin caracteres no ASCII en los strings. Los gráficos GDELT están obsoletos; solo se usan los de menciones de Query10 (Media Cloud, colección `34412427` México / `34412234` EUA; reticulate con `py_require("mediacloud")`).
-- Las series Media Cloud de Query05 (solo "nearshoring") y Query10 ("nearshoring OR reshoring") no son comparables.
+- Query10 (2026-12-25) baja Media Cloud por API, solo "nearshoring", México y EUA. Los CSV manuales quedan obsoletos.
 
 ## 11. Al cerrar una sesión
 

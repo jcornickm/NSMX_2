@@ -28,7 +28,7 @@ editor_options:
 
 Este documento describe todo lo que hay en el repositorio NSMX **que alimenta los capítulos del libro**: los datos guardados (Parte I) y los scripts que los producen (Parte II), con un mapa de qué depende de qué (Parte III). Está escrito para alguien que abre el repositorio sin recordar nada, incluido su autor dentro de un año.
 
-**Estado del inventario.** Los nombres de archivo, los tamaños y los productores y consumidores de cada objeto reflejan el repositorio al **24 de octubre de 2026**, después de haber corrido los siete Preps. Las dimensiones (filas × columnas) y los rangos de fechas de los archivos que se regeneraron en el último repull *no* se volvieron a abrir para este documento; donde aparecen, vienen de los scripts o del catálogo anterior (instantánea del 19 de octubre, ya eliminado; se conserva en el historial de Git). El Apéndice explica cómo regenerar ese inventario con un chunk de R.
+**Estado del inventario.** Los nombres de archivo, los tamaños y los productores y consumidores de cada objeto reflejan el repositorio al **24 de octubre de 2026**, después de haber corrido los siete Preps. Las dimensiones (filas × columnas) y los rangos de fechas de los archivos que se regeneraron en el último repull *no* se volvieron a abrir para este documento; donde aparecen, vienen de los scripts o del catálogo anterior (instantánea del 19 de octubre, ya eliminado; se conserva en el historial de Git). El Apéndice explica cómo regenerar ese inventario con un chunk de R. Las entradas de **Media Cloud (Query10)** se actualizaron el 25 de diciembre de 2026.
 
 **Qué NO cubre.** El contenido de los capítulos, la bibliografía y las notas de política arancelaria de `Productos intermedios/` (ver la sección de limitaciones en la Parte III).
 
@@ -101,7 +101,7 @@ Son los errores que más fácilmente se repetirían al volver al proyecto.
 | INEGI, ETEF por entidad y subsector | **Excel a mano** desde `inegi.org.mx/temas/exportacionesef/#tabulados` | Query07 | ninguna |
 | INEGI, IMMEX (segmento manufacturero, por municipio) | **CSV a mano**, uno por año, desde `inegi.org.mx/programas/immex/#datos_abiertos` | Query08 | ninguna |
 | Secretaría de Economía, IED | **Excel a mano** (tres archivos) | Query09 | ninguna |
-| Media Cloud, búsqueda web | **CSV a mano** ("share search" en `search.mediacloud.org`) | Query10 | ninguna |
+| Media Cloud, API (colecciones 34412427 y 34412234) | API vía Python (`reticulate::py_require("mediacloud")`) | Query10 | `MEDIACLOUD_API_KEY` |
 | NALADISA 2022 | Excel de referencia | `build_hs_dictionary.R` | ninguna |
 
 Todas las credenciales viven en `.Renviron` (nunca se versiona).
@@ -117,9 +117,9 @@ Son la **única copia** de la fuente para los RDS que de ellos se derivan; hay q
 | `IED_PIB_6.xlsx` | SE, IED/PIB, trimestral y anual. | Query09 |
 | `IED_FBKF_7.xlsx` | SE, IED/FBKF, trimestral y anual. | Query09 |
 | `IMMEX/immex_manu_ent_2007.csv … 2026.csv` | INEGI IMMEX manufacturero, un CSV por año (Query08 usa de 2010 en adelante). | Query08 |
-| `mc-onlinenews-mediacloud-october2026.csv` | Media Cloud, México (colección 34412427), búsqueda `nearshoring OR reshoring`, diario desde 2018-01-01. Descargado 22-oct-2026. | Query10 |
-| `mc-onlinenews-mediacloud_USA.csv` | Igual, EUA (colección 34412234). Descargado 24-oct-2026. | Query10 |
-| `mc-onlinenews-mediacloud-20260611141803-counts.csv` | Descarga previa ("nearshoring Mexico", junio 2026); se conserva solo para el control de revisiones de Query10. | Query10 |
+| `mc-onlinenews-mediacloud-october2026.csv` | Media Cloud, México (colección 34412427), búsqueda `nearshoring OR reshoring`, diario desde 2018-01-01. Descargado 22-oct-2026. Obsoleto: Query10 usa la API. | ninguno |
+| `mc-onlinenews-mediacloud_USA.csv` | Igual, EUA (colección 34412234). Descargado 24-oct-2026. Obsoleto. | ninguno |
+| `mc-onlinenews-mediacloud-20260611141803-counts.csv` | Descarga previa ("nearshoring Mexico", junio 2026); Obsoleto. | ninguno |
 | `naladisa_2022.xlsx` | Nomenclatura NALADISA 2022. | `build_hs_dictionary.R` |
 | `hs_nombres_cortos.csv` | Nombres cortos, de tabla y gráficos (ultracortos) del SA. **Editable a mano**, única fuente de esos nombres. | `build_hs_dictionary.R` |
 | `FBCF_INEGI_OUT_13.xlsx` | INEGI, Oferta y Utilización Trimestral (hoja *Tabulado*), recibido de un colega. | (conversión manual a `fbcf_inegi.rds`, sin script) |
@@ -249,10 +249,10 @@ En las tablas, "Lo leen" lista los consumidores encontrados en `Scripts/` y en l
 
 | Archivo | Contenido | Productor | Lo leen | Estado |
 |:-------------------------|:------------------------------------------------------|:--------|:------------|:-------|
-| `media_cloud_diario.rds` (58 KB) | Menciones diarias de "nearshoring OR reshoring", formato largo, `pais` = "México" o "EUA". Columnas `pais, date, count, total_count, ratio`. | Query10 | — | Vigente |
-| `media_cloud_mensual.rds` (3.6 KB) | Agregado mensual por país hasta el último mes completo (`menciones, total_dias, ratio_mensual, mm3`). Es la base de las figuras de Media Cloud. | Query10 | C2 (chunk `save-fig-media-cloud`) | Vigente |
-| `meta_media_cloud.rds` (0.5 KB) | Una fila por país: colección, archivo, fechas, descarga. | Query10 | — | Vigente |
-| `mediacloud_nearshoring_mx.rds` (1.8 KB) + `meta_mediacloud_nearshoring_mx.rds` | Conteo mensual de "nearshoring" (sin "reshoring") en la colección México vía API. **No comparable** con `media_cloud_*`. Movidos a `RDS/Por_eliminar/` (correr Query05 los vuelve a crear). | Query05 | — | Por eliminar |
+| `media_cloud_diario.rds` (58 KB) | Menciones diarias de "nearshoring" desde 2017-01-01, formato largo, `pais` = "México" o "EUA". Columnas `pais, date, count, total_count, ratio`. | Query10 | — | Vigente |
+| `media_cloud_mensual.rds` (3.6 KB) | Agregado mensual por país hasta el último mes completo (`menciones, total_dias, ratio_mensual, mm3`). Es la base de las figuras de Media Cloud. | Query10 | C2_C3 (chunk `save-fig-media-cloud`) | Vigente |
+| `meta_media_cloud.rds` (0.5 KB) | Una fila por país: colección, fechas, día de descarga, último mes completo. | Query10 | — | Vigente |
+| `mediacloud_nearshoring_mx.rds` (1.8 KB) + `meta_mediacloud_nearshoring_mx.rds` | Conteo mensual de "nearshoring" en la colección México vía API. Redundante con `media_cloud_mensual`. Movidos a `RDS/Por_eliminar/` (correr Query05 los vuelve a crear). | Query05 | — | Por eliminar |
 | `gdelt_nearshoring_mx.rds` (0.7 KB) + `meta_gdelt_nearshoring_mx.rds` | Menciones mensuales en GDELT con geocódigo México. Las figuras de GDELT quedaron obsoletas; la serie ya no se usa. Movidos a `RDS/Por_eliminar/` (correr Query05 los vuelve a crear). | Query05 | — | Por eliminar |
 
 ### Referencia
@@ -275,7 +275,7 @@ Las figuras de C2 las genera cada chunk `save-*` (marcado `eval: false`, se corr
 | `fig-etef-sector-333_2024`, `…334_2024`, `…335_2024`, `…336_2024` (una figura por sector SCIAN; antes un solo arreglo `fig-etef-sectores-sa`) | `etef_tidy` | chunk `save-fig-scian-frontera` de C2 | C2 (`fig-scian-333` a `fig-scian-336`) |
 | `fig-immex-empleo_2024`, `mapa_immex_4periodos_2024` | `immex_empleo`, `immex_pct` | chunks de C2 | C2 |
 | `ied_total_origen_2024`, `ied_ratios_2024`, `ied_pib_comparativo_wdi_2024`, `ied_actividad_combinado_2024`, `ied_manuf_subsector_2024` | `ied_*`, `ied_pib_wdi_comp` | chunks de C2 | C2 |
-| `fig_media_cloud_menciones_mex[_2024]`, `…_usa[_2024]` | `media_cloud_mensual` | chunk `save-fig-media-cloud` (inicio de la Introducción de C2); ya no lo genera Query10 | C2: las dos `_2024` se cargan y se apilan con patchwork (EUA arriba, México abajo) en `fig-nearshoringMX`; las de ventana completa quedan para C3 |
+| `fig_media_cloud_menciones_mex`, `…_usa` | `media_cloud_mensual` | chunk `save-fig-media-cloud` (inicio de la Introducción de C2_C3); ya no lo genera Query10 | C2_C3: se apilan con patchwork (EUA arriba, México abajo) en `fig-nearshoringMX`. Las versiones `_2024` que quedan en `Plots/` son anteriores ("nearshoring OR reshoring") y C2_C3 ya no las genera ni las usa |
 | `fig-ImpEUA-treemaps-autos`, `fig-ImpEUA-treemaps-autopartes` (participación 2018, 2024 y ene-ago 2026; México, Japón, Corea del Sur, Alemania y Resto) | `imp_autos_socios`, `imp_autos_mundo` | chunk `save-fig-ImpEUA-treemaps-autos-autopartes` de C3 (antes de `### La participación…`, junto al chunk de las líneas) | C3 (`fig-ImpEUA-treemaps-autos`, `fig-ImpEUA-treemaps-autopartes`, en `### Autos y autopartes`, tras cada gráfico de líneas) |
 | `fig-ImpEUA-autos`, `fig-ImpEUA-autopartes` (serie desestacionalizada 2018 a agosto de 2026; TCAC enero-agosto 2018-24 y 2025-26) | `imp_autos_socios` | chunk `save-fig-ImpEUA-autos-autopartes` de C3 (antes de `### La participación…`) | C3 (`fig-ImpEUA-autos`, `fig-ImpEUA-autopartes`, en `### Autos y autopartes`) |
 | `infografia_mexico`, `…_canada`, `…_china`, `…_corea`, `…_japon`, `…_ue`, `…_vietnam`, `…_taiwan` | **datos escritos a mano** dentro de `infografias_aranceles.qmd` | `infografias_aranceles.qmd` | C3 |
@@ -471,7 +471,7 @@ if (hay_dic) {
 - **Qué hace.** Dos descargas de atención mediática al nearshoring, ambas **heredadas**.
 - **Bloque GDELT.** BigQuery (`GCP_PROJECT_ID`; `bq_auth()` interactivo). Cuenta artículos desde 2018 cuya ubicación incluye México y cuya URL contiene "nearshoring"; subestima porque no todos los artículos traen el término en la URL. Salidas: `gdelt_nearshoring_mx`, `meta_gdelt_nearshoring_mx`.
 - **Bloque Media Cloud API.** Conteo mensual de "nearshoring" (solo esa palabra) en la colección México Nacional (34412427), por mes desde 2018-01 hasta el último mes completo, con pausa de 0.5 s entre llamadas (`MEDIACLOUD_API_KEY`; requiere `reticulate::py_require("mediacloud")`). Salidas: `mediacloud_nearshoring_mx`, `meta_mediacloud_nearshoring_mx`.
-- **Estado.** Las figuras de GDELT quedaron obsoletas; las de menciones que usa el libro vienen de **Query10**, que busca "nearshoring OR reshoring" y por eso no es comparable con este bloque. Los cuatro RDS que produce Query05 se movieron a `RDS/Por_eliminar/`; correrlo los volvería a crear.
+- **Estado.** Las figuras de GDELT quedaron obsoletas; las de menciones que usa el libro vienen de **Query10**, que desde el 25-dic-2026 usa la misma API y la misma palabra, por lo que este bloque es redundante. Los cuatro RDS que produce Query05 se movieron a `RDS/Por_eliminar/`; correrlo los volvería a crear.
 
 ### Query06_WDI_IED_PIB.R
 
@@ -506,11 +506,11 @@ if (hay_dic) {
 
 ### Query10_NS_MentionsMX.R
 
-- **Qué hace.** Menciones diarias de "nearshoring OR reshoring" en medios en línea de México y de EUA, agregadas por mes, con media móvil de tres meses. Las figuras ya no se generan aquí: el código está en el chunk `save-fig-media-cloud` de C2.
-- **Entradas.** Los CSV `mc-onlinenews-mediacloud-october2026.csv` (México, colección 34412427) y `mc-onlinenews-mediacloud_USA.csv` (EUA, colección 34412234). El CSV no guarda la consulta; queda documentada en el encabezado del script. Futuras descargas deben repetir exactamente la búsqueda.
+- **Qué hace.** Menciones diarias de "nearshoring" en medios en línea de México y de EUA desde 2017-01-01, agregadas por mes, con media móvil de tres meses. Las figuras no se generan aquí: el código está en el chunk `save-fig-media-cloud` de C2_C3.
+- **Entradas.** API de Media Cloud (`story_count_over_time`), colecciones México Nacional (34412427) y EUA Nacional (34412234); `MEDIACLOUD_API_KEY`. Una llamada por país y año, con hasta tres intentos. Cada país-año se guarda en `RDS/raw/mc_*.rds` apenas llega y se reutiliza durante 7 días, así que una corrida interrumpida se retoma. Si una llamada falla, el script se detiene sin escribir las salidas finales.
 - **Salidas.** `media_cloud_diario`, `media_cloud_mensual`, `meta_media_cloud`.
-- **Parámetros.** `ULTIMO_MES` (último mes completo, fijado a mano).
-- **Verificaciones.** Días duplicados, faltantes y NA por país; control de revisiones contra la descarga previa de México.
+- **Parámetros.** `CONSULTA`, `INICIO`; `ULTIMO_MES` se calcula solo (mes anterior al de la corrida).
+- **Verificaciones.** Días duplicados, faltantes y NA por país (se detiene si hay duplicados o NA); cobertura anual (menciones, artículos, días).
 
 ### Query11_Autos_Autopartes_Socios.R
 
@@ -643,7 +643,7 @@ Otras fuentes:
   Query09 (Excel)  -> ied_por_origen, ied_por_actividad,
                       ied_flujos_tipo, ied_pib, ied_fbkf
   Query06 (WDI)    -> ied_pib_wdi_comp
-  Query10 (CSV)    -> media_cloud_diario, media_cloud_mensual
+  Query10 (API)    -> media_cloud_diario, media_cloud_mensual
   build_hs_dictionary -> hs_dictionary (etiquetas del SA)
                       -> Prep08 (+ TCAC_y_shares_84858790)
                            -> tabla_correspondencias_sa(_datos)
@@ -663,7 +663,7 @@ Otras fuentes:
 | Query07 | `Excel/ETEF_Entidad_Subsector.xlsx` | `etef_raw`, `etef_tidy`, `meta_etef`, `etef_supresion_check`, `supresion_ns_wide` |
 | Query08 | `Excel/IMMEX/*.csv` | `immex_empleo`, `meta_immex_empleo` |
 | Query09 | `Excel/IED_flujos.xlsx`, `IED_PIB_6.xlsx`, `IED_FBKF_7.xlsx` | `ied_por_origen`, `ied_por_actividad`, `ied_flujos_tipo`, `ied_pib`, `ied_fbkf`, `meta_ied` |
-| Query10 | `Excel/mc-onlinenews-mediacloud-*.csv` | `media_cloud_diario`, `media_cloud_mensual`, `meta_media_cloud` |
+| Query10 | API Media Cloud | `media_cloud_diario`, `media_cloud_mensual`, `meta_media_cloud` |
 | Query11 | API Census; `raw_df_mex_vnm_twn` (México); `raw_df_autos_socios` previo | `raw_df_autos_socios`, `imp_autos_socios`, `meta_query11`, `revision_q11`, `raw/raw_autos_*` |
 | Prep01 | `raw_df_mex_vnm_twn`, `imp_por_pais_all`, `imp_mex_sec_cap` previo | `imp_mex_sec_cap`, `meta_imp_mex_sec_cap` |
 | Prep02 | `raw_df_mex_vnm_twn`, `imp_mex_sec_cap` | `imp_mex_hs4`, `imp_mex_hs6`, `imp_mex_*_84858790`, `imp_mex_top_hs4`, `TCAC_y_shares_84858790`, `meta_TCAC_y_shares`, `meta_query3` |
@@ -696,7 +696,7 @@ Otras fuentes:
 | `hs_dictionary` (vía `hs_relabel()`) | Etiquetas al cargar RDS viejos |
 | `Tablas/tabla_correspondencias_sa.rds` | Anexo 7.3: correspondencias de nombres del SA (se carga en cada render) |
 
-Además incluye, sin generarlas, las figuras de `Plots/` (incluidas las `fig_media_cloud_menciones_{mex,usa}_2024.png`, que el chunk `fig-nearshoringMX` apila, y las `zafra-*.png` externas) y `Images/nearshoring.png`.
+Además incluye, sin generarlas, las figuras de `Plots/` (incluidas las `fig_media_cloud_menciones_{mex,usa}_2024.png`, que el chunk `fig-nearshoringMX` apila, y las `zafra-*.png` externas) y `Images/nearshoring.png`. El documento unificado `C2_C3 Nearshoring en los datos.qmd` carga, en cambio, las figuras de Media Cloud sin sufijo.
 
 **Capítulo 3 (`C3_Tiempos_turbulentos_v2.qmd`).** Carga `tabla_partidas_competencia.rds` (tabla ya formateada, Prep03) y `datos_847150_hs6.rds` (sin productor). Las figuras `fig-ImpEUA-autos` y `fig-ImpEUA-autopartes` salen de `imp_autos_socios.rds` (Query11) mediante el chunk `save-fig-ImpEUA-autos-autopartes`. Incluye las infografías de aranceles y los comparativos de autos y autopartes de `Plots/`, generados por `infografias_aranceles.qmd` con datos escritos a mano.
 
