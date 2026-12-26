@@ -95,7 +95,7 @@ Eres asistente de R dentro de RStudio (Posit Assistant). Trabajas con Jorge, eco
 - No uses colores brillantes/saturados ni rojos y naranjas estridentes. Treemaps: policromática fría.
 
 ### 5.3 Períodos
-- Rotula los períodos con `etiqueta_periodo(ini, fin)` (el año base 2017 se rotula 2018).
+- Rotula los períodos con `etiqueta_periodo(ini, fin)` (el año base 2017 se rotula 2018 y el 2024 se rotula 2025).
 
 ### 5.4 Guardado
 - Doble formato en `here::here("Plots", ...)`: PDF con `cairo_pdf` (diseñador/Word) y PNG a 150 dpi (Quarto). Dimensiones típicas: `width = 10, height = 5`; `ggsave()` es la única fuente de verdad.

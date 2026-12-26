@@ -5,6 +5,8 @@
 #
 # Entradas: RDS/imp_por_pais.rds (Query01), RDS/imp_mex_sec_cap.rds (Prep01)
 # Salidas:
+#   RDS/impMex_sec_pct_acum.rds — desde México por Sección, acumulado enero–último
+#                               mes disponible de cada año, y participación
 #   RDS/impPais_Perc.rds      — importaciones anuales de EUA por país (ajustadas
 #                               estacionalmente) y participación, 2010–2025
 #   RDS/impMex_sec_pct.rds    — importaciones anuales desde México por Sección y
@@ -43,6 +45,8 @@ saveRDS(impPais_Perc, here("RDS", "impPais_Perc.rds"))
 
 # 2. Importaciones desde México por Sección -------------------------------------
 impMex <- readRDS(here("RDS", "imp_mex_sec_cap.rds")) |> hs_relabel()
+stopifnot("imp_mex_sec_cap.rds no llega al mismo mes que imp_por_pais.rds: corre Prep01_Imp_Mex_SecCap.R" =
+            max(impMex$fecha) == fecha_max)
 
 # Participaciones anuales por Sección del SA enero–diciembre
 impMex_sec_pct <- map_dfr(2010:ultimo_anio_compl, function(año) {
@@ -56,6 +60,24 @@ impMex_sec_pct <- map_dfr(2010:ultimo_anio_compl, function(año) {
 })
 
 saveRDS(impMex_sec_pct, here("RDS", "impMex_sec_pct.rds"))
+
+# 2b. Por Sección, mismos meses en todos los años (enero–último mes disponible),
+#     sin ajuste estacional. Base de las figuras por períodos de C2_C3.
+mes_fin <- month(max(impMex$fecha))
+
+acum <- impMex |> filter(month(fecha) <= mes_fin)
+stopifnot("Hay años con meses faltantes" =
+            all(tapply(acum$fecha, year(acum$fecha), n_distinct) == mes_fin))
+
+impMex_sec_pct_acum <- acum |>
+  group_by(año = year(fecha), Sección, Sección_corto) |>
+  summarise(Val_periodo = sum(Val_mes, na.rm = TRUE), .groups = "drop") |>
+  group_by(año) |>
+  mutate(pct = Val_periodo / sum(Val_periodo), meses = mes_fin) |>
+  ungroup()
+
+saveRDS(impMex_sec_pct_acum, here("RDS", "impMex_sec_pct_acum.rds"))
+message("✔  impMex_sec_pct_acum.rds guardado (enero a mes ", mes_fin, ").")
 
 # 3. Capítulos de las Secciones XVI, XVII y XVIII, 2025 -------------------------
 secciones_interes <- c("XVI", "XVII", "XVIII")   # Maquinaria, Transporte, Instrumentos

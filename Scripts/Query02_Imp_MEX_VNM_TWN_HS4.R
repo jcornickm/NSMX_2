@@ -54,11 +54,7 @@ source(here("Scripts", "funciones_datos.R"))  # census_*(), actualizar_rds()
 
 #  Sección 1. Parámetros                                                    ####
 
-<<<<<<< HEAD
-DESCARGAR      <- FALSE  # no llama al API; solo regenera los derivados
-=======
 DESCARGAR      <- TRUE   # FALSE: no llama al API; solo regenera los derivados
->>>>>>> 60bc2fcfd5903cd236f8857b117e72eff335705d
 ANIO_SOLAPE    <- 2023L   # primer año que se vuelve a descargar
 VIGENCIA_HORAS <- 12      # un archivo raw más viejo que esto se vuelve a descargar
 

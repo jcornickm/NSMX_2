@@ -256,7 +256,8 @@ paleta_seccion <- c("XVI" = "#2f4858", "XVII" = "#55738a",
 # bloque que lo contiene, así que el segundo bloque se mide desde la base 2017
 # (último año previo a la guerra comercial). Los cálculos usan 2010 -> 2017 y
 # 2017 -> 2024; los rótulos muestran el nombre del bloque (2017 se rotula 2018).
+# El tercer bloque (desde 2025) se mide desde 2024, que se rotula 2025.
 etiqueta_periodo <- function(ini, fin) {
-  ini_rot <- ifelse(ini == 2017, 2018, ini)
+  ini_rot <- ifelse(ini %in% c(2017, 2024), ini + 1, ini)
   paste0(ini_rot, " – ", fin)
 }

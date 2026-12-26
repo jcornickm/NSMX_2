@@ -138,6 +138,7 @@ En las tablas, "Lo leen" lista los consumidores encontrados en `Scripts/` y en l
 | `imp_por_pais.rds` (29 KB) | Mensual: Total, Top 20 países y "Resto". Columnas `fecha, CTY_CODE, País, rank, Imp_mes, Imp_total, grupo`. El Top 20 es una lista fija (definida en Query01 por valor desde 2024); el script avisa si con datos nuevos cambiaría. | Query01 | Prep04; C2 (`load-imp-pais`) | Vigente |
 | `imp_por_pais_all.rds` (230 KB) | Mensual, todos los códigos de país (unos 235); `País` y `rank` solo para el Top 20. | Query01 | Query01 (su versión previa); Prep01 (verificación del total) | Intermedio |
 | `meta_imp_por_pais.rds` | Procedencia de los dos anteriores. | Query01 | — | Vigente |
+| `tcac_imp_origenes.rds` | TCAC de las importaciones de EUA desde los seis principales orígenes (2010–2017, 2018–2024, 2025 a último año), acumulado enero–último mes disponible. | C2_C3 (chunk `save-tabla-tcac-imp-origenes`) | — (ver `Tablas/`) | Vigente |
 | `revision_q1.rds` | Qué cambió, por año, entre la descarga anterior y la nueva (totales y por país). | Query01 | — | Transitorio |
 | `raw/q1_total_AAAA.rds`, `raw/q1_pais_AAAA.rds` | Caché por año (2023 en adelante) de las dos descargas. | Query01 | Query01 | Transitorio |
 | `impPais_Perc.rds` (6 KB) | Importación anual ajustada estacionalmente y participación por país, año completo. Columnas `año, País, rank, Imp_anual, share`. | Prep04 | C2 (`origAnualPerc`) | Vigente |
@@ -184,6 +185,7 @@ En las tablas, "Lo leen" lista los consumidores encontrados en `Scripts/` y en l
 | `partidas_tendencia.rds` (227 KB) | Serie mensual desestacionalizada de cada partida principal (índice enero 2018 = 100) y su tendencia por tramos. | Prep05 | C2 (paneles de partidas, anexo) | Vigente |
 | `quiebres_partida.rds` (1 KB) | Fechas de los quiebres estructurales (Bai-Perron) por partida. | Prep05 | C2 (paneles de partidas) | Vigente |
 | `impMex_sec_pct.rds` (5 KB) | Importación anual y participación por Sección, 2010 hasta el último año completo. | Prep04 | C2 (`prep-sec-pct`) | Vigente |
+| `impMex_sec_pct_acum.rds` | Importación y participación por Sección, acumulado enero–último mes disponible de cada año desde 2010 (sin ajuste estacional). Columnas `año, Sección, Sección_corto, Val_periodo, pct, meses`. | Prep04 | C2_C3 (`prep-sec-pct`) | Vigente |
 | `impMex_sec_pct` (sin extensión, 6 KB) | Versión anterior del mismo objeto, guardada sin `.rds`. Movido a `RDS/Por_eliminar/`. | chunk viejo | — | Por eliminar |
 | `impMex_caps_2025.rds` (1 KB) | 2025: participación por Capítulo dentro de las Secciones XVI, XVII y XVIII. C2 recalcula 2024 por su cuenta y no lo carga. | Prep04 | — | Intermedio |
 | `decomp_jerarquica_2025.rds` (1 KB) | Descomposición jerárquica 2025 (Total, Sección, Capítulo, Partida). Movido a `RDS/Por_eliminar/`. | *(no se encontró)* | — | Por eliminar |
@@ -270,6 +272,7 @@ Las figuras de C2 las genera cada chunk `save-*` (marcado `eval: false`, se corr
 |:-----------------------------|:----------------------------|:-----------------------|:----------|
 | `fig-ImpEUA-CHN-MEX_2024`, `fig-imp-cambio-pais_2024`, `imp_pais_perc_2024`, `dist_imp_pais` (sin sufijo; ningún chunk actual la genera) | `imp_por_pais`, `impPais_Perc` | chunks de C2 | C2 (las tres primeras) |
 | `impMex_sec_perc_2024`, `fig-imp-cambio-sec-mex_2024`, `fig-treemap-caps-seccion_2024` | `impMex_sec_pct`, `imp_mex_sec_cap` | chunks de C2 | C2 |
+| `fig-imp-cambio-sec-mex`, `impMex_sec_perc_periodos` | `impMex_sec_pct_acum` | chunks `save-fig-imp-cambio-sec-mex`, `save-tree-sec-periodos` | C2_C3 |
 | `panel_partidas_cap84_2024`, `…85_2024`, `…87_2024`, `…90_2024` | `partidas_tendencia`, `quiebres_partida` | chunk `save-top-partidas-paneles` de C2 | C2 (anexo) |
 | `mapa_xmex_2periodos_tcac_2024` (antes `mapa_xmex_3periodos_tcac`; solo dibuja 2010-2017 y 2018-2024, este último medido desde 2017) | `tcac_estados`, `estados_lookup`, `geodata/` | chunk `save-fig-tcac-estados` de C2 | C2 |
 | `fig-etef-sector-333_2024`, `…334_2024`, `…335_2024`, `…336_2024` (una figura por sector SCIAN; antes un solo arreglo `fig-etef-sectores-sa`) | `etef_tidy` | chunk `save-fig-scian-frontera` de C2 | C2 (`fig-scian-333` a `fig-scian-336`) |
@@ -295,6 +298,7 @@ Las imágenes fijas (`Images/nearshoring.png`, `Images/Directorio.png`) vienen d
 | `top_partidas_periodos.rds` y `.docx` | Tabla comparativa de partidas principales por periodo de identificación. | Explora_Top_Partidas_Periodos | revisión |
 | `top_partidas_competidores_periodos.rds` y `.docx` | Igual, para las partidas en competencia. | Explora_Top_Partidas_Competidores | revisión |
 | `tabla_correspondencias_sa.rds` y `.docx` | flextable de correspondencias entre nombres cortos y nomenclatura oficial del SA (Secciones, Capítulos y partidas de C2). Los datos de la tabla están en `RDS/tabla_correspondencias_sa_datos.rds`. | Prep08 | C2 (Anexo 7.3, chunk `tbl-correspondencias-sa`) |
+| `tabla_tcac_imp_origenes.rds` | flextable de TCAC por país de origen, con nota metodológica. | C2_C3 (chunk `save-tabla-tcac-imp-origenes`) | C2_C3 (chunk `tbl-tcac-imp-origenes`) |
 
 # Parte II. Catálogo de Queries y Preps
 
@@ -551,7 +555,8 @@ if (hay_dic) {
 
 - **Qué hace.** Tablas anuales para el Capítulo 2: participación por país en las importaciones de EUA, por Sección desde México y por Capítulo de las Secciones XVI a XVIII en 2025.
 - **Entradas.** `imp_por_pais.rds`, `imp_mex_sec_cap.rds`.
-- **Salidas.** `impPais_Perc`, `impMex_sec_pct`, `impMex_caps_2025`.
+- **Salidas.** `impPais_Perc`, `impMex_sec_pct`, `impMex_sec_pct_acum`, `impMex_caps_2025`.
+- **Orden.** Correr después de Query01 y Prep01; se detiene si `imp_mex_sec_cap` no llega al mismo mes que `imp_por_pais`.
 - **Cuidado.** El valor anual por país se suma sobre la serie **ajustada estacionalmente** (X-13 por país); solo se agregan años completos.
 
 ### Prep05_partidas_quiebres.R
@@ -668,7 +673,7 @@ Otras fuentes:
 | Prep01 | `raw_df_mex_vnm_twn`, `imp_por_pais_all`, `imp_mex_sec_cap` previo | `imp_mex_sec_cap`, `meta_imp_mex_sec_cap` |
 | Prep02 | `raw_df_mex_vnm_twn`, `imp_mex_sec_cap` | `imp_mex_hs4`, `imp_mex_hs6`, `imp_mex_*_84858790`, `imp_mex_top_hs4`, `TCAC_y_shares_84858790`, `meta_TCAC_y_shares`, `meta_query3` |
 | Prep03 | `imp_competidores_hs4` | `tabla_competencia_mex_vnm_twn`, `meta_query12`, `tabla_partidas_competencia`; `Tablas/tabla_partidas_competencia.docx` |
-| Prep04 | `imp_por_pais`, `imp_mex_sec_cap` | `impPais_Perc`, `impMex_sec_pct`, `impMex_caps_2025` |
+| Prep04 | `imp_por_pais`, `imp_mex_sec_cap` | `impPais_Perc`, `impMex_sec_pct`, `impMex_sec_pct_acum`, `impMex_caps_2025` |
 | Prep05 | `imp_mex_hs4`, `TCAC_y_shares_84858790` | `partidas_tendencia`, `quiebres_partida` |
 | Prep06 | `xmex_total_ef` | `tcac_estados`, `estados_lookup` |
 | Prep07 | `immex_empleo` | `immex_pct` |
