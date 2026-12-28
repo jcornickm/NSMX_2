@@ -4,6 +4,27 @@
 pacman::p_load(tidyverse, here, lubridate, seasonal)
 source(here("Scripts", "funciones.R"))
 
+# 0. Identificar los 10 principales orígenes y su peso en el total ----
+# Suma desde enero de 2025 hasta el último mes disponible.
+imp_rec <- readRDS(here("RDS", "imp_por_pais_all.rds")) |>
+  filter(fecha >= as.Date("2025-01-01"))
+
+total_rec <- imp_rec |>
+  distinct(fecha, Imp_total) |>
+  summarise(total = sum(Imp_total)) |>
+  pull(total)
+
+rank_top10 <- imp_rec |>
+  summarise(valor = sum(Imp_mes, na.rm = TRUE), .by = CTY_NAME) |>
+  slice_max(valor, n = 10, with_ties = FALSE) |>
+  mutate(valor_bn = valor / 1e9, pct = 100 * valor / total_rec) |>
+  select(CTY_NAME, valor_bn, pct)
+
+print(rank_top10)
+cat(sprintf("Top 10, 01/2025 a %s: %.1f%% del total de importaciones de EUA\n",
+            format(max(imp_rec$fecha), "%m/%Y"), sum(rank_top10$pct)))
+
+
 # 1. Importaciones de EUA: 10 principales orígenes (2025 + 2026) ----
 top10 <- c("México", "Canadá", "China", "Taiwán", "Vietnam",
            "Alemania", "Japón", "Corea del Sur", "Tailandia", "Irlanda")

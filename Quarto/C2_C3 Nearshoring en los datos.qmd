@@ -237,13 +237,11 @@ En el apartado 4 aborda el impacto regional del NS. A pesar de que por razones d
 
 En el apartado 5 se abordan dos temas complementarios: los flujos y distribución sectorial de la IED en México, tomando en cuentan tanto los datos históricos como los anuncios recientes de nueva inversión, así como la evolución de la demanda de suelos de uso industrial, que se ve afectada, claro está, no solo por la llegada de nuevos inversionistas, sino también por la expansión o contracción de las actividades de empresas que ya operan en México[^3].
 
-[^3]: Ernesto: en esta versión no están aún actualizados los datos de fDi: le pedí a Sergio que los actualizara o que coordinara con Ana para ver si ella lo podía hacer. Los datos de uso de suelo industrial no los he podido actualizar. Le escribí a CBRE, la fuente, preguntando por acceso, y ni siquiera me han contestado. Insistiré.
+En el apartado 6 se resumen los hallazgos del capítulo y se concluye con un primer intento de identificar desafíos clave que México debe superar para obtener mayores beneficios del proceso de reorganización de las cadenas globales de valor en curso.  El apartado conluye con una discusión sobre la renegoociación del T-MEC, actualmente en curso.
 
-En el apartado 6 se resumen los hallazgos del capítulo y se concluye con un primer intento de identificar desafíos clave que México debe superar para obtener mayores beneficios del proceso de reorganización de las cadenas globales de valor en curso.
+## Cambios en el origen de las importaciones de EUA: 2018 - 2026
 
-Una pequeña serie de anexos ofrece información complementaria que puede ser de interés para algunos lectores.
-
-## El ascenso de México en el mercado de EUA.
+<!-- Todos los gráficos y tablas se general al inicio del apartado -->
 
 ```{r}
 #| label: load-imp-pais
@@ -252,20 +250,6 @@ Una pequeña serie de anexos ofrece información complementaria que puede ser de
 
 impPais <- readRDS(here::here("RDS", "imp_por_pais.rds"))
 ```
-
-La manifestación más obvia de que los CGV centradas en Estados Unidos se están reorganizando, surge del examen de la evolución de sus importaciones según su país de origen. Este examen pone de manifiesto, de manera contundente, el impacto del nearshoring sobre México y cómo este ha logrado aprovechar las oportunidades que se derivan de este fenómeno, pero también muestra que otros países están cerrando la brecha que los separa de México, y que mantener el liderazgo en ese mercado demandará de una política comercial calibrada con precisión, de negociaciones delicadas con los EUA, y de políticas públicas que permiten superar "cuellos de botella" que ha impedido un crecimiento más acelerado de las exportaciones mexicanas.
-
-Nuestro análisis se inicia con la comparación de las exportaciones de México y China a EUA, mercado en el cual son los dos proveedores más importantes, y luego compara el desempeño de México con el de Vietnam y Taiwán, cuya participación porcentual es mucho menor, pero en rápido ascenso.
-
-### México y China
-
-En la @fig-ImpEUA-CHN-MEX se muestra la evolución de la participación en el mercado de importaciones de EUA de los sus dos principales proveedores: México y China.
-
-- Antes del inicio de la guerra comercial entre EUA y China, las exportaciones de México y China hacia ese país venían creciendo a un ritmo muy parecido: 4.5 y 4.80%, respectivamente; la brecha entre ambos países se ensanchaba como resultado de esta diferencia y del punto de partida mucho más bajo de México.
-
-- Las cosas cambiaron de manera drástica entre 2018 y 2024: aunque las exportaciones chinas alcanzaron su nivel más alto en los primeros meses de 2022, para el período en su conjunto la tasa compuesta anual de crecimiento (TCAC) es de -1.9%, mientras que la de las exportaciones mexicanas sube a un 7%. El conflicto comercial entre EUA y China, y la imposición por parte de EUA de aranceles diferenciados a las importaciones provenientes de China, permitió a México, cuyas exportaciones durante este período se rigen por las reglas del T-MEC, superar a China y convertirse en el primer exportador de bienes a EUA.
-
-Una primera impresión, entonces, es que México se ha beneficiado tanto de la tendencia a la liberalización del comercio internacional que predominó hasta 2018 y de su participación en el NAFTA (hoy T-MEC) como del conflicto comercial entre EUA y China que se inicia en 2018, pero claramente los beneficios fueron superiores a partir de esa última fecha.
 
 ```{r}
 #| label: save-fig-ImpEUA-CHN-MEX
@@ -278,7 +262,7 @@ p <- local({
 
   # Orígenes con importaciones > 20 mil millones de US$ en el último mes
   # (criterio documentado en Scripts/Explora_plots_rapidos.R)
-  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur")
+  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur","Alemania", "Japón", "Tailandia", "India")
 
   imp_sel <- impPais |>
     mutate(País = recode(País, "Corea_S" = "Corea del Sur")) |>
@@ -340,7 +324,7 @@ knitr::include_graphics(here::here("Plots", "fig-ImpEUA-CHN-MEX.png"))
 
 # Correr una sola vez (o al actualizar datos): guarda la tabla en Tablas/
 local({
-  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur")
+  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur", "Tailandia", "Alemania", "Japón", "India")
 
   datos <- impPais |>
     mutate(País = recode(País, "Corea_S" = "Corea del Sur")) |>
@@ -365,7 +349,7 @@ local({
   tcac <- acum |>
     select(-n) |>
     pivot_wider(names_from = Año, values_from = imp, names_prefix = "a") |>
-    arrange(match(País, c("México", "Canadá", "Vietnam", "Taiwán", "China", "Corea del Sur"))) |>
+    arrange(match(País, c("México", "Canadá", "Vietnam", "Taiwán", "China", "Corea del Sur", "Tailandia", "Alemania", "Japón", "India"))) |>
     transmute(
       País,
       p1 = cagr(a2017, a2010, 7),
@@ -550,6 +534,24 @@ ggsave(here::here("Plots", "fig-exp-subpartidas.png"), p,
        width = 9, height = 7.5, dpi = 150)
 rm(p)
 ```
+
+La manifestación más obvia de que los CGV centradas en Estados Unidos se están reorganizando, surge del examen de la evolución de sus importaciones según su país de origen.
+
+Tomando en cuenta los datos acumulados de enero 2025 a octubre 2026, los diez principales orígenes de las importaciones de EUA son México, Canadá, Vietnam, Taiwán, China, Corea del Sur, Alemania, Japón, Tailanda e Irlanda.
+Este examen pone de manifiesto, de manera contundente, el impacto del nearshoring sobre México y cómo este ha logrado aprovechar las oportunidades que se derivan de este fenómeno, pero también muestra que otros países están cerrando la brecha que los separa de México, y que mantener el liderazgo en ese mercado demandará de una política comercial calibrada con precisión, de negociaciones delicadas con los EUA, y de políticas públicas que permiten superar "cuellos de botella" que ha impedido un crecimiento más acelerado de las exportaciones mexicanas.
+
+Nuestro análisis se inicia con la comparación de las exportaciones de México y China a EUA, mercado en el cual son los dos proveedores más importantes, y luego compara el desempeño de México con el de Vietnam y Taiwán, cuya participación porcentual es mucho menor, pero en rápido ascenso.
+
+### México y China
+
+En la @fig-ImpEUA-CHN-MEX se muestra la evolución de la participación en el mercado de importaciones de EUA de los sus dos principales proveedores: México y China.
+
+- Antes del inicio de la guerra comercial entre EUA y China, las exportaciones de México y China hacia ese país venían creciendo a un ritmo muy parecido: 4.5 y 4.80%, respectivamente; la brecha entre ambos países se ensanchaba como resultado de esta diferencia y del punto de partida mucho más bajo de México.
+
+- Las cosas cambiaron de manera drástica entre 2018 y 2024: aunque las exportaciones chinas alcanzaron su nivel más alto en los primeros meses de 2022, para el período en su conjunto la tasa compuesta anual de crecimiento (TCAC) es de -1.9%, mientras que la de las exportaciones mexicanas sube a un 7%. El conflicto comercial entre EUA y China, y la imposición por parte de EUA de aranceles diferenciados a las importaciones provenientes de China, permitió a México, cuyas exportaciones durante este período se rigen por las reglas del T-MEC, superar a China y convertirse en el primer exportador de bienes a EUA.
+
+Una primera impresión, entonces, es que México se ha beneficiado tanto de la tendencia a la liberalización del comercio internacional que predominó hasta 2018 y de su participación en el NAFTA (hoy T-MEC) como del conflicto comercial entre EUA y China que se inicia en 2018, pero claramente los beneficios fueron superiores a partir de esa última fecha.
+
 
 ```{r}
 #| label: fig-exp-subpartidas
