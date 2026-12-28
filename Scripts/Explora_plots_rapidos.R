@@ -213,3 +213,93 @@ ggplot(datos_sub, aes(pct, etiqueta)) +
     plot.title.position   = "plot",
     plot.caption.position = "plot"
   )
+
+
+# 4. Posición de los diez principales orígenes: cintas (bump chart proporcional) ----
+# Enero-octubre de cada año, serie original. Ancho de la cinta = valor importado;
+# orden vertical = posición entre los diez; "#" = posición entre TODOS los orígenes.
+pacman::p_load(ggrepel)
+
+anios_c   <- c(2010, 2018, 2024, 2026)
+MES_CORTE <- 10
+HUECO     <- 8      # separación entre cintas (miles de millones de US$)
+ANCHO     <- 0.07   # semiancho de la barra de cada año
+
+paises_c <- c(
+  "MEXICO" = "México", "CANADA" = "Canadá", "CHINA" = "China",
+  "TAIWAN" = "Taiwán", "VIETNAM" = "Vietnam", "KOREA, SOUTH" = "Corea del Sur",
+  "GERMANY" = "Alemania", "JAPAN" = "Japón", "THAILAND" = "Tailandia",
+  "INDIA" = "India"
+)
+
+# Valor y posición mundial de cada origen
+base_c <- readRDS(here("RDS", "imp_por_pais_all.rds")) |>
+  filter(year(fecha) %in% anios_c, month(fecha) <= MES_CORTE) |>
+  mutate(fecha_anio = year(fecha)) |>
+  summarise(valor = sum(Imp_mes, na.rm = TRUE) / 1e9, meses = n_distinct(fecha),
+            .by = c(CTY_NAME, fecha_anio)) |>
+  mutate(puesto = min_rank(desc(valor)), .by = fecha_anio)
+
+# Apilado: el mayor arriba
+nodos <- base_c |>
+  filter(CTY_NAME %in% names(paises_c)) |>
+  mutate(País = unname(paises_c[CTY_NAME]), x = match(fecha_anio, anios_c)) |>
+  arrange(x, valor) |>
+  mutate(ymin = cumsum(lag(valor + HUECO, default = 0)),
+         ymax = ymin + valor, ymid = (ymin + ymax) / 2, .by = x)
+
+stopifnot(nrow(nodos) == length(paises_c) * length(anios_c),
+          all(nodos$meses == MES_CORTE))
+
+# Cintas: transición suave (coseno) entre años consecutivos
+t_c <- seq(0, 1, length.out = 60)
+s_c <- (1 - cos(pi * t_c)) / 2
+
+cintas <- nodos |>
+  arrange(País, x) |>
+  mutate(ymin2 = lead(ymin), ymax2 = lead(ymax), .by = País) |>
+  filter(!is.na(ymin2)) |>
+  reframe(
+    xx = x + ANCHO + t_c * (1 - 2 * ANCHO),
+    lo = ymin + s_c * (ymin2 - ymin),
+    hi = ymax + s_c * (ymax2 - ymax),
+    .by = c(País, x)
+  )
+
+rotulo <- function(d) sprintf("%s  #%d  %.0f", d$País, d$puesto, d$valor)
+extremo <- function(i, lado) {
+  d <- filter(nodos, x == i)
+  geom_text_repel(
+    data = d, aes(x, ymid, label = rotulo(d), colour = País),
+    nudge_x = lado * 0.18, direction = "y", hjust = if (lado < 0) 1 else 0,
+    size = 3, segment.colour = "grey70", min.segment.length = 0.2, seed = 1
+  )
+}
+
+# Años intermedios: rótulo solo si la barra es suficientemente alta
+medios <- nodos |> filter(x %in% c(2, 3), valor >= 45)
+
+ggplot() +
+  geom_ribbon(data = cintas,
+              aes(xx, ymin = lo, ymax = hi, fill = País, group = interaction(País, x)),
+              alpha = 0.55) +
+  geom_rect(data = nodos,
+            aes(xmin = x - ANCHO, xmax = x + ANCHO, ymin = ymin, ymax = ymax,
+                fill = País)) +
+  geom_text(data = medios, aes(x, ymid, label = sprintf("#%d  %.0f", puesto, valor)),
+            size = 2.6, colour = "white", fontface = "bold") +
+  extremo(1, -1) +
+  extremo(length(anios_c), 1) +
+  scale_fill_manual(values = paleta_pais[unname(paises_c)], guide = "none") +
+  scale_colour_manual(values = paleta_pais[unname(paises_c)], guide = "none") +
+  scale_x_continuous(breaks = seq_along(anios_c), labels = anios_c,
+                     limits = c(0.25, length(anios_c) + 0.75)) +
+  labs(
+    title    = "Importaciones de EUA: diez principales orígenes",
+    subtitle = "Enero-octubre, miles de millones de US$. #: posición entre todos los orígenes",
+    x = NULL, y = NULL,
+    caption  = "Elaboración propia con base en US Census Bureau - International Trade API."
+  ) +
+  theme_bw() +
+  theme(panel.grid = element_blank(), panel.border = element_blank(),
+        axis.text.y = element_blank(), axis.ticks = element_blank())

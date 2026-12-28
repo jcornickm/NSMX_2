@@ -236,6 +236,8 @@ paleta_pais <- c(
   "EUA"           = "#264653",   # azul petróleo oscuro
   "Costa Rica"    = "#8c6a4f",   # café
   "R. Dominicana" = "#81b29a",   # salvia
+  "Tailandia"     = "#5fa8d3",   # celeste
+  "India"         = "#7f4f24",   # café oscuro
   "Otros"         = "#b8bdc2"    # gris neutro
 )
 

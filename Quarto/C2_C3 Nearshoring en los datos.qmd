@@ -258,7 +258,7 @@ impPais <- readRDS(here::here("RDS", "imp_por_pais.rds"))
 #| code-summary: "Código del gráfico"
 
 p <- local({
-  pacman::p_load(ggrepel)
+  pacman::p_load(ggrepel, patchwork)
 
   # Orígenes con importaciones > 20 mil millones de US$ en el último mes
   # (criterio documentado en Scripts/Explora_plots_rapidos.R)
@@ -275,46 +275,56 @@ p <- local({
 
   stopifnot(n_distinct(imp_sel$País) == length(sel))
 
-  ggplot(imp_sel, aes(fecha, Imp_bn_sa, colour = País)) +
-    geom_line(linewidth = 0.7) +
-    geom_text_repel(
-      data = filter(imp_sel, fecha == max(fecha)),
-      aes(label = País), direction = "y", hjust = 0, nudge_x = 120,
-      size = 3, segment.colour = "grey70"
-    ) +
-    scale_colour_manual(values = paleta_pais[sel], guide = "none") +
-    scale_x_date(date_breaks = "1 year", date_labels = "%Y",
-                 expand = expansion(mult = c(0.02, 0.12))) +
-    labs(
+  # Dos paneles según el nivel del último mes: 5 principales y 5 siguientes
+  orden <- imp_sel |>
+    filter(fecha == max(fecha)) |>
+    arrange(desc(Imp_bn_sa)) |>
+    pull(País)
+
+  panel <- function(paises) {
+    df <- filter(imp_sel, País %in% paises)
+
+    ggplot(df, aes(fecha, Imp_bn_sa, colour = País)) +
+      geom_line(linewidth = 0.7) +
+      geom_text_repel(
+        data = filter(df, fecha == max(fecha)),
+        aes(label = País), direction = "y", hjust = 0, nudge_x = 120,
+        size = 3, segment.colour = "grey70"
+      ) +
+      scale_colour_manual(values = paleta_pais[sel], guide = "none") +
+      scale_x_date(date_breaks = "1 year", date_labels = "%Y",
+                   limits = c(min(imp_sel$fecha), as.Date("2029-01-01")),
+                   expand = expansion(mult = c(0.02, 0.01))) +
+      scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+      expand_limits(y = 0) +
+      labs(x = NULL, y = NULL) +
+      theme_bw() +
+      theme(panel.grid.minor = element_blank())
+  }
+
+  arriba <- panel(head(orden, 5)) +
+    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
+  abajo  <- panel(tail(orden, -5))
+
+  arriba / abajo +
+    plot_layout(heights = c(3, 2)) +
+    plot_annotation(
       title    = "Importaciones de EUA, principales orígenes",
       subtitle = paste("Miles de millones de US$, mensual desestacionalizado, hasta",
-                       format(max(imp_sel$fecha), "%m/%Y")),
-      x = NULL, y = NULL,
+                       format(max(imp_sel$fecha), "%m/%Y"),
+                       "(escalas verticales distintas)"),
       caption  = "Elaboración propia con base en US Census Bureau - International Trade API."
-    ) +
-    theme_bw() +
-    theme(panel.grid.minor = element_blank())
+    )
 })
 
 p
 ggsave(here::here("Plots", "fig-ImpEUA-CHN-MEX.pdf"),
-       plot = p, width = 11, height = 6, device = cairo_pdf)
+       plot = p, width = 11, height = 8, device = cairo_pdf)
 ggsave(here::here("Plots", "fig-ImpEUA-CHN-MEX.png"),
-       plot = p, width = 11, height = 6, dpi = 150)
+       plot = p, width = 11, height = 8, dpi = 150)
 rm(p)
 ```
 
-```{r}
-#| label: fig-ImpEUA-CHN-MEX
-#| message: false
-#| warning: false
-#| echo: false
-#| out.width: "100%"
-#| fig-cap: "Importaciones de EUA, principales orígenes."
-#| fig-cap-location: top
-
-knitr::include_graphics(here::here("Plots", "fig-ImpEUA-CHN-MEX.png"))
-```
 
 ```{r}
 #| label: save-tabla-tcac-imp-origenes
@@ -391,13 +401,108 @@ local({
 ```
 
 ```{r}
-#| label: tbl-tcac-imp-origenes
-#| echo: false
-#| tbl-cap: "Importaciones de EUA, principales orígenes: tasa de crecimiento anual compuesta (TCAC)"
-#| tbl-cap-location: top
+#| label: save-fig-ImpEUA-cintas
+#| include: false
+#| eval: false
 
-readRDS(here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
+p <- local({
+  # Enero-octubre de cada año, serie original. Ancho de la cinta = valor importado;
+  # orden vertical = posición entre los diez; "#" = posición entre TODOS los orígenes.
+  pacman::p_load(ggrepel)
+
+  anios_c   <- c(2010, 2018, 2024, 2026)
+  MES_CORTE <- 10
+  HUECO     <- 8      # separación entre cintas (miles de millones de US$)
+  ANCHO     <- 0.07   # semiancho de la barra de cada año
+
+  paises_c <- c(
+    "MEXICO" = "México", "CANADA" = "Canadá", "CHINA" = "China",
+    "TAIWAN" = "Taiwán", "VIETNAM" = "Vietnam", "KOREA, SOUTH" = "Corea del Sur",
+    "GERMANY" = "Alemania", "JAPAN" = "Japón", "THAILAND" = "Tailandia",
+    "INDIA" = "India"
+  )
+
+  # Valor y posición mundial de cada origen
+  base_c <- readRDS(here::here("RDS", "imp_por_pais_all.rds")) |>
+    filter(year(fecha) %in% anios_c, month(fecha) <= MES_CORTE) |>
+    mutate(fecha_anio = year(fecha)) |>
+    summarise(valor = sum(Imp_mes, na.rm = TRUE) / 1e9, meses = n_distinct(fecha),
+              .by = c(CTY_NAME, fecha_anio)) |>
+    mutate(puesto = min_rank(desc(valor)), .by = fecha_anio)
+
+  # Apilado: el mayor arriba
+  nodos <- base_c |>
+    filter(CTY_NAME %in% names(paises_c)) |>
+    mutate(País = unname(paises_c[CTY_NAME]), x = match(fecha_anio, anios_c)) |>
+    arrange(x, valor) |>
+    mutate(ymin = cumsum(lag(valor + HUECO, default = 0)),
+           ymax = ymin + valor, ymid = (ymin + ymax) / 2, .by = x)
+
+  stopifnot(nrow(nodos) == length(paises_c) * length(anios_c),
+            all(nodos$meses == MES_CORTE))
+
+  # Cintas: transición suave (coseno) entre años consecutivos
+  t_c <- seq(0, 1, length.out = 60)
+  s_c <- (1 - cos(pi * t_c)) / 2
+
+  cintas <- nodos |>
+    arrange(País, x) |>
+    mutate(ymin2 = lead(ymin), ymax2 = lead(ymax), .by = País) |>
+    filter(!is.na(ymin2)) |>
+    reframe(
+      xx = x + ANCHO + t_c * (1 - 2 * ANCHO),
+      lo = ymin + s_c * (ymin2 - ymin),
+      hi = ymax + s_c * (ymax2 - ymax),
+      .by = c(País, x)
+    )
+
+  rotulo <- function(d) sprintf("%s  #%d  %.0f", d$País, d$puesto, d$valor)
+  extremo <- function(i, lado) {
+    d <- filter(nodos, x == i)
+    geom_text_repel(
+      data = d, aes(x, ymid, label = rotulo(d), colour = País),
+      nudge_x = lado * 0.18, direction = "y", hjust = if (lado < 0) 1 else 0,
+      size = 3, segment.colour = "grey70", min.segment.length = 0.2, seed = 1
+    )
+  }
+
+  # Años intermedios: rótulo solo si la barra es suficientemente alta
+  medios <- nodos |> filter(x %in% c(2, 3), valor >= 45)
+
+  ggplot() +
+    geom_ribbon(data = cintas,
+                aes(xx, ymin = lo, ymax = hi, fill = País, group = interaction(País, x)),
+                alpha = 0.55) +
+    geom_rect(data = nodos,
+              aes(xmin = x - ANCHO, xmax = x + ANCHO, ymin = ymin, ymax = ymax,
+                  fill = País)) +
+    geom_text(data = medios, aes(x, ymid, label = sprintf("#%d  %.0f", puesto, valor)),
+              size = 2.6, colour = "white", fontface = "bold") +
+    extremo(1, -1) +
+    extremo(length(anios_c), 1) +
+    scale_fill_manual(values = paleta_pais[unname(paises_c)], guide = "none") +
+    scale_colour_manual(values = paleta_pais[unname(paises_c)], guide = "none") +
+    scale_x_continuous(breaks = seq_along(anios_c), labels = anios_c,
+                       limits = c(0.25, length(anios_c) + 0.75)) +
+    labs(
+      title    = "Importaciones de EUA: diez principales orígenes",
+      subtitle = "Enero-octubre, miles de millones de US$. #: posición entre todos los orígenes",
+      x = NULL, y = NULL,
+      caption  = "Elaboración propia con base en US Census Bureau - International Trade API."
+    ) +
+    theme_bw() +
+    theme(panel.grid = element_blank(), panel.border = element_blank(),
+          axis.text.y = element_blank(), axis.ticks = element_blank())
+})
+
+p
+ggsave(here::here("Plots", "fig-ImpEUA-cintas.pdf"),
+       plot = p, width = 11, height = 7.5, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-ImpEUA-cintas.png"),
+       plot = p, width = 11, height = 7.5, dpi = 150)
+rm(p)
 ```
+
 
 ```{r}
 #| label: save-fig-exp-subpartidas
@@ -535,9 +640,45 @@ ggsave(here::here("Plots", "fig-exp-subpartidas.png"), p,
 rm(p)
 ```
 
+
+
 La manifestación más obvia de que los CGV centradas en Estados Unidos se están reorganizando, surge del examen de la evolución de sus importaciones según su país de origen.
 
-Tomando en cuenta los datos acumulados de enero 2025 a octubre 2026, los diez principales orígenes de las importaciones de EUA son México, Canadá, Vietnam, Taiwán, China, Corea del Sur, Alemania, Japón, Tailanda e Irlanda.
+```{r}
+#| label: fig-ImpEUA-CHN-MEX
+#| message: false
+#| warning: false
+#| echo: false
+#| out.width: "100%"
+#| fig-cap: "Importaciones de EUA, principales orígenes."
+#| fig-cap-location: top
+
+knitr::include_graphics(here::here("Plots", "fig-ImpEUA-CHN-MEX.png"))
+```
+
+
+```{r}
+#| label: tbl-tcac-imp-origenes
+#| echo: false
+#| tbl-cap: "Importaciones de EUA, principales orígenes: tasa de crecimiento anual compuesta (TCAC)"
+#| tbl-cap-location: top
+
+readRDS(here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
+```
+
+
+```{r}
+#| label: fig-ImpEUA-cintas
+#| echo: false
+#| out.width: "100%"
+#| fig-cap: "Importaciones de EUA: posición de los diez principales orígenes, enero-octubre de 2010, 2018, 2024 y 2026."
+#| fig-cap-location: top
+
+knitr::include_graphics(here::here("Plots", "fig-ImpEUA-cintas.png"))
+```
+
+
+omando en cuenta los datos acumulados de enero 2025 a octubre 2026, los diez principales orígenes de las importaciones de EUA son México, Canadá, Vietnam, Taiwán, China, Corea del Sur, Alemania, Japón, Tailanda e Irlanda.
 Este examen pone de manifiesto, de manera contundente, el impacto del nearshoring sobre México y cómo este ha logrado aprovechar las oportunidades que se derivan de este fenómeno, pero también muestra que otros países están cerrando la brecha que los separa de México, y que mantener el liderazgo en ese mercado demandará de una política comercial calibrada con precisión, de negociaciones delicadas con los EUA, y de políticas públicas que permiten superar "cuellos de botella" que ha impedido un crecimiento más acelerado de las exportaciones mexicanas.
 
 Nuestro análisis se inicia con la comparación de las exportaciones de México y China a EUA, mercado en el cual son los dos proveedores más importantes, y luego compara el desempeño de México con el de Vietnam y Taiwán, cuya participación porcentual es mucho menor, pero en rápido ascenso.
