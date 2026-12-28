@@ -26,8 +26,6 @@ bibliography: references.bib
 link-citations: true
 ---
 
-<!-- quarto::quarto_render("Quarto/C2_Revised_October_2026.qmd") -->
-
 ```{r}
 #| label: loadlibs
 #| echo: false
@@ -68,11 +66,12 @@ source(here::here("Scripts", "funciones.R"))
 
 # Datos: RDS/media_cloud_mensual.rds (Scripts/Query10_NS_MentionsMX.R; búsqueda
 # "nearshoring", colecciones nacionales de México y EUA, vía API).
-# Conteo mensual de menciones (barras) + media móvil de 3 meses (línea), una
-# figura por país, cada una con su propia escala en y, desde enero de 2017
-# hasta el último mes completo.
-# El título general lo pone el fig-cap del qmd; el título del panel solo
-# identifica el país. Guarda en Plots/ (PDF + PNG).
+# Conteo mensual de menciones (barras) + media móvil de 3 meses (línea), un
+# panel por país (EUA arriba, México abajo), cada uno con su propia escala en y,
+# desde enero de 2017 hasta el último mes completo.
+# El título general lo pone el fig-cap del qmd; el título de cada panel solo
+# identifica el país. La fuente va dentro de la imagen.
+# Guarda en Plots/fig_media_cloud_menciones (PDF + PNG).
 
 local({
 
@@ -143,15 +142,24 @@ local({
       warning("No se pudo reemplazar (¿abierto en otro programa?): ", ruta, call. = FALSE)
       return(invisible(FALSE))
     }
-    ggsave(ruta, plot = p, width = 10, height = 5, ...)
+    ggsave(ruta, plot = p, width = 10, height = 10, ...)
     message("✓ ", basename(ruta))
     invisible(TRUE)
   }
 
-  iwalk(figs_lista, \(p, nm) {
-    guardar_fig(p, here::here("Plots", paste0(nm, ".pdf")), device = cairo_pdf)
-    guardar_fig(p, here::here("Plots", paste0(nm, ".png")), dpi = 150)
-  })
+  # Panel 2x1 con la fuente al pie
+  panel <- patchwork::wrap_plots(
+    figs_lista$fig_media_cloud_menciones_usa,
+    figs_lista$fig_media_cloud_menciones_mex,
+    ncol = 1
+  ) +
+    patchwork::plot_annotation(
+      caption = "Fuente: Elaboración propia con base en datos de Media Cloud\n(búsqueda \"nearshoring\" en las colecciones de medios nacionales de EUA y México).",
+      theme = theme(plot.caption = element_text(size = 9, hjust = 0))
+    )
+
+  guardar_fig(panel, here::here("Plots", "fig_media_cloud_menciones.pdf"), device = cairo_pdf)
+  guardar_fig(panel, here::here("Plots", "fig_media_cloud_menciones.png"), dpi = 150)
 
 })
 ```
@@ -190,15 +198,25 @@ Fuente: <https://iot-analytics.com/what-ceos-talked-about-in-q3-2025-tariff-real
 
 En este mismo período, las menciones del "nearshoring" se han reducido considerablemente en la prensa mexicana y prácticamente han desaparecido de la prensa estadounidense, como se muestra en la @fig-nearshoringMX.
 
-Sin embargo, ni cambio en los temas que los CEOs discuten ni un cambio en los temas prominentes en la prensa son equivalentes a un cambio en lo que las empresas efectivamente hacen. La reducción en el interés mediático sobre el tema tampoco es un signo inequívoco de cambio en las decisiones empresariales. Por el contrario, como se mostrará en este capítulo, y a pesar de la incertidumbre discutida en el capítulo anterior, tanto la estructura global de las importaciones de EUA como específicamente las importaciones de ese país provenientes de México siguen cambiando aceleradamente. L
+```{r}
+#| label: fig-nearshoringMX
+#| fig-cap: "Menciones de nearshoring en medios en línea, EUA (arriba) y México (abajo), 2017-2026"
+#| fig-cap-location: top
+#| out.width: "100%"
+#| echo: false
 
-Estudios tempranos, asumiendo que el NS, si estaba teniendo lugar, debería reflejarse en cambios en los flujos de inversión extranjera directa, llegaron a la conclusión de que en los datos casi no mostraban evidencia de NS[@brenton2022a] e incluso argumentaron que la prioridad de política debería de ser el fortalecimiento de las CGV y su resiliencia, no su relocalización, que resultaría en pérdidas de eficiencia y reducción del bienestar global.
+knitr::include_graphics(here::here("Plots", "fig_media_cloud_menciones.png"))
+```
 
-Sin embargo, los **anuncios** de nueva inversión sugerían un cambio en la dirección futura de la IED. Cabía pues la posibilidad de que si bien a la altura de 2022 no hubiera evidencia de cambios en los flujos de inversión que habían tenido lugar hasta ese momento, el terreno estaba siendo preparado para cambios futuros. Después de todo, no se puede esperar que los flujos de inversión respondan de manera inmediata a cambios en las condiciones comerciales, ni siquiera en el caso de que exista confianza en que esos cambios serán duraderos [@gaurav2024]. El tema de los anuncios de inversión, para el caso concreto de México, de hecho se aborda más adelante en este capítulo.
+¿Es este cambio en los temas a los que prestan atención los gerentes generales y la prensa evidencia de que el nearshoring, si es que fue una ventana de oportunidad para México, ya ha dejado de serlo?  ¿Se trata, en otras palabras, de un tema cuyo momento ya pasó? Yendo un paso atrás: fue el nearshoring algo más que un tema prominente de conversación, que no se correspondió ni con cambios en los flujos comerciales ni con cambios en los fluos de inversión?
+
+Estudios tempranos, asumiendo que el NS, si estaba teniendo lugar, debería reflejarse en cambios en los flujos de inversión extranjera directa, llegaron a la conclusión de que en los datos casi no mostraban evidencia de NS[@brenton2020] e incluso argumentaron que la prioridad de política debería de ser el fortalecimiento de las CGV y su resiliencia, no su relocalización, que resultaría en pérdidas de eficiencia y reducción del bienestar global.
+
+Sin embargo, los **anuncios** de nueva inversión sugerían un cambio en la dirección futura de la IED. Cabía pues la posibilidad de que si bien el nearshoring no se se hubiera reflejado de manera inmediata en cambios en los flujos de IED se estuviera prepararndo el terreno estaba para cambios futuros. Después de todo, no se puede esperar que los flujos de inversión respondan de manera inmediata a cambios en las condiciones comerciales, ni siquiera en el caso de que exista confianza en que esos cambios serán duraderos [@gaurav2024]. El tema de los anuncios de inversión, para el caso concreto de México, de hecho se aborda más adelante en este capítulo.
 
 Otros autores advirtieron, además, que la reconfiguración de las CGV podía estar teniendo lugar por otros canales [@martínezgarciía2024]: la expansión de capacidades mediante reinversión de utilidades de empresas ya existentes, uso de "shelter companies" y tercerización de operaciones de manufactura y servicios de logística a firmas mexicanas[@durán-fernández2025].
 
-Trabajos más recientes [^1] y la evidencia que se presenta en este capítulo y el siguiente zanjan la cuestión sin ambigüedades: el cambio en la organización geográfica de las CGV y en los flujos comerciales es profundo e innegable. La pregunta, desde el punto de vista de México, no es si ese cambio está teniendo lugar; la pregunta es cómo sacar el mayor provecho de él, consolidar las ganancias que ya se han cosechado, y crear nuevas oportunidades para el crecimiento y diversificación de las exportaciones mexicanas a EUA, y para la profundización de las redes de proveeduría en México.
+Trabajos más recientes [^1] y la evidencia que se presenta en este capítulo zanjan la cuestión sin ambigüedades: el cambio en la organización geográfica de las CGV y en los flujos comerciales es profundo e innegable. La pregunta, desde el punto de vista de México, no es si ese cambio está teniendo lugar; la pregunta es cómo sacar el mayor provecho de él, consolidar las ganancias que ya se han cosechado, y crear nuevas oportunidades para el crecimiento y diversificación de las exportaciones mexicanas a EUA, y para la profundización de las redes de proveeduría en México.
 
 [^1]: Ver las referencias en el Capítulo 1, así como el apartado sobre evidencia econométrica en este capítulo
 
@@ -206,15 +224,14 @@ Si a pesar de ello existe en círculos empresariales la impresión de que NS en 
 
 ### Alcance del capítulo
 
-En este capítulo, tal y como se indica en su título, se hace una presentación minuciosa de los **datos** sobre la primera fase del nearshoring en México, que ya de 2018 a 2024. El enfoque es fundamentalmente descriptivo: se aspira a identificar y caracterizar los hechos y con ello sentar la base fáctica para las discusiones que se abordan en los demás capítulo del libro, pero también se hace una síntesis de los principales estudios econométricos que exploran los cambios en las relaciones comerciales entre EUA y México durante este período, que se inicia con el primer gobierno del presidente Trump.
+En este capítulo, tal y como se indica en su título, se hace una presentación minuciosa de los **datos** sobre el nearshoring en México, tanto en su primera fase, que se inicia en 2018, cuando el primer gobierno de Trump da inicio a una guerra comercial con China con políticas que fueron mantenidas luego por el gobierno de Biden, como en la segunda fase, que se inicia con el segundo gobierno de Trump y que marca un cambio más amplio y profundo de la política comercial de los Estados Unidos.
+Se incluye también una síntesis de los principales estudios econométricos que exploran los cambios en las relaciones comerciales entre EUA y México durante la primera fase del nearshoring.
 
-El capítulo se organiza en cuatro apartados, además de esta introducción.
+El capítulo se organiza de la siguiente manera: en el apartado 2 se presentan los datos generales de la evolución de las importaciones de Estados Unidos, por país de origen, desde enero 2010 hasta octubre 2026.  Aunque nuestro interés se centra en los cambios que tienen lugar a partir de 2018, se han incluido los datos de los 7 años anteriores con el propósito de mostrar justamente los cambios que tienen lugar a partir de esa fecha.  También se presentan en esta sección los datos generales de la evolución de las exportaciones mexicanas a EUA en este mismo período.
 
-En el apartado 2, se discuten los cambios en la distribución por origen de las importaciones de los Estados Unidos. Como se verá, países ganadores y perdedores (es decir, países que aumentan o ver disminuir su participación en ese mercado) cambian entre los años finales de la globalización ascendente, de 2010 a 2018, y esta primera fase del nearshoring, durante la cual México llega a convertirse en el mayor exportador al mercado de EUA, al tiempo que Vietnam y Taiwán se convierten en "estrellas ascendentes" en ese mercado.
+En apartado 3 se examina con más detalle el período 2018-2024.  Si en el apartado anterior el foco estuvo exclusivamente en los datos de comercio, aquí se describen con cierto detalle los cambios y los instrumentos de la nueva política comercial, y su impacto diferenciado por países y productos.  En el apartado 4 se hace lo propio con el período 2025-2026.  Los cambios en la política comercial son más complejos, algunos de los instrumentos son novedosos, y las diferenciaciones según país de origen más complejas, por lo que se dedica considerablemente más espacio que en el apartado anterior a la explicación de la política comercial y sus instrumentos y sus consecuencias sobre la posición competitiva de México, diferenciada por productos cuando corresponde.
 
-En la apartado 3 el foco se traslada a los cambios en la composición de las exportaciones mexicanas a EUA. Empezando con un análisis al mayor nivel de agregación, las Secciones del Sistema Armonizado, el apartado concluye con la identificación de las Partidas más importantes y dinámicas del portafolio exportador de México [^2].
-
-[^2]: Las partidas se ordenaron de mayor a menor según su participación porcentual en el total de exportaciones al final del período, y se seleccionar aquellas que, sumadas, representaran al menos el 80% del total de exportaciones de cada capítulo.
+ERNESTO:  PODRÍAMOS CONCLUIR ESTE CAPÍTULO CON LA DISCUSIÓN SOBRE LA RENEGOCIACION DEL T-MEC, Y DEJAR LOS OTROS DOS TEMAS INCLUIDOS EN LA VERSION ANTERIOR, QUE SON LA IED Y LOS IMPACTOS REGIONALES, PARA UN CAPÍTULO SEPARADO: ES UNA LINEA DE ARGUMENTACIÓN UN POCO DIFERENTE.  POR AHORA LO ESTOY DEJANDO TODO JUNTO, Y CON EL TEMA DE LA RENEGOCIACION AL FINAL PORQUE PARECE EL CIERRE LÓGICO DEL CAPÍTULO.  DEJO EL POSIBLE CAMBIO A TU CRITERIO.
 
 En el apartado 4 aborda el impacto regional del NS. A pesar de que por razones de confidencialidad la información de acceso pública es limitada, los datos disponibles permiten establecer patrones claramente diferenciados en la participación de diversos estados y regiones mexicanas; la división entre "dos Méxicos", ampliamente discutida en los estudios sobre el desarrollo económico del país, no se está reduciendo [@aroca2005b][@chiquiar2005a][@gómez2009b].
 
@@ -385,6 +402,7 @@ local({
 
   dir.create(here::here("Tablas"), showWarnings = FALSE)
   saveRDS(tabla, here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
+  save_as_docx(tabla, path = here::here("Tablas", "tabla_tcac_imp_origenes.docx"))
 })
 ```
 

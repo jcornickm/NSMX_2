@@ -298,7 +298,7 @@ Las imágenes fijas (`Images/nearshoring.png`, `Images/Directorio.png`) vienen d
 | `top_partidas_periodos.rds` y `.docx` | Tabla comparativa de partidas principales por periodo de identificación. | Explora_Top_Partidas_Periodos | revisión |
 | `top_partidas_competidores_periodos.rds` y `.docx` | Igual, para las partidas en competencia. | Explora_Top_Partidas_Competidores | revisión |
 | `tabla_correspondencias_sa.rds` y `.docx` | flextable de correspondencias entre nombres cortos y nomenclatura oficial del SA (Secciones, Capítulos y partidas de C2). Los datos de la tabla están en `RDS/tabla_correspondencias_sa_datos.rds`. | Prep08 | C2 (Anexo 7.3, chunk `tbl-correspondencias-sa`) |
-| `tabla_tcac_imp_origenes.rds` | flextable de TCAC por país de origen, con nota metodológica. | C2_C3 (chunk `save-tabla-tcac-imp-origenes`) | C2_C3 (chunk `tbl-tcac-imp-origenes`) |
+| `tabla_tcac_imp_origenes.rds` y `.docx` | flextable de TCAC por país de origen, con nota metodológica. | C2_C3 (chunk `save-tabla-tcac-imp-origenes`) | C2_C3 (chunk `tbl-tcac-imp-origenes`) |
 
 # Parte II. Catálogo de Queries y Preps
 

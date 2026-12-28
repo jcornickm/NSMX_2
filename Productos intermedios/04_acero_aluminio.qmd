@@ -23,18 +23,22 @@ Fuentes primarias: Federal Register, proclamaciones presidenciales, CBP (incluye
 
 ---
 
-# 1. Marco legal: tres proclamaciones en catorce meses
+*Actualización del 28 de diciembre de 2026: se incorporan la Proclamación 11032 (1 de junio de 2026) y la proclamación del 20 de julio sobre aluminio primario, y se corrigen las conclusiones que dependían de ellas. El resto del documento no se revisó.*
 
-A diferencia de autos (una sola proclamación base, luego moderada por acuerdos bilaterales), acero y aluminio han pasado por **tres rediseños sucesivos** de la misma base legal (Sección 232, Trade Expansion Act de 1962) en poco más de un año:
+# 1. Marco legal: rediseños sucesivos desde 2025
+
+A diferencia de autos (una sola proclamación base, luego moderada por acuerdos bilaterales), acero y aluminio han pasado por **varios rediseños sucesivos** de la misma base legal (Sección 232, Trade Expansion Act de 1962) en menos de año y medio:
 
 | Fecha | Instrumento | Cambio principal |
 |---|---|---|
 | **10 feb. 2025** | Proclamación 10895 (aluminio) y Proclamación 10896 (acero) | Restablecen el arancel al **25%** para ambos metales (el aluminio venía de 10% desde 2018) y **eliminan todas las exenciones y cuotas por país** vigentes desde el primer mandato (UE, Canadá, México, Japón, Australia, Corea del Sur, Brasil, Argentina, Reino Unido). Efectivo **12 de marzo de 2025** (The White House, 2025b; Federal Register, 2025d, 2025e). |
 | **3 jun. 2025** | Proclamación 10947 | Duplica el arancel de **25% a 50%** para acero y aluminio (y sus derivados) de forma general. Efectivo **4 de junio de 2025, 00:01 h**. El **Reino Unido queda excluido de la duplicación** (se mantiene en 25%), condicionado al cumplimiento del Acuerdo de Prosperidad Económica EE.UU.-Reino Unido del 8 de mayo de 2025 (Federal Register, 2025a; The White House, 2025a; White & Case LLP, 2025a). |
 | **19 ago. 2025** | Ampliación del proceso de inclusión de derivados (BIS/Comercio) | Se agregan **407 nuevas categorías de producto (códigos HTS)** a la lista de "derivados" sujetos al arancel — el mayor lote de adiciones hasta la fecha, cubriendo desde muebles metálicos hasta componentes eléctricos y de maquinaria (Federal Register, 2025c; Bureau of Industry and Security [BIS], 2025). |
-| **2 abr. 2026** | Proclamación 11021 | Reestructuración integral: elimina el sistema de "solo el valor del contenido metálico" para derivados y lo reemplaza por un sistema de **tasas escalonadas sobre el valor íntegro (full customs value)** del producto, definidas por **umbral de peso** del contenido metálico. Efectivo **6 de abril de 2026, 00:01 h**. Ver sección 4 (Federal Register, 2026; White & Case LLP, 2026; Perkins Coie LLP, 2026; Phillips Lytle LLP, 2026; BDO, 2026). |
+| **2 abr. 2026** | Proclamación 11021 | Reestructuración integral: elimina el sistema de "solo el valor del contenido metálico" para derivados y lo reemplaza por un sistema de **tasas escalonadas sobre el valor íntegro (full customs value)** del producto, definidas por **umbral de peso** del contenido metálico. Efectivo **6 de abril de 2026, 00:01 h**. Ver sección 4 (Federal Register, 2026a; White & Case LLP, 2026; Perkins Coie LLP, 2026; Phillips Lytle LLP, 2026; BDO, 2026). |
+| **1 jun. 2026** | Proclamación 11032 | Ajuste temporal (**8 jun. 2026 – 31 dic. 2027**) para los artículos del **Anexo I-C** (entre ellos equipo agrícola, cierta maquinaria y climatización): 25% base; **15% en total** (incluido NMF) para UE, Japón, Corea, Taiwán, Reino Unido, Suiza, Argentina y otros socios listados; Canadá y México bajo T-MEC pagan 25% **solo sobre el contenido no estadounidense**, mínimo efectivo 15%. No cambia los metales primarios (Federal Register, 2026b; Bown, 2026). |
+| **20 jul. 2026** | Proclamación sobre aluminio primario | Arancel reducido para empresas que inviertan en nueva capacidad de fundición en EE.UU. (Bown, 2026). |
 
-**Nota sobre estabilidad:** estas cuatro acciones son, en sí mismas, la base legal más antigua y probada del arsenal arancelario de la administración — la investigación de Sección 232 sobre acero y aluminio data originalmente de **2018** (primer mandato) (Congressional Research Service [CRS], 2025a), por lo que no hay debate sobre si la "amenaza a la seguridad nacional" subyacente es válida; el litigio y el debate público se concentran, en cambio, en el **diseño técnico** de cómo se factura el arancel sobre los derivados (sección 4-5), no en la legalidad del instrumento en sí.
+**Nota sobre estabilidad:** estas acciones son, en sí mismas, la base legal más antigua y probada del arsenal arancelario de la administración — la investigación de Sección 232 sobre acero y aluminio data originalmente de **2018** (primer mandato) (Congressional Research Service [CRS], 2025a), por lo que no hay debate sobre si la "amenaza a la seguridad nacional" subyacente es válida; el litigio y el debate público se concentran, en cambio, en el **diseño técnico** de cómo se factura el arancel sobre los derivados (sección 4-5), no en la legalidad del instrumento en sí.
 
 ## 1.1 Códigos HS/HTS cubiertos
 
@@ -45,9 +49,9 @@ A diferencia de autos (una sola proclamación base, luego moderada por acuerdos 
 | Derivados "sustancialmente" metálicos (tornillería, cables, estructuras, partes de maquinaria) | Anexo I-B de la Proclamación 11021 — códigos dispersos en Caps. 73, 76, 82, 83, 84, 85, 94, entre otros | 25% sobre valor íntegro |
 | Equipo industrial/eléctrico intensivo en metal (transformadores, tableros eléctricos) | Anexo III — categoría transitoria, expira **31 dic. 2027** | 15% (combinado con arancel NMF preexistente) |
 | Artículos con menos de 15% de peso en acero/aluminio/cobre | — | **0% — exentos de Sección 232** (de minimis por peso) |
-| Derivados con ≥85% del metal de origen o fundición estadounidense certificada | Varios | **10%** |
+| Derivados con ≥95% del metal de origen o fundición estadounidense certificada (≥85% desde el 8 jun. 2026) | Varios | **10%** |
 
-*Fuente: Federal Register (2026); BDO (2026).*
+*Fuente: Federal Register (2026a); BDO (2026).*
 
 Nota: el umbral de minimis (menos de 15% del peso del artículo) **no aplica** a mercancía clasificada directamente en los capítulos 72, 73, 74 (cobre) o 76 — es decir, el metal primario y semielaborado nunca puede beneficiarse del umbral de peso; este solo protege a productos manufacturados con bajo contenido metálico relativo (p. ej. electrodomésticos con carcasa plástica y pocos componentes metálicos).
 
@@ -67,7 +71,9 @@ Este es, para efectos del informe final, el hallazgo más importante del documen
 | **Canadá** | **50%** en la tasa general; mismo mecanismo de reducción condicionada a inversión en EE.UU. que México (abr.-may. 2026) | No | ídem (Supply Chain Dive, 2026) | Canadá anunció aranceles de represalia de hasta 50% sobre bienes estadounidenses el 25 de agosto de 2026 (fuera del alcance específico de acero/aluminio, pero parte del mismo deterioro bilateral; monitorear para la cronología). |
 | **China / Rusia / Bielorrusia / Irán** | 50% general; aluminio con contenido primario de estos cuatro países enfrenta un recargo específico (hasta **200%** para Rusia) independientemente de dónde se transformó por última vez | No aplica | Proclamación 10895 y modificaciones posteriores | Ver regla de "país de fundición" en sección 3.2. |
 
-**Síntesis de la brecha de percepción:** de los tres socios que en 2025 negociaron reducciones arancelarias ampliamente cubiertas como "acuerdos comerciales históricos" (UE, Japón, Corea), **ninguno obtuvo alivio en acero o aluminio**. Únicamente el Reino Unido —el primer país en cerrar un marco comercial, en mayo de 2025— consiguió una reducción real sobre metales. Este es un caso claro de brecha entre la narrativa pública ("EE.UU. cierra acuerdo con la UE/Japón/Corea") y el detalle jurídico real (esos acuerdos son, en lo que toca a metales, prácticamente irrelevantes).
+**Excepción desde junio de 2026:** la tabla se refiere al arancel general y a los metales primarios. Para los derivados y equipo del Anexo I-C, la Proclamación 11032 da un trato más favorable a la UE, Japón, Corea y otros socios con acuerdo, y a México y Canadá por el contenido estadounidense (ver sección 1) (Federal Register, 2026b).
+
+**Síntesis de la brecha de percepción:** de los tres socios que en 2025 negociaron reducciones arancelarias ampliamente cubiertas como "acuerdos comerciales históricos" (UE, Japón, Corea), **ninguno obtuvo en esos acuerdos alivio en acero o aluminio**; el alivio llegó en junio de 2026, y solo para una lista acotada de derivados (Federal Register, 2026b). En metales primarios, únicamente el Reino Unido —el primer país en cerrar un marco comercial, en mayo de 2025— consiguió una reducción real sobre metales. Este es un caso claro de brecha entre la narrativa pública ("EE.UU. cierra acuerdo con la UE/Japón/Corea") y el detalle jurídico real (esos acuerdos, en sí mismos, no tocaron los metales).
 
 ---
 
@@ -121,7 +127,7 @@ El caso, presentado como *Express Fasteners v. United States*, no ha sido resuel
 
 ## 4.3 La reforma de abril de 2026: de "contenido declarado" a "valor íntegro por umbral de peso"
 
-La Proclamación 11021 (2 abr. 2026) resolvió esta ambigüedad, pero no a favor de la fórmula original: **eliminó por completo el concepto de "arancel solo sobre el contenido de metal"** y lo sustituyó por el sistema de tasas escalonadas sobre el valor íntegro, descrito en la tabla de la sección 1.1, con el umbral definido por **porcentaje de peso** (no de valor) del contenido metálico (Federal Register, 2026; GHY International, 2026). La justificación oficial citada en la proclamación es "fortalecer la eficacia y durabilidad" del programa arancelario frente a la "sobrecapacidad global" y "prácticas comerciales distorsivas"; no cita explícitamente la sub-declaración de valor como motivo, pero el cambio de metodología —de un criterio de *valor* fácilmente manipulable por precios de transferencia entre proveedor e importador, a un criterio de *peso físico* verificable en aduana— es exactamente la corrección técnica que un problema de sub-declaración de valor requeriría. El Instituto Americano del Hierro y el Acero (AISI, 2026) celebró la medida explícitamente por "simplificar el proceso de aplicación de los aranceles a productos derivados críticos" y garantizar "el pleno beneficio del arancel del 50%" para tubería de acero — es decir, una confirmación indirecta, desde el lado de la industria beneficiaria, de que el sistema anterior no estaba capturando el valor completo que la política pretendía gravar.
+La Proclamación 11021 (2 abr. 2026) resolvió esta ambigüedad, pero no a favor de la fórmula original: **eliminó por completo el concepto de "arancel solo sobre el contenido de metal"** y lo sustituyó por el sistema de tasas escalonadas sobre el valor íntegro, descrito en la tabla de la sección 1.1, con el umbral definido por **porcentaje de peso** (no de valor) del contenido metálico (Federal Register, 2026a; GHY International, 2026). La justificación oficial citada en la proclamación es "fortalecer la eficacia y durabilidad" del programa arancelario frente a la "sobrecapacidad global" y "prácticas comerciales distorsivas"; no cita explícitamente la sub-declaración de valor como motivo, pero el cambio de metodología —de un criterio de *valor* fácilmente manipulable por precios de transferencia entre proveedor e importador, a un criterio de *peso físico* verificable en aduana— es exactamente la corrección técnica que un problema de sub-declaración de valor requeriría. El Instituto Americano del Hierro y el Acero (AISI, 2026) celebró la medida explícitamente por "simplificar el proceso de aplicación de los aranceles a productos derivados críticos" y garantizar "el pleno beneficio del arancel del 50%" para tubería de acero — es decir, una confirmación indirecta, desde el lado de la industria beneficiaria, de que el sistema anterior no estaba capturando el valor completo que la política pretendía gravar.
 
 ## 4.4 Ejemplo numérico ilustrativo
 
@@ -182,8 +188,8 @@ Este sector tiene, de forma más nítida que autos, dos bloques de cabildeo con 
 
 # 8. Síntesis para el informe final
 
-1. Acero y aluminio son, junto con autos, el otro pilar "sectorial" (S. 232) del arsenal arancelario — jurídicamente más estable que IEEPA/S.122/S.301 en cuanto al *nivel* de la tasa, pero el instrumento **con más cambios de diseño técnico** de todo el arsenal (tres proclamaciones y una reestructuración integral en catorce meses).
-2. La narrativa pública de "acuerdos comerciales" con la UE, Japón y Corea en 2025 **no se extiende a acero ni aluminio** — de los tres, ninguno logró reducción; solo el Reino Unido tiene una tasa preferencial real. Este es un ejemplo claro, y verificable con fuentes primarias, de brecha entre cobertura mediática y contenido jurídico real — el mismo tipo de brecha de jure/de facto que motivó este documento, aplicada esta vez a la política exterior en vez de a la valoración aduanera.
+1. Acero y aluminio son, junto con autos, el otro pilar "sectorial" (S. 232) del arsenal arancelario — jurídicamente más estable que IEEPA/S.122/S.301 en cuanto al *nivel* de la tasa, pero el instrumento **con más cambios de diseño técnico** de todo el arsenal (sucesivas proclamaciones y una reestructuración integral en poco más de un año).
+2. La narrativa pública de "acuerdos comerciales" con la UE, Japón y Corea en 2025 **no se extendió a acero ni aluminio** — en metales primarios solo el Reino Unido tiene una tasa preferencial; desde junio de 2026 los tres tienen alivio en los derivados del Anexo I-C (Federal Register, 2026b). Este es un ejemplo claro, y verificable con fuentes primarias, de brecha entre cobertura mediática y contenido jurídico real — el mismo tipo de brecha de jure/de facto que motivó este documento, aplicada esta vez a la política exterior en vez de a la valoración aduanera.
 3. El caso más importante de brecha de jure/de facto documentada en este proyecto hasta la fecha: durante ~10 meses (jun. 2025-abr. 2026), la regla publicada preveía arancel solo sobre el "contenido de metal" declarado, pero la aplicación real —al menos en un sector, con litigio activo (*Express Fasteners*)— fue distinta y contenciosa, lo que llevó a un rediseño completo hacia un sistema de valor íntegro por umbral de peso, técnicamente más verificable pero también, en la mayoría de los casos, más gravoso.
 4. Las reglas de origen "melted and poured"/"smelted and cast" muestran el mismo patrón en el frente de origen geográfico: la regla existió meses o años antes de que CBP tuviera capacidad operativa de verificarla, con el caso de México como ejemplo documentado (regla desde jul. 2024, mecanismo de verificación conjunta recién en jul. 2026).
 5. El cabildeo en este sector muestra un patrón inverso al de autos: los productores primarios (no los usuarios industriales) son quienes han obtenido resultados de política documentados.
@@ -200,6 +206,8 @@ American Iron and Steel Institute. (2026, abril). *AISI applauds action to maint
 Barnes Richardson & Colburn LLP. (2025, junio). *CBP guidance on duties on imports of steel and steel derivative products*. https://www.barnesrichardson.com/cbp-guidance-on-duties-on-imports-of-steel-and-steel-derivative-products
 
 BDO. (2026). *Section 232 metals tariffs expanded and recalibrated: What importers need to know*. https://www.bdo.com/insights/tax/section-232-metals-tariffs-expanded-and-recalibrated-what-importers-need-to-know
+
+Bown, C. P. (2026). *Trump's trade war timeline 2.0: An up-to-date guide*. Peterson Institute for International Economics. https://www.piie.com/blogs/realtime-economics/2025/trumps-trade-war-timeline-20-date-guide
 
 Bureau of Industry and Security, U.S. Department of Commerce. (2025, 19 de agosto). *Department of Commerce adds 407 product categories to steel and aluminum tariffs* [comunicado de prensa]. https://www.bis.gov/press-release/department-commerce-adds-407-product-categories-steel-aluminum-tariffs
 
@@ -223,7 +231,9 @@ Federal Register. (2025d, 5 de marzo). *Implementation of duties on aluminum pur
 
 Federal Register. (2025e, 16 de junio). *Implementation of duties on steel pursuant to Proclamation 10896*. https://www.federalregister.gov/documents/2025/06/16/2025-11067/implementation-of-duties-on-steel-pursuant-to-proclamation-10896-adjusting-imports-of-steel-into-the
 
-Federal Register. (2026, 9 de abril). *Strengthening actions taken to adjust imports of aluminum, steel, and copper into the United States*. https://www.federalregister.gov/documents/2026/04/09/2026-06960/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states
+Federal Register. (2026a, 9 de abril). *Strengthening actions taken to adjust imports of aluminum, steel, and copper into the United States*. https://www.federalregister.gov/documents/2026/04/09/2026-06960/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states
+
+Federal Register. (2026b, 4 de junio). *Further adjusting the tariff regimes for imports of aluminum, steel, and copper into the United States* [Proclamación 11032]. https://www.govinfo.gov/content/pkg/FR-2026-06-04/pdf/2026-11314.pdf
 
 Food Dive. (2025). *Packaging sector warns 50% tariffs on steel and aluminum will drive up food costs*. https://www.fooddive.com/news/packaging-manufacturers-tariffs-steel-aluminum-doubled/749792/
 

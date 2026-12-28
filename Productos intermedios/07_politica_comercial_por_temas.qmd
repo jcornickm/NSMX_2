@@ -1,0 +1,296 @@
+---
+title: "Política comercial de EE.UU. 2017–2026: Trump I, Biden y Trump II"
+subtitle: "Documento de trabajo N.º 7 — Síntesis por temas"
+author: "DRP Research"
+date: "2026-12-28"
+format:
+  docx:
+    toc: true
+    number-sections: true
+lang: es
+---
+
+# Alcance y síntesis
+
+Este documento resume, por tema, las medidas arancelarias de tres gobiernos, con énfasis en China, acero y aluminio, autos y autopartes, y México. Complementa la cronología detallada de la segunda administración Trump (documento N.º 2). El período Trump I–Biden va de enero de 2017 al 20 de enero de 2025; Trump II se cubre hasta agosto de 2026, y lo posterior va en nota al pie. No se incluyen antidumping ni derechos compensatorios, ni la política industrial (CHIPS, IRA).
+
+| Tema | Trump I (2017–2021) | Biden (2021–2025) | Trump II (2025–ago. 2026) |
+|:--|:--|:--|:--|
+| China | Sección 301 por listas; represalia; acuerdo Fase Uno | Mantiene la Sección 301 y la sube en sectores estratégicos | Suma capas globales y específicas; escalada a 125% y tregua |
+| Acero y aluminio | 232: 25% y 10%, con exenciones y cuotas | Sustituye aranceles por cuotas con aliados; cierra el transbordo por México | Elimina exenciones; 25% y luego 50% |
+| Autos y autopartes | Investigación 232 sin aranceles; reglas T-MEC | Sin cambios generales; vehículos eléctricos chinos al 100% | 232 de 25%, con techos de 15% para algunos socios |
+| México | Salvaguardias, 232 (2018–2019), amenaza por migración, T-MEC | "Melt and pour" para acero; fundición para aluminio | IEEPA, 232 y Sección 301 global, con excepción parcial T-MEC |
+
+La ruptura con el régimen anterior ocurre en 2018. Biden la conservó y la escaló de forma selectiva. Trump II la generaliza: pasa de aranceles por producto o por adversario a aranceles sobre casi todos los socios.
+
+# China
+
+## Trump I: la Sección 301
+
+El USTR abrió la investigación en agosto de 2017 sobre transferencia de tecnología y propiedad intelectual. Los aranceles se aplicaron por listas (Congressional Research Service [CRS], 2019; White & Case LLP, 2020):
+
+Las listas son paquetes de fracciones arancelarias agregados por rondas. Se empezó por bienes industriales y se dejó para el final el consumo más visible.
+
+| Lista | Vigencia y arancel adicional | USD miles de millones | Contenido a grandes rasgos | Subpartidas del anexo |
+|:--|:--|--:|:-----|:----|
+| 1 | 6 jul. 2018: 25% | 34 | 818 líneas. Bienes de capital e industriales: maquinaria, aeroespacial, componentes electrónicos, vehículos | Autos y camiones, arneses, instrumental médico, parte de almacenamiento y de tableros |
+| 2 | 23 ago. 2018: 25% | 16 | 279 líneas. Semiconductores, plásticos, químicos, material ferroviario | Tractocamiones, parte de los tableros |
+| 3 | 24 sep. 2018: 10%; 25% desde el 10 may. 2019 | 200 | 5.745 líneas. La más amplia, intermedios y consumo: químicos, alimentos, muebles, materiales de construcción, autopartes, insumos electrónicos | Servidores, autopartes, parte de equipo de redes, televisores, tableros, almacenamiento y asientos |
+| 4A | 1 sep. 2019: 15%; 7,5% desde el 14 feb. 2020 | 120 | Consumo: ropa, calzado y otros bienes finales | Parte de equipo de redes, televisores y asientos |
+| 4B | Prevista para el 15 dic. 2019; suspendida, nunca se aplicó | 160 | Lo más visible: celulares, laptops, juguetes, consolas, monitores | Una fracción de televisores |
+
+El contenido es una descripción resumida (CRS, 2019; Great Lakes Customs Law, 2026; Thompson Hine, 2019; USTR, 2018b). Cada lista es heterogénea: la cobertura legal la define la fracción arancelaria.
+
+El acuerdo Fase Uno se firmó el 15 de enero de 2020 y entró en vigor el 14 de febrero. Redujo la Lista 4A, pero dejó intactas las Listas 1 a 3 (White & Case LLP, 2020). China quedó más de 40% por debajo de las compras de bienes comprometidas para 2020 (Bown, 2021). Hubo además exclusiones temporales por producto.
+
+El arancel promedio de EE.UU. sobre China pasó de alrededor de 3% en enero de 2018 a 19,3% en febrero de 2020, con dos tercios de las importaciones cubiertas. El de China sobre EE.UU. pasó de 8% a 21% (Bown, 2026a).
+
+## Biden: continuidad y alzas selectivas
+
+El 5 de mayo de 2022 comenzó la revisión estatutaria de cuatro años. Concluyó en mayo de 2024, con determinación final en septiembre (White & Case LLP, 2024):
+
+| Producto | Antes | Después | Vigencia |
+|:--|:--|--:|:--|
+| Vehículos eléctricos | 25% | 100% | 27 sep. 2024 |
+| Acero y aluminio | 0% o 7,5% | 25% | 27 sep. 2024 |
+| Semiconductores | 25% | 50% | 1 ene. 2025 |
+| Celdas solares | 25% | 50% | 27 sep. 2024 |
+| Baterías de litio no vehiculares, grafito, imanes | según producto | 25% | 1 ene. 2026 |
+
+El promedio casi no se movió: 20,7% en enero de 2025 (Bown, 2026a). El cambio fue de composición, no de nivel.
+
+En octubre de 2022 se añadieron controles a la exportación de semiconductores avanzados y de equipo para fabricarlos (Bureau of Industry and Security [BIS], 2022). No son aranceles, pero son parte central del conflicto con China.
+
+## Trump II
+
+Las capas nuevas se suman a la Sección 301 de 2018–2024, que sigue vigente (documento N.º 2; Federal Register, 2026b, 2026c; *Learning Resources, Inc. v. Trump*, 2026):
+
+| Fecha | Medida | Arancel adicional sobre China |
+|:--|:--|:--|
+| 4 feb. 2025 | IEEPA, fentanilo | 10% |
+| 4 mar. 2025 | IEEPA, fentanilo | 20% |
+| 2–9 abr. 2025 | IEEPA, "recíproco" | 34%, 84% y 125% |
+| 12 may. 2025 | Tregua de Ginebra | recíproco baja a 10% |
+| 10 nov. 2025 | E.O. 14357 | fentanilo baja a 10% |
+| 20 feb. 2026 | La Corte Suprema anula los aranceles IEEPA; Sección 122 desde el 24 feb. | 10% global |
+| 24 jul. 2026 | Sección 301 por trabajo forzado | 12,5% |
+
+La Sección 301 por trabajo forzado no se acumula con los productos sujetos a la Sección 232 (EY, 2026).
+
+# Acero y aluminio
+
+## Trump I
+
+El 8 de marzo de 2018 se impusieron, al amparo de la Sección 232, 25% al acero y 10% al aluminio (Proclamaciones 9705 y 9704), vigentes desde el 23 de marzo. La UE, Canadá y México quedaron exentos hasta el 1 de junio (CRS, 2019).
+
+- **Cuotas o exención:** Australia quedó exenta; Argentina aceptó cuotas en ambos metales; Brasil y Corea del Sur, en acero (CRS, 2019).
+- **Turquía:** el arancel al acero subió a 50% entre el 13 de agosto de 2018 y el 21 de mayo de 2019 (Proclamación 9886; Federal Register, 2019).
+- **Canadá y México:** se eliminaron los aranceles y las represalias en mayo de 2019, condición práctica para ratificar el T-MEC (White & Case LLP, 2019).
+- **Derivados:** la Proclamación 9980 extendió los aranceles a clavos, cables y otros derivados desde febrero de 2020 (Federal Register, 2020a).
+- **Aluminio canadiense:** se repuso 10% sobre el aluminio sin alear el 16 de agosto de 2020 y se retiró con efecto al 1 de septiembre (Federal Register, 2020b).
+
+## Biden
+
+Biden no retiró la Sección 232; la convirtió en cuotas arancelarias con aliados:
+
+| Socio | Vigencia | Volumen libre de arancel 232 |
+|:--|:--|:--|
+| UE | 1 ene. 2022 | 3,3 millones t de acero; 18.000 t de aluminio en bruto y 366.040 t semielaborado (Federal Register, 2022a, 2022b) |
+| Japón | 1 abr. 2022 | 1,25 millones t de acero; sin acuerdo de aluminio (CBS News, 2022; Federal Register, 2022c) |
+| Reino Unido | 1 jun. 2022 | 500.000 t de acero y 21.600 t de aluminio (White & Case LLP, 2022) |
+| Ucrania | 2022–2025 | suspensión temporal (CRS, 2025) |
+
+El 10 de julio de 2024 cambió el trato a México (Federal Register, 2024):
+
+- **Acero:** 25% si no fue fundido y vertido (*melted and poured*) en México, Canadá o EE.UU.
+- **Aluminio:** 10% si el país de fundición primaria o de colada más reciente es China, Bielorrusia o Irán; el de origen ruso ya pagaba 200%.
+
+Los paneles de la OMC concluyeron en diciembre de 2022 que los aranceles 232 violaban el GATT, en los casos de China, Noruega, Suiza y Turquía. EE.UU. apeló ante un Órgano de Apelación inoperante (Wiley Rein LLP, 2023).
+
+En China se acumulan la 232 y la 301: desde septiembre de 2024, buena parte del acero y aluminio paga 25% adicional por la 301 (ver Anexo).
+
+## Trump II
+
+| Fecha | Cambio |
+|:--|:--|
+| 12 mar. 2025 | 25% para ambos metales, sin exenciones ni cuotas por país (Proclamaciones 10895 y 10896) |
+| 4 jun. 2025 | 50%; el Reino Unido se mantiene en 25% (Proclamación 10947) |
+| 18 ago. 2025 | 407 categorías de derivados adicionales |
+| 6 abr. 2026 | Tasas escalonadas sobre el valor total (Proclamación 11021): 50% metales; 25% derivados; 15% cierto equipo |
+| 8 jun. 2026 | Ajuste temporal hasta 2027 para artículos del Anexo I-C (Proclamación 11032) |
+| 20 jul. 2026 | Arancel reducido al aluminio primario para quien invierta en nueva fundición en EE.UU. (Bown, 2026b) |
+
+Fuente: documento N.º 4 de este proyecto y Federal Register (2025a, 2025b, 2025c, 2026a, 2026d).
+
+Para los metales, México y Canadá siguen pagando la tasa general de 50%. La Proclamación 11032 sí da alivio en una lista acotada de derivados y equipo (Anexo I-C), del 8 de junio de 2026 al 31 de diciembre de 2027 (Federal Register, 2026d):
+
+- **Tasa base:** 25%.
+- **Canadá y México, si cumplen T-MEC:** 25% solo sobre el contenido no estadounidense, con un arancel efectivo mínimo de 15%.
+- **UE, Japón, Corea, Reino Unido y otros socios con acuerdo:** 15% en total, incluido el arancel NMF.
+
+# Autos y autopartes
+
+## Trump I y Biden
+
+En mayo de 2018 se abrió una investigación 232 sobre autos. No derivó en aranceles durante el primer gobierno, pero sus conclusiones de 2019 sirvieron de base para los de 2025. Hasta enero de 2025 regían las tasas NMF (2,5% autos; 25% camiones ligeros) y 0% para los vehículos que cumplían el T-MEC.
+
+El T-MEC, firmado el 30 de noviembre de 2018 y vigente desde el 1 de julio de 2020, endureció las reglas de origen (75% de contenido regional, contenido de valor laboral, y 70% de acero y aluminio regional).
+
+Junto al tratado se firmaron cartas paralelas. Ante una futura medida 232 sobre autos, EE.UU. debía excluir de ella, para México, 2,6 millones de vehículos de pasajeros al año, los camiones ligeros y USD 108.000 millones anuales en autopartes (U.S. Trade Representative [USTR], 2018a).
+
+Bajo Biden el cambio relevante fue frente a China: vehículos eléctricos al 100%.
+
+## Trump II
+
+La Proclamación 10908 (26 de marzo de 2025) impuso 25% a los vehículos (desde el 3 de abril) y a las autopartes (desde el 3 de mayo), sin aplicar las exclusiones de las cartas paralelas (Reuters, 2025).
+
+El 29 de abril de 2025 se añadieron una compensación parcial para las autopartes que importan las ensambladoras en EE.UU. y reglas para evitar la acumulación con los aranceles al acero y al aluminio (Bown, 2026b).
+
+| Origen | Vehículos | Autopartes |
+|:--|:--|:--|
+| México, cumple T-MEC | 25% sobre el contenido no estadounidense | 0% |
+| Japón, Corea del Sur, UE | 15% | 15% |
+| Reino Unido | 10% dentro de cuota | 10% |
+| China | NMF + 301 + 232 (25%) | NMF + 301 + 232 (25%) |
+
+Fuente: documentos N.º 2 y N.º 3 de este proyecto. La fila de China omite las capas IEEPA vigentes hasta febrero de 2026.
+
+Con 40% de contenido estadounidense, el arancel efectivo de un vehículo mexicano es 15%, igual en apariencia al de Japón o la UE, pero condicionado a certificar origen T-MEC y contenido de EE.UU. Desde noviembre de 2025 hay además una 232 sobre camiones medianos y pesados (25%) y autobuses (10%) (Federal Register, 2025d).
+
+# México y el resto
+
+## Trump I y Biden
+
+- **Salvaguardias (Sección 201):** desde el 7 de febrero de 2018, aranceles o cuotas arancelarias a paneles solares y lavadoras, sin excluir a México (CRS, 2019).
+- **Represalia de México:** el 5 de junio de 2018, sobre unos USD 3.600 millones de exportaciones estadounidenses; retirada en mayo de 2019 (White & Case LLP, 2019).
+- **Migración:** el 30 de mayo de 2019 se anunció un arancel IEEPA de 5% a todo producto mexicano, que subiría hasta 25%. Se suspendió el 7 de junio (EY, 2019). Es el antecedente directo de 2025.
+- **T-MEC:** sustituye al TLCAN el 1 de julio de 2020.
+
+## Trump II
+
+| Fecha | Trato a México |
+|:--|:--|
+| 4 mar. 2025 | 25% IEEPA |
+| 6 mar. 2025 | exención para bienes que cumplen T-MEC |
+| 31 jul. 2025 | prórroga; se evita el alza anunciada a 30% |
+| 20 feb. 2026 | IEEPA anulada; Sección 122 de 10% desde el 24 feb. |
+| 24 jul. 2026 | Sección 301 de 10%; exentos los bienes T-MEC, acero, aluminio y autos |
+
+Fuente: documento N.º 2; Federal Register (2026b, 2026c) y EY (2026).
+
+Para el resto del mundo, el eje fue el arancel "recíproco" del 2 de abril de 2025 (10% a 50%), los acuerdos marco bilaterales y las Secciones 122 y 301 que lo reemplazaron. Otras 232 cubren cobre, madera, camiones, ciertos chips avanzados y productos farmacéuticos; la de minerales críticos ordenó negociar, sin imponer arancel (Bown, 2026b).
+
+Canadá tiene además un frente propio: el 20 de julio de 2026 se invocó la Sección 338 por el trato a autos, lácteos y bebidas alcohólicas estadounidenses, con 50% sobre una lista de productos desde el 22 de agosto (Bown, 2026b).[^post]
+
+[^post]: Después del corte (Bown, 2026b): el 8 de septiembre entraron en vigor las represalias canadienses, por el mismo monto que las medidas estadounidenses (USD 27.600 millones, documento N.º 2); el 15 y el 29 de septiembre EE.UU. modificó sus aranceles y prohibió ciertas importaciones de Canadá; tras la cumbre del 23–25 de septiembre, EE.UU. y China acordaron trato arancelario más favorable para unos USD 30.000 millones en cada sentido; y el 11 de diciembre el USTR declaró accionables, bajo la Sección 301, las políticas de México sobre exceso de capacidad manufacturera, sin imponer todavía medidas.
+
+# Anexo: cobertura de la Sección 301 por subpartida {.unnumbered}
+
+Arancel 301 **adicional** sobre productos de China al 20 de enero de 2025, según la nota 20 y la nota 31 del capítulo 99 del arancel de EE.UU. (U.S. International Trade Commission [USITC], 2026). No incluye el arancel NMF, la Sección 232, las capas de 2025–2026 ni las exclusiones por producto. La pertenencia a las listas se leyó en la edición vigente en 2026, con su nomenclatura actual. Las fracciones se indican con los dígitos que siguen a la subpartida.
+
+| SA | Producto | Lista (fracciones) | Adicional |
+|:--|:--|:--|--:|
+| 847150 | Servidores | 3 | 25% |
+| 847170 | Almacenamiento de datos | 1 (.30, .40, .60, .90); 3 (.10, .20, .50) | 25% |
+| 851762 | Equipo de redes | 3 (8517.62.00.10 y .20) | 25% |
+| | | 4A (8517.62.00.90) | 7,5% |
+| 852872 | Televisores | 3 (.04, .12, .20, .24, .28, .36, .40, .44) | 25% |
+| | | 4A (.08, .32, .48, .52, .56, .62, .64, .68, .72, .76, .80, .84, .97) | 7,5% |
+| | | 4B (.16) | 0% |
+| 853710 | Tableros eléctricos | 1 (.60, .80); 2 (.30); 3 (.91) | 25% |
+| 854430 | Arneses | 1 | 25% |
+| 870322 | Autos 1.0–1.5 L | 1 | 25% |
+| 870323 | Autos 1.5–3.0 L | 1 | 25% |
+| 870380 | Autos eléctricos | Revisión de cuatro años (antes 25%) | 100% |
+| 870421 | Camiones diésel hasta 5 t | 1 | 25% |
+| 870422 | Camiones diésel 5–20 t | 1 | 25% |
+| 870431 | Camiones gasolina hasta 5 t | 1 | 25% |
+| 870121–29 | Tractocamiones | 2 | 25% |
+| 870829 | Partes de carrocería | 3 | 25% |
+| 870899 | Otras autopartes | 3 | 25% |
+| 940191 | Partes de asientos, de madera | 3 (.90) | 25% |
+| | | 4A (.15, .20) | 7,5% |
+| 940199 | Partes de asientos, otras | 3 (.35, .90) | 25% |
+| | | 4A (.10, .25) | 7,5% |
+| 901890 | Instrumental médico | 1 (.20, .30, .60, .75) | 25% |
+| | | No figura (.10, .40, .50, .64, .68, .80) | 0% |
+
+**Acero y aluminio** (número de fracciones a 8 dígitos por capítulo; son conteos de líneas, no de valor importado):
+
+| Capítulo | Total | Revisión de cuatro años (25%) | Lista 2 (25%) | Lista 3 (25%) | Lista 4A (7,5%) | No figura |
+|:--|--:|--:|--:|--:|--:|--:|
+| 72 Hierro y acero | 262 | 213 | 0 | 38 | 8 | 3 |
+| 73 Manufacturas de hierro o acero | 250 | 79 | 6 | 134 | 23 | 8 |
+| 76 Aluminio | 63 | 32 | 2 | 19 | 8 | 2 |
+
+# Referencias {.unnumbered}
+
+Bown, C. P. (2021). *The US-China trade war and phase one agreement* (WP 21-2). Peterson Institute for International Economics. <https://www.piie.com/sites/default/files/documents/wp21-2.pdf>
+
+Bown, C. P. (2026a, 22 de agosto). *US-China trade war tariffs: An up-to-date chart*. Peterson Institute for International Economics. <https://www.piie.com/node/13948>
+
+Bown, C. P. (2026b). *Trump's trade war timeline 2.0: An up-to-date guide*. Peterson Institute for International Economics. <https://www.piie.com/blogs/realtime-economics/2025/trumps-trade-war-timeline-20-date-guide>
+
+Bureau of Industry and Security. (2022, 13 de octubre). *Implementation of additional export controls: Certain advanced computing and semiconductor manufacturing items* (87 FR 62186). <https://www.federalregister.gov/documents/2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor>
+
+Congressional Research Service. (2019, junio). *Escalating U.S. tariffs: Timeline* (IN10943). <https://www.everycrsreport.com/files/20190621_IN10943_da71e2c5490585c4d74b1bd9d8dcc6cdf9d3b914.html>
+
+CBS News. (2022, 7 de febrero). *U.S. to lift Trump-era tariff on Japanese steel*. <https://www.cbsnews.com/amp/news/tariff-japan-steel-united-states-lift>
+
+Congressional Research Service. (2025). *Expanded Section 232 tariffs on steel and aluminum* (IN12519). <https://www.everycrsreport.com/files/2025-05-21_IN12519_af9a5fb6475d88dcd541c76cd745052f675f712d.html>
+
+EY. (2019, 10 de junio). *US pauses implementation of sweeping tariffs on Mexico*. <https://taxnews.ey.com/news/2019-1065-us-pauses-implementation-of-sweeping-tariffs-on-mexico-approves-new-exclusions-for-certain-products-from-section-301-tariffs-on-imports-from-china>
+
+EY. (2026, julio). *USTR finalizes Section 301 forced labor tariffs on 60 economies*. <https://globaltaxnews.ey.com/news/2026-1607>
+
+Federal Register. (2019, 21 de mayo). *Adjusting imports of steel into the United States* (Proclamación 9886). <https://www.govinfo.gov/content/pkg/FR-2019-05-21/pdf/2019-10759.pdf>
+
+Federal Register. (2020a, 29 de enero). *Proclamation 9980*. <https://www.federalregister.gov/documents/full_text/xml/2020/01/29/2020-01806.xml>
+
+Federal Register. (2020b, 30 de octubre). *Adjusting imports of aluminum into the United States*. <https://www.govinfo.gov/content/pkg/FR-2020-10-30/pdf/2020-24200.pdf>
+
+Federal Register. (2022a, 3 de enero). *Adjusting imports of steel into the United States* (Proclamación 10328, UE). <https://www.govinfo.gov/content/pkg/FR-2022-01-03/pdf/2021-28516.pdf>
+
+Federal Register. (2022b, 3 de enero). *Adjusting imports of aluminum into the United States* (Proclamación 10327, UE). <https://www.govinfo.gov/content/pkg/DCPD-202101091/pdf/DCPD-202101091.pdf>
+
+Federal Register. (2022c, 1 de abril). *Adjusting imports of steel into the United States* (Proclamación 10356, Japón). <https://govinfo.gov/content/pkg/FR-2022-04-01/pdf/2022-07136.pdf>
+
+Federal Register. (2024, 15 de julio). *Proclamations 10782 and 10783*. <https://govinfo.gov/content/pkg/FR-2024-07-15/pdf/2024-15632.pdf>
+
+Federal Register. (2025a, 18 de febrero). *Adjusting imports of steel into the United States* (Proclamación 10896). <https://www.federalregister.gov/documents/2025/02/18/2025-02833/adjusting-imports-of-steel-into-the-united-states>
+
+Federal Register. (2025b, 18 de febrero). *Adjusting imports of aluminum into the United States* (Proclamación 10895). <https://www.federalregister.gov/documents/2025/02/18/2025-02832/adjusting-imports-of-aluminum-into-the-united-states>
+
+Federal Register. (2025c, 9 de junio). *Proclamación 10947*. <https://www.federalregister.gov/documents/2025/06/09/2025-10524/adjusting-imports-of-aluminum-and-steel-into-the-united-states>
+
+Federal Register. (2025d, 22 de octubre). *Proclamación 10984* (camiones y autobuses). <https://www.federalregister.gov/documents/2025/10/22/2025-19639/adjusting-imports-of-medium--and-heavy-duty-vehicles-medium--and-heavy-duty-vehicle-parts-and-buses>
+
+Federal Register. (2026a, 9 de abril). *Proclamación 11021*. <https://www.federalregister.gov/documents/2026/04/09/2026-06960/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states>
+
+Federal Register. (2026b, 25 de febrero). *Imposing a temporary import surcharge* (Proclamación 11012). <https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems>
+
+Federal Register. (2026c, 28 de julio). *Notice of actions in Section 301 investigations* (trabajo forzado). <https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies>
+
+Federal Register. (2026d, 4 de junio). *Further adjusting the tariff regimes for imports of aluminum, steel, and copper* (Proclamación 11032, 91 FR 34085). <https://www.govinfo.gov/content/pkg/FR-2026-06-04/pdf/2026-11314.pdf>
+
+Great Lakes Customs Law. (2026). *Section 301 tariff lists 1-4A: HTS codes and current rates*. <https://greatlakescustomslaw.com/section-301-tariff-lists-1-4a-hts-codes-and-current-rates/>
+
+*Learning Resources, Inc. v. Trump*, No. 24-1287 (Corte Suprema de EE.UU., 20 de febrero de 2026). <https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf>
+
+Reuters. (2025, 29 de marzo). *No sign Trump will honor US auto tariff protections won by Canada, Mexico in 2018*. <https://www.yahoo.com/news/no-sign-trump-honor-us-190737154.html>
+
+Thompson Hine. (2019, agosto). *USTR finalizes Section 301 tranche/List 4 of Chinese products*. <https://www.thompsonhinesmartrade.com/2019/08/ustr-finalizes-section-301-tranche-list-4-of-chinese-products-facing-a-ten-percent-tariff-and-announces-postponement-of-tariff-for-certain-products/>
+
+U.S. International Trade Commission. (2026). *Harmonized Tariff Schedule of the United States*, capítulo 99, Revision 24. <https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2099>
+
+U.S. Trade Representative. (2018a, 30 de noviembre). *Mexico-U.S. side letter on Section 232*. <https://www.trade.gov/sites/default/files/2023-09/ussl3.pdf>
+
+U.S. Trade Representative. (2018b, 15 de junio). *USTR issues tariffs on Chinese products*. <https://ustr.gov/node/9550>
+
+White & Case LLP. (2019, mayo). *United States eliminates Section 232 tariffs on steel and aluminum from Canada and Mexico*. <https://www.whitecase.com/sites/default/files/2019-05/united-states-eliminates-section-232-tariffs-steel-and-aluminum.pdf>
+
+White & Case LLP. (2020, enero). *United States and China sign "Phase One" trade agreement*. <https://www.whitecase.com/insight-alert/united-states-and-china-sign-phase-one-trade-agreement-ustr-implements-tariff>
+
+White & Case LLP. (2022, marzo). *United States to replace Section 232 tariff on UK steel with tariff-rate quota*. <https://www.whitecase.com/publications/alert/united-states-replace-section-232-tariff-uk-steel-tariff-rate-quota-uk-eliminate>
+
+White & Case LLP. (2024, septiembre). *United States finalizes Section 301 tariff increases on imports from China*. <https://www.whitecase.com/insight-alert/united-states-finalizes-section-301-tariff-increases-imports-china>

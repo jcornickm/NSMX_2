@@ -28,15 +28,17 @@ Las fuentes se citan en el texto en formato APA (autor, año) **junto a cada afi
 - **S. 122** — Sección 122 de la Trade Act de 1974 (recargo temporal por balanza de pagos)
 - **S. 338** — Sección 338 de la Tariff Act de 1930 (19 U.S.C. § 1338), que faculta al presidente a imponer aranceles de hasta 50% a países cuyas políticas discriminen contra el comercio de EE.UU.; invocada por primera vez en la práctica moderna en julio de 2026 contra Canadá (ver Julio de 2026, abajo) (Federal Register, 2026g).
 
+*Nota de actualización (28 de diciembre de 2026):* se incorporaron la Proclamación 11032 (1 de junio de 2026), que modifica los aranceles de la Sección 232 sobre ciertos derivados de acero y aluminio y había quedado omitida, y la proclamación del 20 de julio sobre aluminio primario. El resto del documento no se revisó.
+
 # Contexto: continuidad y ruptura con el orden comercial multilateral
 
 Antes de entrar en el detalle cronológico conviene situar la política de la segunda administración Trump frente a la primera. Es tentador leer a la primera administración (2017-2021) como una que operó "dentro" del marco multilateral y regional de comercio (OMC, TLCAN) y a la segunda como la primera en romper unilateralmente con ese marco. Esa lectura subestima cuánto de la ruptura ya había comenzado en el primer mandato; lo que cambia en 2025-2026 es la escala y la falta de excepciones, no la existencia previa de la ruptura.
 
 Tres elementos del primer mandato ya representaron un apartamiento sustancial de las reglas multilaterales:
 
-1. **La parálisis del Órgano de Apelación de la OMC.** Desde 2017, la Oficina del Representante Comercial de EE.UU. bloqueó sistemáticamente el nombramiento de nuevos jueces al Órgano de Apelación; para diciembre de 2019 el órgano perdió el quórum mínimo de tres miembros y quedó no funcional (Hillman, 2020). Buena parte de la literatura especializada considera este bloqueo — ocurrido íntegramente durante Trump I — el golpe estructural más significativo al mecanismo vinculante de solución de controversias de la OMC desde su creación en 1995.
+1. **La parálisis del Órgano de Apelación de la OMC.** Aunque EE.UU. ya había vetado en 2016, bajo la administración Obama, la reelección de un juez, Seung Wha Chang (American Journal of International Law [AJIL], 2019), desde 2017 la Oficina del Representante Comercial de EE.UU. bloqueó sistemáticamente el nombramiento de nuevos jueces al Órgano de Apelación; para diciembre de 2019 el órgano perdió el quórum mínimo de tres miembros y quedó no funcional (Hillman, 2020). Buena parte de la literatura especializada considera este bloqueo — que llevó a la pérdida de quórum íntegramente durante Trump I — el golpe estructural más significativo al mecanismo vinculante de solución de controversias de la OMC desde su creación en 1995.
 2. **Los aranceles de la Sección 301 a China (2018-2019)** se impusieron unilateralmente bajo una ley comercial doméstica de 1974, sin agotar el proceso de solución de controversias de la OMC. China impugnó la medida y un panel de la OMC determinó en septiembre de 2020 que los aranceles violaban las obligaciones de nación más favorecida y de consolidación arancelaria de EE.UU. bajo el GATT (artículos I y II) (Zhou, 2020). La administración no acató el fallo ni retiró los aranceles.
-3. **Los aranceles de la Sección 232 a acero (25%) y aluminio (10%) de marzo de 2018** se aplicaron de forma amplia, incluyendo a aliados cercanos (UE, Canadá, México, Japón, Corea del Sur), invocando "seguridad nacional". La UE, China, Canadá, México, India, Rusia, Suiza, Turquía y Noruega presentaron demandas ante la OMC alegando que se trataba de salvaguardias disfrazadas; los paneles determinarían en 2022 (ya bajo la administración Biden) que los aranceles violaban el GATT. Varios socios comerciales impusieron represalias directas (Weaver, 2019; Durante, 2022; ING, 2025).
+3. **Los aranceles de la Sección 232 a acero (25%) y aluminio (10%) de marzo de 2018** se aplicaron de forma amplia, incluyendo a aliados cercanos (UE, Canadá, México, Japón, Corea del Sur), invocando "seguridad nacional". La UE, China, Canadá, México, India, Rusia, Suiza, Turquía y Noruega presentaron demandas ante la OMC alegando que se trataba de salvaguardias disfrazadas. No todas llegaron a un fallo: Canadá y México las dieron por terminadas en mayo de 2019, tras acordar con EE.UU. la eliminación de los aranceles, y la UE retiró la suya del procedimiento de panel en 2022 para trasladarla a arbitraje. El 9 de diciembre de 2022 (ya bajo la administración Biden), los informes sobre las demandas de China, Noruega, Suiza y Turquía concluyeron que los aranceles violaban el GATT; EE.UU. rechazó los fallos y los apeló ante un Órgano de Apelación inoperante, lo que los dejó sin efecto práctico (Wiley Rein, 2023; Kobayashi, 2024). Varios socios comerciales impusieron represalias directas (Weaver, 2019; Durante, 2022; ING, 2025).
 
 Donde la primera administración sí se mantuvo más cerca del marco fue en el eje regional: amenazó con retirarse unilateralmente del TLCAN para forzar una renegociación, pero el resultado — el T-MEC, firmado en noviembre de 2018 y vigente desde julio de 2020 — se tramitó como una sustitución negociada del acuerdo, ratificada por el Congreso bajo la autoridad de promoción comercial (TPA), no como un abandono del marco de tratados.
 
@@ -203,8 +205,10 @@ En todo momento, junto con los instrumentos "horizontales" (IEEPA, Sección 122,
 
 ### Junio–Julio 2026 — Reconstrucción bajo la Sección 301
 
+- **1 de junio** — **Proclamación 11032** (S. 232) — Ajuste temporal, del 8 de junio de 2026 al 31 de diciembre de 2027, para los artículos de acero y aluminio del Anexo I-C (entre ellos equipo agrícola, cierta maquinaria y equipo de climatización): tasa base de 25%; para la UE, Japón, Corea del Sur, Taiwán, Reino Unido, Suiza, Argentina y otros socios listados, 15% en total incluyendo el arancel NMF; para Canadá y México, si el bien califica bajo el T-MEC, 25% solo sobre el contenido no estadounidense, con un mínimo efectivo de 15%. Baja además de 95% a 85% el umbral de metal estadounidense para la tasa de 10%. Los metales primarios no cambian. Publicada el 4 de junio (Federal Register, 2026i; Bown, 2026). La guía para calcular el contenido estadounidense se publicó en octubre (Federal Register, 2026j).
 - **Julio de 2026** — Segunda ronda de audiencias públicas y emisión de la determinación final de la investigación S. 301 (Morgan Lewis, 2026).
 - **20 de julio** — **Proclamación 11047** (Sección 338 de la Tariff Act de 1930, 19 U.S.C. § 1338) — Canadá: arancel adicional del 50% sobre productos lácteos canadienses (leche, queso, suero), en represalia por la política canadiense de cuotas arancelarias (TRQ) que permite a minoristas acceder a las cuotas de queso bajo el acuerdo con la UE (CETA) pero se las niega bajo el T-MEC — una discriminación, según la proclamación, contra el comercio lácteo estadounidense. Es la primera invocación documentada de la Sección 338 en casi un siglo. Firmada el 20 de julio de 2026; publicada el 23 de julio; prevista originalmente para el 19 de agosto de 2026, pospuesta y vigente desde el 22 de agosto (ver entrada de esa fecha) (Federal Register, 2026g).
+- **20 de julio** — Proclamación (S. 232): programa de incentivo que permite importar aluminio primario con arancel reducido a las empresas que inviertan en nueva capacidad de fundición en EE.UU. (Bown, 2026).
 - **24 de julio** — **Expira por límite estatutario (150 días) el recargo de la Sección 122**, coincidiendo con la entrada en vigor de un **nuevo arancel global bajo la Sección 301** (fundamentado en la investigación sobre trabajo forzado), que cubre **60 países (~99,4% de las importaciones de EE.UU.)**. Estructura de tasas: **10%** para 17 economías con acuerdos recíprocos o compromisos contra el trabajo forzado (Argentina, Bangladesh, Camboya, Canadá, Ecuador, El Salvador, Guatemala, Honduras, India, Indonesia, Jordania, Malasia, México, Pakistán, Sri Lanka, Trinidad y Tobago, Reino Unido); **12,5%** para la mayoría de las demás economías investigadas —incluido **Vietnam**, sin la exención de cuota textil (TRQ) que sí aplica a otros socios de la región (Global Trade Alert, 2026a)—; tasas **netas de la NMF** de cada producto (el recargo S. 301 se calcula descontando la tasa NMF, de modo que la carga combinada NMF + S. 301 es el techo y el recargo propiamente dicho oscila entre 0 y ese techo según el producto): **10%** para la UE y **Taiwán**, y **12,5%** para Japón, Corea del Sur y Suiza (Global Trade Alert, 2026b); Taiwán cuenta además con su propia lista de exclusiones por producto (Global Trade Alert, 2026b; Holland & Knight, 2026b). Exenciones: acero, aluminio, automóviles, bienes calificados bajo el T-MEC, ciertas materias primas, energía y productos agrícolas (Morgan Lewis, 2026; Sheppard Mullin, 2026; CNBC, 2026a; Federal Register, 2026h).
 - **28 de julio** — Vence el plazo de "transición limitada" para mercancías en tránsito bajo el nuevo régimen S. 301 (Morgan Lewis, 2026).
 - Se presentan **dos demandas** ante la CIT por parte de pequeñas empresas impugnando la nueva acción S. 301, alegando que la ley no respalda aranceles globales de este alcance y cuestionando la justificación de trabajo forzado como pretexto. **Sin resolver a la fecha de este documento** (Sheppard Mullin, 2026).
@@ -314,6 +318,8 @@ Al Jazeera. (2026b, 2 de febrero). *Trump cuts India tariffs to 18% as Modi agre
 
 Al Jazeera. (2026c, 22 de agosto). *Canada to hit US with retaliatory tariffs as trade war escalates*. https://www.aljazeera.com/news/2026/8/23/canada-to-hit-us-with-retaliatory-tariffs-as-trade-war-escalates
 
+American Journal of International Law. (2019). United States continues to block new Appellate Body members for the World Trade Organization, risking the collapse of the appellate process. *American Journal of International Law*. <https://www.cambridge.org/core/product/EF3F564A66D3CDE698A9DFFF8FAEF77C/core-reader>
+
 The American Presidency Project. (2026). *Proclamation 11012—Imposing a temporary import surcharge to address fundamental international payments problems*. University of California, Santa Barbara. https://www.presidency.ucsb.edu/documents/proclamation-11012-imposing-temporary-import-surcharge-address-fundamental-international
 
 Bloomberg. (2026, 6 de febrero). *Trump removes India's 25% Russia-related tariff after deal*. https://www.bloomberg.com/news/articles/2026-02-06/trump-removes-india-s-25-russia-related-tariff-after-deal
@@ -323,6 +329,8 @@ Canada.ca. (2026, agosto). *List of products from the United States subject to c
 CBC Radio. (2026). *How a financial columnist coined 'TACO' to describe Trump's tariffs flip-flops*. https://www.cbc.ca/radio/asithappens/how-a-financial-columnist-coined-taco-to-describe-trump-s-tariffs-flip-flops-1.7547492
 
 CBS News. (2026). *Trump was asked about the "TACO" trade and called it a "nasty question." Here's what it means*. https://www.cbsnews.com/news/trump-taco-trade-trump-always-chickens-out-what-it-means/
+
+Bown, C. P. (2026). *Trump's trade war timeline 2.0: An up-to-date guide*. Peterson Institute for International Economics. https://www.piie.com/blogs/realtime-economics/2025/trumps-trade-war-timeline-20-date-guide
 
 CNBC. (2025a, 12 de julio). *Trump announces 30% tariffs on EU and Mexico, starting Aug. 1*. https://www.cnbc.com/2025/07/12/trump-tariffs-european-union-eu-mexico-trade.html
 
@@ -412,6 +420,10 @@ Federal Register. (2026g, 23 de julio). *Imposing additional duties to offset Ca
 
 Federal Register. (2026h, 28 de julio). *Notice of actions in Section 301 investigations of acts, policies, and practices of various economies related to the failure of each economy to impose and effectively enforce a prohibition on the importation of goods produced with forced labor*. https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies
 
+Federal Register. (2026i, 4 de junio). *Further adjusting the tariff regimes for imports of aluminum, steel, and copper into the United States* [Proclamación 11032, firmada el 1 de junio de 2026]. https://www.govinfo.gov/content/pkg/FR-2026-06-04/pdf/2026-11314.pdf
+
+Federal Register. (2026j, 14 de octubre). *Guidance to U.S. Customs and Border Protection regarding the assessment of "U.S. content"* [Proclamación 11032]. https://www.federalregister.gov/documents/2026/10/14/2026-20938/guidance-to-us-customs-and-border-protection-regarding-the-assessment-of-us-content-for-purposes-of
+
 Fibre2Fashion. (2026, 29 de julio). *Section 301 quota creates Sept 1 decision point for US yarn mills*. https://www.fibre2fashion.com/news/textile-news/section-301-quota-creates-sept-1-decision-point-for-us-yarn-mills-312169-newsdetails.htm
 
 Gibson Dunn. (2026, mayo). *Section 122 global tariffs invalidated by the Court of International Trade: Ruling and next steps*. https://www.gibsondunn.com/section-122-global-tariffs-invalidated-by-the-court-of-international-trade-ruling-and-next-steps/
@@ -437,6 +449,8 @@ KPMG. (2026, enero). *United States signs reciprocal trade agreements: Guatemala
 *Learning Resources, Inc. v. Trump*, No. 24-1287 (Corte Suprema de EE.UU., 20 de febrero de 2026). https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf
 
 KJZZ. (2025, 31 de julio). *Trump and Sheinbaum announce 90-day pause for 30% tariff on Mexican goods*. https://www.kjzz.org/fronteras-desk/2025-07-31/trump-and-sheinbaum-announce-90-day-pause-for-30-tariff-on-mexican-goods
+
+Kobayashi, T. (2024, 29 de marzo). *United States — Certain measures on steel and aluminium products (DS544)* [en japonés]. METI. <https://www.meti.go.jp/policy/trade_policy/wto/3_dispute_settlement/33_panel_kenkyukai/2_DS544.pdf>
 
 Expansión. (2025, 31 de julio). *Sheinbaum y Trump acuerdan extender 90 días los aranceles a México*. https://politica.expansion.mx/presidencia/2025/07/31/sheinbaum-y-trump-acuerdan-extender-90-dias-aranceles-mexico
 
@@ -489,6 +503,8 @@ The White House. (2025d, 13 de noviembre). *Joint statement on framework for a U
 The White House. (2026, abril). *Adjusting imports of pharmaceuticals and pharmaceutical ingredients into the United States* [Proclamación presidencial]. https://www.whitehouse.gov/presidential-actions/2026/04/adjusting-imports-of-pharmaceuticals-and-pharmaceutical-ingredients-into-the-united-states/
 
 Wikipedia contributors. (s.f.). *Learning Resources, Inc. v. Trump*. En *Wikipedia*. Recuperado el 29 de agosto de 2026, de https://en.wikipedia.org/wiki/Learning_Resources,_Inc._v._Trump
+
+Wiley Rein LLP. (2023, 30 de enero). *United States notifies intent to appeal WTO panel reports on Section 232 steel and aluminum measures*. <https://www.wiley.law/alert-United-States-Notifies-Intent-to-Appeal-WTO-Panel-Reports-on-Section-232-Steel-and-Aluminum-Measures>
 
 Zhou, J. (2020, 5 de octubre). No unilateral action—WTO panel ruled U.S. Section 301 tariffs on Chinese imports inconsistent with WTO obligations. *ASIL Insights*, *24*(26). American Society of International Law. https://www.asil.org/insights/volume/24/issue/26/no-unilateral-action%E2%80%94wto-panel-ruled-us-section-301-tariffs-chinese
 
