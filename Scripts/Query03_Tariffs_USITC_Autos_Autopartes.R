@@ -15,9 +15,10 @@
 #   CONS_CUSTOMS_VALUE_SUB_DUTY → val_gravable (valor sujeto a arancel, USD)
 #   CONS_CALC_DUTY              → derechos     (derechos calculados, USD)
 #
-# Tasas calculadas:
-#   tasa_efectiva  = derechos     / val_imp
-#   tasa_implicita = val_gravable / val_imp
+# Razones calculadas:
+#   base_gravable  = val_gravable / val_imp
+#   tasa_implicita = derechos     / val_imp
+#   tasa_efectiva  = derechos     / val_gravable
 #
 # ============================================================================
 
@@ -225,12 +226,13 @@ aranceles <- map2(
 ) |>
   reduce(left_join, by = c("pais", "cod_hts", "fecha")) |>
   mutate(
-    tasa_efectiva  = derechos     / val_imp,
-    tasa_implicita = val_gravable / val_imp
+    base_gravable  = val_gravable / val_imp,
+    tasa_implicita = derechos     / val_imp,
+    tasa_efectiva  = derechos     / val_gravable
   ) |>
   select(pais, cod_hts, fecha,
          val_imp, val_gravable, derechos,
-         tasa_efectiva, tasa_implicita) |>
+         base_gravable, tasa_implicita, tasa_efectiva) |>
   arrange(pais, cod_hts, fecha)
 
 # Verificación: deben venir todas las series país × partida solicitadas
@@ -288,6 +290,7 @@ aranceles |>
     val_imp        = scales::comma(val_imp),
     val_gravable   = scales::comma(val_gravable),
     derechos       = scales::comma(derechos),
+    base_gravable  = scales::percent(base_gravable,  accuracy = 0.001),
     tasa_efectiva  = scales::percent(tasa_efectiva,  accuracy = 0.001),
     tasa_implicita = scales::percent(tasa_implicita, accuracy = 0.001)
   ) |>
@@ -329,7 +332,7 @@ aranceles |>
     y        = "Tasa arancelaria (%)",
     color    = NULL,
     linetype = NULL,
-    caption  = "Elaboración propia con base en USITC DataWeb.\nTasa efectiva = derechos / valor importado. Tasa implícita = valor gravable / valor importado."
+    caption  = "Elaboración propia con base en USITC DataWeb.\nTasa implícita = derechos / valor importado. Tasa efectiva = derechos / valor gravable."
   ) +
   theme_bw() +
   theme(
@@ -354,11 +357,12 @@ meta_aranceles <- list(
   variables_fuente = "CONS_CUSTOMS_VALUE → val_imp;
                       CONS_CUSTOMS_VALUE_SUB_DUTY → val_gravable;
                       CONS_CALC_DUTY → derechos",
-  tasas_derivadas  = "tasa_efectiva = derechos / val_imp;
-                      tasa_implicita = val_gravable / val_imp",
-  notas          = "La tasa efectiva mide el arancel realmente pagado sobre el valor total importado.
-                    La tasa implícita mide qué proporción del valor importado quedó sujeta a arancel.
-                    Ambas tasas pueden ser NA o Inf cuando val_imp = 0."
+  tasas_derivadas  = "base_gravable = val_gravable / val_imp;
+                      tasa_implicita = derechos / val_imp;
+                      tasa_efectiva = derechos / val_gravable",
+  notas          = "La base gravable mide qué proporción del valor importado quedó sujeta a arancel.
+                    La tasa implícita son los derechos sobre el valor total; la efectiva, sobre el valor gravable.
+                    NA, NaN o Inf cuando el denominador es 0."
 )
 
 saveRDS(meta_aranceles, here("RDS", "meta_aranceles_autos_autopartes.rds"))

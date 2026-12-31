@@ -303,3 +303,60 @@ ggplot() +
   theme_bw() +
   theme(panel.grid = element_blank(), panel.border = element_blank(),
         axis.text.y = element_blank(), axis.ticks = element_blank())
+
+
+# 5. Importaciones de EUA de acero (productos 232): total y México ----
+# Datos: Query12. Series mensuales desestacionalizadas.
+# Valor y volumen son imports for consumption (misma base que los aranceles).
+acero <- readRDS(here("RDS", "imp_acero_hs6.rds")) |>
+  filter(cubierto_232, CTY_CODE %in% c("-", "2010")) |>
+  mutate(origen = if_else(CTY_CODE == "-", "Total", "México")) |>
+  summarise(
+    `Valor (miles de millones de US$)` = sum(val_consumo) / 1e9,
+    `Volumen (millones de t)`          = sum(Cant_consumo_kg, na.rm = TRUE) / 1e9,
+    .by = c(origen, fecha)
+  ) |>
+  pivot_longer(-c(origen, fecha), names_to = "medida", values_to = "valor") |>
+  arrange(origen, medida, fecha) |>
+  mutate(valor_sa = sa_adj(valor, fecha, freq = 12), .by = c(origen, medida))
+
+# Junio 2018: arancel a México; mayo 2019: se levanta; marzo 2025: se restablece
+hitos <- as.Date(c("2018-06-01", "2019-05-01", "2025-03-01"))
+
+ggplot(acero, aes(fecha, valor_sa, colour = origen)) +
+  geom_vline(xintercept = hitos, colour = COL_HITO, linetype = "dashed") +
+  geom_line(linewidth = 0.6) +
+  facet_wrap(~medida, ncol = 1, scales = "free_y") +
+  scale_colour_manual(values = c(Total = COL_TOTAL, paleta_pais["México"])) +
+  scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  expand_limits(y = 0) +
+  labs(
+    title    = "Importaciones de EUA de acero para consumo: total y desde México",
+    subtitle = paste("Productos de la Sección 232 (HS6), mensual desestacionalizado, hasta",
+                     format(max(acero$fecha), "%m/%Y")),
+    x = NULL, y = NULL, colour = NULL,
+    caption  = "Elaboración propia con base en US Census Bureau - International Trade API."
+  ) +
+  theme_bw() +
+  theme(panel.grid.minor = element_blank(), legend.position = "top")
+
+# 6. Exportaciones mexicanas de acero (232) a EUA, desde 2018 ----
+# Usa `acero` e `hitos` de la sección 5: la serie se desestacionaliza con toda
+# la historia y después se recorta.
+acero |>
+  filter(origen == "México", startsWith(medida, "Valor"), fecha >= as.Date("2018-01-01")) |>
+  ggplot(aes(fecha, valor_sa * 1000)) +
+  geom_vline(xintercept = hitos, colour = COL_HITO, linetype = "dashed") +
+  geom_line(colour = paleta_pais[["México"]], linewidth = 0.7) +
+  scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  scale_y_continuous(labels = scales::comma) +
+  expand_limits(y = 0) +
+  labs(
+    title    = "Exportaciones mexicanas de acero a EUA",
+    subtitle = paste("Productos de la Sección 232, millones de US$, mensual desestacionalizado, 2018 a",
+                     format(max(acero$fecha), "%m/%Y")),
+    x = NULL, y = NULL,
+    caption  = "Importaciones de EUA para consumo. Elaboración propia con base en US Census Bureau."
+  ) +
+  theme_bw() +
+  theme(panel.grid.minor = element_blank())

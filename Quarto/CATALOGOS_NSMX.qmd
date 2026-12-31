@@ -169,6 +169,15 @@ En las tablas, "Lo leen" lista los consumidores encontrados en `Scripts/` y en l
 | `revision_q11.rds` | Cambios por año entre descargas (`NULL` en la primera descarga completa). | Query11 | — | Transitorio |
 | `raw/raw_autos_<CTY>_<partida>_<año>.rds` | Caché por país (5880, 5800, 4280), partida (8703, 8708) y año. | Query11 | Query11 | Transitorio |
 
+### Acero por origen (Query12)
+
+| Archivo | Contenido | Productor | Lo leen | Estado |
+|:-------------------------|:------------------------------------------------------|:--------|:------------|:-------|
+| `imp_acero_hs6.rds` | Importaciones de EUA de las partidas 232 (7206–7229, 7301, 7302, 7304–7306) por país de origen y total mundial (`CTY_CODE == "-"`), HS6, mensual, ene. 2010 a oct. 2026. Columnas `fecha, CTY_CODE, CTY_NAME, Capítulo, Cod_subpartida, Desc_api, Val_mes, val_consumo, val_gravable, derechos, Cant_kg, Cant_consumo_kg, Val_sin_kg, cubierto_232`. | Query12 | Explora_plots_rapidos (sección 5) | Vigente |
+| `imp_acero_hs10.rds` | Las mismas partidas a HS10, con la cantidad y unidad originales. Columnas `fecha, CTY_CODE, CTY_NAME, Cod_hs10, Cod_subpartida, Desc_api, Val_mes, val_consumo, val_gravable, derechos, Cant_mes, Cant_consumo, Unidad`. | Query12 | — | Vigente |
+| `meta_query12_acero.rds` | Procedencia. | Query12 | — | Vigente |
+| `raw/q12_acero_<partida>_<año>.rds` | Caché por partida y año. | Query12 | Query12 | Transitorio |
+
 ### Importaciones de EUA desde México, por Sección, Capítulo y Partida (Prep01, Prep02, Prep04, Prep05)
 
 | Archivo | Contenido | Productor | Lo leen | Estado |
@@ -206,7 +215,7 @@ En las tablas, "Lo leen" lista los consumidores encontrados en `Scripts/` y en l
 
 | Archivo | Contenido | Productor | Lo leen | Estado |
 |:-------------------------|:------------------------------------------------------|:--------|:------------|:-------|
-| `aranceles_autos_autopartes_mensual.rds` (49 KB) | Mensual desde 2010: partidas HTS 8703 (autos) y 8708 (autopartes); México, Corea del Sur, Japón y Alemania (como representante de la UE). Columnas `pais, cod_hts, fecha, val_imp, val_gravable, derechos, tasa_efectiva, tasa_implicita`. | Query03 | ningún qmd de `Quarto/` (ver limitaciones) | Vigente |
+| `aranceles_autos_autopartes_mensual.rds` (49 KB) | Mensual desde 2010: partidas HTS 8703 (autos) y 8708 (autopartes); México, Corea del Sur, Japón y Alemania (como representante de la UE). Columnas `pais, cod_hts, fecha, val_imp, val_gravable, derechos, base_gravable, tasa_implicita, tasa_efectiva`. | Query03 | ningún qmd de `Quarto/` (ver limitaciones) | Vigente |
 | `meta_aranceles_autos_autopartes.rds` (1 KB) | Procedencia, definición de las tasas. | Query03 | — | Vigente |
 | `aranceles_hts8703_mex_kor_mensual.rds` (12 KB) | Versión anterior (solo 8703, México y Corea). Query03 la usa como referencia para el reporte de revisiones en la primera corrida. | script anterior | Query03 | Heredado |
 | `usitc_prueba_cruda.rds` (0.5 KB) | Respuesta cruda de una llamada de prueba a DataWeb. Movido a `RDS/Por_eliminar/`. | *(no se encontró)* | — | Por eliminar |
@@ -460,7 +469,7 @@ if (hay_dic) {
 - **Qué hace.** Aranceles mensuales de EUA a autos (HTS 8703) y autopartes (HTS 8708) para México, Corea del Sur, Japón y Alemania (representa a la UE).
 - **Fuente.** USITC DataWeb (`DATAWEB_TOKEN`). Una sola llamada con toda la historia desde 2010.
 - **Salidas.** `aranceles_autos_autopartes_mensual`, `meta_aranceles_autos_autopartes`.
-- **Variables.** `val_imp`, `val_gravable` y `derechos` vienen de tres medidas de la fuente; `tasa_efectiva = derechos / val_imp` y `tasa_implicita = val_gravable / val_imp`.
+- **Variables.** `val_imp`, `val_gravable` y `derechos` vienen de tres medidas de la fuente; `base_gravable = val_gravable / val_imp`, `tasa_implicita = derechos / val_imp` y `tasa_efectiva = derechos / val_gravable`.
 - **Cuidado.** Se recorta al último mes con `val_imp > 0` (para el año en curso DataWeb devuelve meses futuros con cero). El archivo se sobrescribe completo; antes reporta cuánto se revisaron los datos desde 2023-01 comparando contra el archivo previo. Para otras partidas o países: copiar el script y cambiar `HTS_CODES`, `paises` y los nombres de salida. Incluye un gráfico de diagnóstico que no se guarda.
 
 ### Query04_XMex_estado.R
@@ -525,6 +534,13 @@ if (hay_dic) {
 - **Parámetros.** `DESCARGAR`, `ANIO_INI = 2010` (primera descarga), `ANIO_SOLAPE = 2023` (actualizaciones), `VIGENCIA_HORAS = 12`.
 - **Verificaciones.** Los tres países descargados terminan en el mismo mes; México (Query02) llega al mismo mes que ellos (si no, correr Query02 primero); sin niveles inesperados ni filas duplicadas.
 - **Cuidado.** Sin cantidades (`QTY`), para mantener simetría con México. En la primera corrida `revision_q11` queda `NULL`. Corre después de Query02.
+
+### Query12_USA_imports_acero_HS6.R
+
+- **Qué hace.** Importaciones de EUA de acero (partidas de la Sección 232), por origen y HS6, mensual, 2010 a oct. 2026. `cubierto_232` marca el universo de la Proclamación 9705 (sin derivados).
+- **Fuente.** Census (`CENSUS_API_KEY`), `I_COMMODITY` con comodín por partida, sin `COMM_LVL` ni filtro de país (un capítulo entero da error 524). La cantidad en kg se suma desde HS10.
+- **Salidas.** `imp_acero_hs10`, `imp_acero_hs6`, `meta_query12_acero`; caché `raw/q12_acero_<partida>_<año>.rds` (no vence: borrarla para volver a bajar).
+- **Parámetros.** `ANIOS`, `FIN` (último mes fijo).
 
 ## Fichas de los Prep
 

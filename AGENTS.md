@@ -38,7 +38,7 @@ Eres asistente de R dentro de RStudio (Posit Assistant). Trabajas con Jorge, eco
 
 - `Query##_*`: traen datos de fuera (API o Excel/CSV bajado a mano). `Prep##_*`: usan solo datos ya guardados localmente. `Explora_*`: exploratorios.
 - Los qmd nunca referencian nombres de scripts: solo cargan datos listos, y `funciones.R` con `source(here::here("Scripts", "funciones.R"))` en el chunk `setup`. El trabajo de datos que no pertenece al qmd va en los scripts; el código de gráficos de C2 vive en el qmd (chunks `save-`), no en los Query. Las etiquetas (p. ej. HS) se agregan en los Query, no con joins en el qmd.
-- Las queries solo consultan. Descargas de varios años: guarda cada año en su propio archivo apenas se obtiene y ensambla después (las descargas multi-año a veces se caen). Al actualizar, re-descarga con traslape para que los datos revisados reemplacen a los viejos.
+- Las queries solo consultan. **Regla para descargas de varios años (sobre todo datos mensuales):** guarda los datos de cada año como producto intermedio (`RDS/raw/`) apenas se obtienen y ensambla al final; si el query falla, al volver a correrlo descarga solo los años que falten, nunca todo desde cero. Al actualizar, re-descarga con traslape para que los datos revisados reemplacen a los viejos.
 - Los scripts de pipeline protegen las descargas costosas con un interruptor `repull` (por defecto `FALSE`): con `FALSE` reconstruyen todo desde los RDS en caché; con `TRUE` vuelven a llamar la API (requiere clave en `.Renviron`).
 
 ## 4. Convenciones de código R
@@ -147,6 +147,7 @@ Eres asistente de R dentro de RStudio (Posit Assistant). Trabajas con Jorge, eco
 ## 10. Fuentes: trampas conocidas
 
 - Census API: no combinar `CTY_CODE` con `COMM_LVL = "HS4"/"HS6"` (error de servidor); omite `COMM_LVL` intencionalmente (la API devuelve todos los niveles HS mezclados en `I_COMMODITY`) y filtra por `nchar(I_COMMODITY)`. Descarga año por año (falla en rangos largos) y guarda cada año como RDS apenas se obtiene. `CTY_CODE = "2010"` es México. Filtra países con `as.integer(CTY_CODE) >= 1000` (si no, entran agregados como OECD/NATO); los totales salen de una query agregada aparte, nunca de sumar países.
+- Aranceles: base gravable = valor gravable / valor total; tasa implícita = derechos / valor total; tasa efectiva = derechos / valor gravable. El valor total es el de consumo (`CON_VAL_MO`), no general imports. Calcula las razones después de agregar, nunca promedies tasas.
 - USITC DataWeb: más actual que Census. Para comercio T-MEC usa `Break Out CSC` con `importPrograms`.
 - Data México: no cuadra con totales (~25% de cobertura); usar Census/USITC.
 - ETEF (INEGI): Excel de `inegi.org.mx/temas/exportacionesef/#tabulados`; los totales por estado subestiman (celdas C = 0); los denominadores correctos son los de Query04 (BIE).
