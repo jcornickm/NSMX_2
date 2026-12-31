@@ -640,6 +640,16 @@ ggsave(here::here("Plots", "fig-exp-subpartidas.png"), p,
 rm(p)
 ```
 
+<!--  Inicio del texto de la sección  -->
+
+Los cambios en los orígenes de las importaciones de los Estados Unidos se pueden apreciar de un vistazo en la @fig-ImpEUA-cintas.
+
+Para elaborar el gráfico se identificaron los diez orígenes más importantes de las importaciones de EUA considerando el total acumulado entre enero 2025 y octubre 2026, que representaron casi el 70% de las importaciones totales en ese perído.  La posición relativa y el valor de las exportaciones provenientes de cada uno de estos orígenes se muestra en el extremo derecho del gráfico, en el que además se muestran la posición relativa y el volumen de las importaciones en tres fechas adicionales: 2024, 2018 y 2026,
+
+
+El gráfico muestra la posición relativa y el valor de las importaciones de cada origen en 2026, así como el valor y la posición relativa de cada uno de esos orígenes en tres fechas adicionales: 2024, 2018 y 2010.
+
+¿Cómo interpretar el gráfico?  Los cambios entre 2010 y 2018 muestran las tendencias que venían en operación durante los años finales de la globalización pre-Trump:
 
 
 La manifestación más obvia de que los CGV centradas en Estados Unidos se están reorganizando, surge del examen de la evolución de sus importaciones según su país de origen.
@@ -842,9 +852,10 @@ El relativo estancamiento de las exportaciones mexicanas a EUA también puede se
 #| eval: false
 #| include: false
 
-# Barras apiladas al 100%: seis orígenes + Otros (en blanco)
+# Barras apiladas al 100%: diez orígenes + Otros (en blanco)
 p <- local({
-  sel <- c("México", "China", "Canadá", "Vietnam", "Taiwán", "Corea del Sur")
+  sel <- c("México", "China", "Canadá", "Vietnam", "Taiwán", "Corea del Sur",
+           "Japón", "Alemania", "Tailandia", "India")
 
   datos <- impPais |>
     mutate(País = recode(as.character(País), "Corea_S" = "Corea del Sur")) |>
@@ -871,7 +882,7 @@ p <- local({
     filter(País != "Total") |>
     select(año, País, share)
 
-  # Otros = todo lo que no está en los seis orígenes
+  # Otros = todo lo que no está en los diez orígenes
   apiladas <- shares |>
     group_by(año) |>
     summarise(share = 1 - sum(share), .groups = "drop") |>
@@ -897,7 +908,7 @@ p <- local({
       aes(
         label = if_else(share >= 0.03, scales::percent(share, accuracy = 1), ""),
         group = País,   # sin esto, el color del texto altera el orden de apilado
-        color = País %in% c("Vietnam", "Corea del Sur", "Otros")
+        color = País %in% c("Vietnam", "Corea del Sur", "Tailandia", "Otros")
       ),
       position = position_stack(vjust = 0.5, reverse = TRUE),
       size = 2.7
@@ -911,7 +922,7 @@ p <- local({
     scale_color_manual(values = c(`TRUE` = "black", `FALSE` = "white"), guide = "none") +
     # Borde solo en la clave de "Otros", para que se vea sobre fondo blanco
     guides(fill = guide_legend(
-      nrow = 1,
+      nrow = 2,
       override.aes = list(colour = c(rep(NA, length(sel)), "black"), linewidth = 0.25)
     )) +
     labs(x = NULL, y = NULL, fill = NULL, caption = nota) +
@@ -923,8 +934,8 @@ p <- local({
 })
 
 p
-ggsave(here::here("Plots", "imp_pais_perc_barras.pdf"), plot = p, width = 11, height = 6, device = cairo_pdf)
-ggsave(here::here("Plots", "imp_pais_perc_barras.png"), plot = p, width = 11, height = 6, dpi = 150)
+ggsave(here::here("Plots", "imp_pais_perc_barras.pdf"), plot = p, width = 11, height = 7, device = cairo_pdf)
+ggsave(here::here("Plots", "imp_pais_perc_barras.png"), plot = p, width = 11, height = 7, dpi = 150)
 rm(p)
 ```
 
