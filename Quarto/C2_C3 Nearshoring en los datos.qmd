@@ -208,7 +208,7 @@ En este mismo período, las menciones del "nearshoring" se han reducido consider
 knitr::include_graphics(here::here("Plots", "fig_media_cloud_menciones.png"))
 ```
 
-¿Es este cambio en los temas a los que prestan atención los gerentes generales y la prensa evidencia de que el nearshoring, si es que fue una ventana de oportunidad para México, ya ha dejado de serlo?  ¿Se trata, en otras palabras, de un tema cuyo momento ya pasó? Yendo un paso atrás: fue el nearshoring algo más que un tema prominente de conversación, que no se correspondió ni con cambios en los flujos comerciales ni con cambios en los fluos de inversión?
+¿Es este cambio en los temas a los que prestan atención los gerentes generales y la prensa evidencia de que el nearshoring, si es que fue una ventana de oportunidad para México, ya ha dejado de serlo? ¿Se trata, en otras palabras, de un tema cuyo momento ya pasó? Yendo un paso atrás: fue el nearshoring algo más que un tema prominente de conversación, que no se correspondió ni con cambios en los flujos comerciales ni con cambios en los fluos de inversión?
 
 Estudios tempranos, asumiendo que el NS, si estaba teniendo lugar, debería reflejarse en cambios en los flujos de inversión extranjera directa, llegaron a la conclusión de que en los datos casi no mostraban evidencia de NS[@brenton2020] e incluso argumentaron que la prioridad de política debería de ser el fortalecimiento de las CGV y su resiliencia, no su relocalización, que resultaría en pérdidas de eficiencia y reducción del bienestar global.
 
@@ -224,20 +224,19 @@ Si a pesar de ello existe en círculos empresariales la impresión de que NS en 
 
 ### Alcance del capítulo
 
-En este capítulo, tal y como se indica en su título, se hace una presentación minuciosa de los **datos** sobre el nearshoring en México, tanto en su primera fase, que se inicia en 2018, cuando el primer gobierno de Trump da inicio a una guerra comercial con China con políticas que fueron mantenidas luego por el gobierno de Biden, como en la segunda fase, que se inicia con el segundo gobierno de Trump y que marca un cambio más amplio y profundo de la política comercial de los Estados Unidos.
-Se incluye también una síntesis de los principales estudios econométricos que exploran los cambios en las relaciones comerciales entre EUA y México durante la primera fase del nearshoring.
+En este capítulo, tal y como se indica en su título, se hace una presentación minuciosa de los **datos** sobre el nearshoring en México, tanto en su primera fase, que se inicia en 2018, cuando el primer gobierno de Trump da inicio a una guerra comercial con China con políticas que fueron mantenidas luego por el gobierno de Biden, como en la segunda fase, que se inicia con el segundo gobierno de Trump y que marca un cambio más amplio y profundo de la política comercial de los Estados Unidos. Se incluye también una síntesis de los principales estudios econométricos que exploran los cambios en las relaciones comerciales entre EUA y México durante la primera fase del nearshoring.
 
-El capítulo se organiza de la siguiente manera: en el apartado 2 se presentan los datos generales de la evolución de las importaciones de Estados Unidos, por país de origen, desde enero 2010 hasta octubre 2026.  Aunque nuestro interés se centra en los cambios que tienen lugar a partir de 2018, se han incluido los datos de los 7 años anteriores con el propósito de mostrar justamente los cambios que tienen lugar a partir de esa fecha.  También se presentan en esta sección los datos generales de la evolución de las exportaciones mexicanas a EUA en este mismo período.
+El capítulo se organiza de la siguiente manera: en el apartado 2 se presentan los datos generales de la evolución de las importaciones de Estados Unidos, por país de origen, desde enero 2010 hasta octubre 2026. Aunque nuestro interés se centra en los cambios que tienen lugar a partir de 2018, se han incluido los datos de los 7 años anteriores con el propósito de mostrar justamente los cambios que tienen lugar a partir de esa fecha. También se presentan en esta sección los datos generales de la evolución de las exportaciones mexicanas a EUA en este mismo período.
 
-En apartado 3 se examina con más detalle el período 2018-2024.  Si en el apartado anterior el foco estuvo exclusivamente en los datos de comercio, aquí se describen con cierto detalle los cambios y los instrumentos de la nueva política comercial, y su impacto diferenciado por países y productos.  En el apartado 4 se hace lo propio con el período 2025-2026.  Los cambios en la política comercial son más complejos, algunos de los instrumentos son novedosos, y las diferenciaciones según país de origen más complejas, por lo que se dedica considerablemente más espacio que en el apartado anterior a la explicación de la política comercial y sus instrumentos y sus consecuencias sobre la posición competitiva de México, diferenciada por productos cuando corresponde.
+En apartado 3 se examina con más detalle el período 2018-2024. Si en el apartado anterior el foco estuvo exclusivamente en los datos de comercio, aquí se describen con cierto detalle los cambios y los instrumentos de la nueva política comercial, y su impacto diferenciado por países y productos. En el apartado 4 se hace lo propio con el período 2025-2026. Los cambios en la política comercial son más complejos, algunos de los instrumentos son novedosos, y las diferenciaciones según país de origen más complejas, por lo que se dedica considerablemente más espacio que en el apartado anterior a la explicación de la política comercial y sus instrumentos y sus consecuencias sobre la posición competitiva de México, diferenciada por productos cuando corresponde.
 
-ERNESTO:  PODRÍAMOS CONCLUIR ESTE CAPÍTULO CON LA DISCUSIÓN SOBRE LA RENEGOCIACION DEL T-MEC, Y DEJAR LOS OTROS DOS TEMAS INCLUIDOS EN LA VERSION ANTERIOR, QUE SON LA IED Y LOS IMPACTOS REGIONALES, PARA UN CAPÍTULO SEPARADO: ES UNA LINEA DE ARGUMENTACIÓN UN POCO DIFERENTE.  POR AHORA LO ESTOY DEJANDO TODO JUNTO, Y CON EL TEMA DE LA RENEGOCIACION AL FINAL PORQUE PARECE EL CIERRE LÓGICO DEL CAPÍTULO.  DEJO EL POSIBLE CAMBIO A TU CRITERIO.
+ERNESTO: PODRÍAMOS CONCLUIR ESTE CAPÍTULO CON LA DISCUSIÓN SOBRE LA RENEGOCIACION DEL T-MEC, Y DEJAR LOS OTROS DOS TEMAS INCLUIDOS EN LA VERSION ANTERIOR, QUE SON LA IED Y LOS IMPACTOS REGIONALES, PARA UN CAPÍTULO SEPARADO: ES UNA LINEA DE ARGUMENTACIÓN UN POCO DIFERENTE. POR AHORA LO ESTOY DEJANDO TODO JUNTO, Y CON EL TEMA DE LA RENEGOCIACION AL FINAL PORQUE PARECE EL CIERRE LÓGICO DEL CAPÍTULO. DEJO EL POSIBLE CAMBIO A TU CRITERIO.
 
 En el apartado 4 aborda el impacto regional del NS. A pesar de que por razones de confidencialidad la información de acceso pública es limitada, los datos disponibles permiten establecer patrones claramente diferenciados en la participación de diversos estados y regiones mexicanas; la división entre "dos Méxicos", ampliamente discutida en los estudios sobre el desarrollo económico del país, no se está reduciendo [@aroca2005b][@chiquiar2005a][@gómez2009b].
 
-En el apartado 5 se abordan dos temas complementarios: los flujos y distribución sectorial de la IED en México, tomando en cuentan tanto los datos históricos como los anuncios recientes de nueva inversión, así como la evolución de la demanda de suelos de uso industrial, que se ve afectada, claro está, no solo por la llegada de nuevos inversionistas, sino también por la expansión o contracción de las actividades de empresas que ya operan en México[^3].
+En el apartado 5 se abordan dos temas complementarios: los flujos y distribución sectorial de la IED en México, tomando en cuentan tanto los datos históricos como los anuncios recientes de nueva inversión, así como la evolución de la demanda de suelos de uso industrial, que se ve afectada, claro está, no solo por la llegada de nuevos inversionistas, sino también por la expansión o contracción de las actividades de empresas que ya operan en México\[\^3\].
 
-En el apartado 6 se resumen los hallazgos del capítulo y se concluye con un primer intento de identificar desafíos clave que México debe superar para obtener mayores beneficios del proceso de reorganización de las cadenas globales de valor en curso.  El apartado conluye con una discusión sobre la renegoociación del T-MEC, actualmente en curso.
+En el apartado 6 se resumen los hallazgos del capítulo y se concluye con un primer intento de identificar desafíos clave que México debe superar para obtener mayores beneficios del proceso de reorganización de las cadenas globales de valor en curso. El apartado conluye con una discusión sobre la renegoociación del T-MEC, actualmente en curso.
 
 ## Cambios en el origen de las importaciones de EUA: 2018 - 2026
 
@@ -251,154 +250,7 @@ En el apartado 6 se resumen los hallazgos del capítulo y se concluye con un pri
 impPais <- readRDS(here::here("RDS", "imp_por_pais.rds"))
 ```
 
-```{r}
-#| label: save-fig-ImpEUA-CHN-MEX
-#| echo: false
-#| eval: false
-#| code-summary: "Código del gráfico"
-
-p <- local({
-  pacman::p_load(ggrepel, patchwork)
-
-  # Orígenes con importaciones > 20 mil millones de US$ en el último mes
-  # (criterio documentado en Scripts/Explora_plots_rapidos.R)
-  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur","Alemania", "Japón", "Tailandia", "India")
-
-  imp_sel <- impPais |>
-    mutate(País = recode(País, "Corea_S" = "Corea del Sur")) |>
-    filter(País %in% sel) |>
-    arrange(País, fecha) |>
-    group_by(País) |>
-    mutate(Imp_bn_sa = sa_adj(Imp_mes / 1e9, fecha, freq = 12)) |>
-    ungroup() |>
-    mutate(País = as.character(País))
-
-  stopifnot(n_distinct(imp_sel$País) == length(sel))
-
-  # Dos paneles según el nivel del último mes: 5 principales y 5 siguientes
-  orden <- imp_sel |>
-    filter(fecha == max(fecha)) |>
-    arrange(desc(Imp_bn_sa)) |>
-    pull(País)
-
-  panel <- function(paises) {
-    df <- filter(imp_sel, País %in% paises)
-
-    ggplot(df, aes(fecha, Imp_bn_sa, colour = País)) +
-      geom_line(linewidth = 0.7) +
-      geom_text_repel(
-        data = filter(df, fecha == max(fecha)),
-        aes(label = País), direction = "y", hjust = 0, nudge_x = 120,
-        size = 3, segment.colour = "grey70"
-      ) +
-      scale_colour_manual(values = paleta_pais[sel], guide = "none") +
-      scale_x_date(date_breaks = "1 year", date_labels = "%Y",
-                   limits = c(min(imp_sel$fecha), as.Date("2029-01-01")),
-                   expand = expansion(mult = c(0.02, 0.01))) +
-      scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
-      expand_limits(y = 0) +
-      labs(x = NULL, y = NULL) +
-      theme_bw() +
-      theme(panel.grid.minor = element_blank())
-  }
-
-  arriba <- panel(head(orden, 5)) +
-    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
-  abajo  <- panel(tail(orden, -5))
-
-  arriba / abajo +
-    plot_layout(heights = c(3, 2)) +
-    plot_annotation(
-      title    = "Importaciones de EUA, principales orígenes",
-      subtitle = paste("Miles de millones de US$, mensual desestacionalizado, hasta",
-                       format(max(imp_sel$fecha), "%m/%Y"),
-                       "(escalas verticales distintas)"),
-      caption  = "Elaboración propia con base en US Census Bureau - International Trade API."
-    )
-})
-
-p
-ggsave(here::here("Plots", "fig-ImpEUA-CHN-MEX.pdf"),
-       plot = p, width = 11, height = 8, device = cairo_pdf)
-ggsave(here::here("Plots", "fig-ImpEUA-CHN-MEX.png"),
-       plot = p, width = 11, height = 8, dpi = 150)
-rm(p)
-```
-
-
-```{r}
-#| label: save-tabla-tcac-imp-origenes
-#| echo: false
-#| eval: false
-#| code-summary: "Código de la tabla de TCAC"
-
-# Correr una sola vez (o al actualizar datos): guarda la tabla en Tablas/
-local({
-  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur", "Tailandia", "Alemania", "Japón", "India")
-
-  datos <- impPais |>
-    mutate(País = recode(País, "Corea_S" = "Corea del Sur")) |>
-    filter(País %in% sel)
-
-  anio_fin <- year(max(datos$fecha))
-  mes_fin  <- month(max(datos$fecha))
-  anclas   <- c(2010, 2017, 2024, anio_fin)
-  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
-
-  # Acumulado enero-último mes disponible, serie SIN ajuste estacional
-  acum <- datos |>
-    filter(year(fecha) %in% anclas, month(fecha) <= mes_fin) |>
-    group_by(País, Año = year(fecha)) |>
-    summarise(imp = sum(Imp_mes), n = n(), .groups = "drop")
-
-  stopifnot(nrow(acum) == length(sel) * length(anclas), all(acum$n == mes_fin))
-
-  cagr <- function(v_fin, v_ini, n) ((v_fin / v_ini)^(1 / n) - 1) * 100
-
-  tcac <- acum |>
-    select(-n) |>
-    pivot_wider(names_from = Año, values_from = imp, names_prefix = "a") |>
-    arrange(match(País, c("México", "Canadá", "Vietnam", "Taiwán", "China", "Corea del Sur", "Tailandia", "Alemania", "Japón", "India"))) |>
-    transmute(
-      País,
-      p1 = cagr(a2017, a2010, 7),
-      p2 = cagr(a2024, a2017, 7),
-      p3 = cagr(.data[[paste0("a", anio_fin)]], a2024, anio_fin - 2024)
-    )
-
-  saveRDS(tcac, here::here("RDS", "tcac_imp_origenes.rds"))
-
-  nota <- paste0(
-    "Nota: TCAC calculadas sobre las importaciones acumuladas de enero a ",
-    meses_es[mes_fin], " de cada año (", mes_fin, " meses), sin ajuste estacional. ",
-    "Cada período se mide desde el último año del período anterior: ",
-    "2017/2010, 2024/2017 y ", anio_fin, "/2024.\n",
-    "Fuente: elaboración propia con base en US Census Bureau - International Trade API."
-  )
-
-  tabla <- tcac |>
-    flextable() |>
-    set_header_labels(
-      País = "País de origen",
-      p1   = "2010–2017",
-      p2   = "2018–2024",
-      p3   = paste0("2025–", anio_fin)
-    ) |>
-    colformat_double(j = c("p1", "p2", "p3"), suffix = "%", digits = 1) |>
-    flextable::align(j = c("p1", "p2", "p3"), align = "center", part = "all") |>
-    add_footer_lines(nota) |>
-    fontsize(size = 10, part = "all") |>
-    fontsize(size = 8, part = "footer") |>
-    theme_booktabs() |>
-    width(j = 1, width = 1.8) |>
-    width(j = 2:4, width = 1.2)
-
-  dir.create(here::here("Tablas"), showWarnings = FALSE)
-  saveRDS(tabla, here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
-  save_as_docx(tabla, path = here::here("Tablas", "tabla_tcac_imp_origenes.docx"))
-})
-```
+<!-- Gráfico cintas diez orígenes principales de importaciones EUA -->
 
 ```{r}
 #| label: save-fig-ImpEUA-cintas
@@ -503,6 +355,245 @@ ggsave(here::here("Plots", "fig-ImpEUA-cintas.png"),
 rm(p)
 ```
 
+```{r}
+#| label: save-impPais_perc_plot
+#| eval: false
+#| include: false
+
+# Barras apiladas al 100%: diez orígenes + Otros (en blanco)
+p <- local({
+  sel <- c("México", "China", "Canadá", "Vietnam", "Taiwán", "Corea del Sur",
+           "Japón", "Alemania", "Tailandia", "India")
+
+  datos <- impPais |>
+    mutate(País = recode(as.character(País), "Corea_S" = "Corea del Sur")) |>
+    filter(País %in% c(sel, "Total"))
+
+  anio_fin <- year(max(datos$fecha))
+  mes_fin  <- month(max(datos$fecha))
+  anios    <- 2010:anio_fin
+  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+  # Participación en el total, acumulado enero-último mes disponible (sin ajuste)
+  acum <- datos |>
+    filter(year(fecha) %in% anios, month(fecha) <= mes_fin) |>
+    group_by(País, año = year(fecha)) |>
+    summarise(imp = sum(Imp_mes), n = n(), .groups = "drop")
+
+  stopifnot(nrow(acum) == (length(sel) + 1) * length(anios), all(acum$n == mes_fin))
+
+  shares <- acum |>
+    group_by(año) |>
+    mutate(share = imp / imp[País == "Total"]) |>
+    ungroup() |>
+    filter(País != "Total") |>
+    select(año, País, share)
+
+  # Otros = todo lo que no está en los diez orígenes
+  apiladas <- shares |>
+    group_by(año) |>
+    summarise(share = 1 - sum(share), .groups = "drop") |>
+    mutate(País = "Otros") |>
+    bind_rows(shares) |>
+    mutate(País = factor(País, levels = c(sel, "Otros")))
+
+  nota <- paste0(
+    "Participación en las importaciones de enero a ", meses_es[mes_fin],
+    " de cada año, sin ajuste estacional.\n",
+    "Elaboración propia con base en US Census Bureau."
+  )
+
+  ggplot(apiladas, aes(año, share, fill = País)) +
+    geom_col(width = 0.85, position = position_stack(reverse = TRUE)) +
+    # Contorno de cada barra completa
+    annotate(
+      "rect",
+      xmin = anios - 0.425, xmax = anios + 0.425, ymin = 0, ymax = 1,
+      fill = NA, colour = "black", linewidth = 0.25
+    ) +
+    geom_text(
+      aes(
+        label = if_else(share >= 0.03, scales::percent(share, accuracy = 1), ""),
+        group = País,   # sin esto, el color del texto altera el orden de apilado
+        color = País %in% c("Vietnam", "Corea del Sur", "Tailandia", "Otros")
+      ),
+      position = position_stack(vjust = 0.5, reverse = TRUE),
+      size = 2.7
+    ) +
+    scale_x_continuous(breaks = anios, expand = expansion(add = 0.3)) +
+    scale_y_continuous(
+      labels = scales::percent_format(accuracy = 1),
+      expand = expansion(mult = c(0, 0.01))
+    ) +
+    scale_fill_manual(values = c(paleta_pais[sel], "Otros" = "white"), breaks = c(sel, "Otros")) +
+    scale_color_manual(values = c(`TRUE` = "black", `FALSE` = "white"), guide = "none") +
+    # Borde solo en la clave de "Otros", para que se vea sobre fondo blanco
+    guides(fill = guide_legend(
+      nrow = 2,
+      override.aes = list(colour = c(rep(NA, length(sel)), "black"), linewidth = 0.25)
+    )) +
+    labs(x = NULL, y = NULL, fill = NULL, caption = nota) +
+    theme_bw() +
+    theme(
+      legend.position = "bottom",
+      panel.grid      = element_blank()
+    )
+})
+
+p
+ggsave(here::here("Plots", "imp_pais_perc_barras.pdf"), plot = p, width = 11, height = 7, device = cairo_pdf)
+ggsave(here::here("Plots", "imp_pais_perc_barras.png"), plot = p, width = 11, height = 7, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: save-fig-ImpEUA-CHN-MEX
+#| echo: false
+#| eval: false
+#| code-summary: "Código del gráfico"
+
+p <- local({
+  pacman::p_load(ggrepel, patchwork)
+
+  # Orígenes con importaciones > 20 mil millones de US$ en el último mes
+  # (criterio documentado en Scripts/Explora_plots_rapidos.R)
+  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur","Alemania", "Japón", "Tailandia", "India")
+
+  imp_sel <- impPais |>
+    mutate(País = recode(País, "Corea_S" = "Corea del Sur")) |>
+    filter(País %in% sel) |>
+    arrange(País, fecha) |>
+    group_by(País) |>
+    mutate(Imp_bn_sa = sa_adj(Imp_mes / 1e9, fecha, freq = 12)) |>
+    ungroup() |>
+    mutate(País = as.character(País))
+
+  stopifnot(n_distinct(imp_sel$País) == length(sel))
+
+  # Dos paneles según el nivel del último mes: 5 principales y 5 siguientes
+  orden <- imp_sel |>
+    filter(fecha == max(fecha)) |>
+    arrange(desc(Imp_bn_sa)) |>
+    pull(País)
+
+  panel <- function(paises) {
+    df <- filter(imp_sel, País %in% paises)
+
+    ggplot(df, aes(fecha, Imp_bn_sa, colour = País)) +
+      geom_line(linewidth = 0.7) +
+      geom_text_repel(
+        data = filter(df, fecha == max(fecha)),
+        aes(label = País), direction = "y", hjust = 0, nudge_x = 120,
+        size = 3, segment.colour = "grey70"
+      ) +
+      scale_colour_manual(values = paleta_pais[sel], guide = "none") +
+      scale_x_date(date_breaks = "1 year", date_labels = "%Y",
+                   limits = c(min(imp_sel$fecha), as.Date("2029-01-01")),
+                   expand = expansion(mult = c(0.02, 0.01))) +
+      scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+      expand_limits(y = 0) +
+      labs(x = NULL, y = NULL) +
+      theme_bw() +
+      theme(panel.grid.minor = element_blank())
+  }
+
+  arriba <- panel(head(orden, 5)) +
+    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
+  abajo  <- panel(tail(orden, -5))
+
+  arriba / abajo +
+    plot_layout(heights = c(3, 2)) +
+    plot_annotation(
+      title    = "Importaciones de EUA, principales orígenes",
+      subtitle = paste("Miles de millones de US$, mensual desestacionalizado, hasta",
+                       format(max(imp_sel$fecha), "%m/%Y"),
+                       "(escalas verticales distintas)"),
+      caption  = "Elaboración propia con base en US Census Bureau - International Trade API."
+    )
+})
+
+p
+ggsave(here::here("Plots", "fig-ImpEUA-CHN-MEX.pdf"),
+       plot = p, width = 11, height = 8, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-ImpEUA-CHN-MEX.png"),
+       plot = p, width = 11, height = 8, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: save-tabla-tcac-imp-origenes
+#| echo: false
+#| eval: false
+#| code-summary: "Código de la tabla de TCAC"
+
+# Correr una sola vez (o al actualizar datos): guarda la tabla en Tablas/
+local({
+  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur", "Tailandia", "Alemania", "Japón", "India")
+
+  datos <- impPais |>
+    mutate(País = recode(País, "Corea_S" = "Corea del Sur")) |>
+    filter(País %in% sel)
+
+  anio_fin <- year(max(datos$fecha))
+  mes_fin  <- month(max(datos$fecha))
+  anclas   <- c(2010, 2017, 2024, anio_fin)
+  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+  # Acumulado enero-último mes disponible, serie SIN ajuste estacional
+  acum <- datos |>
+    filter(year(fecha) %in% anclas, month(fecha) <= mes_fin) |>
+    group_by(País, Año = year(fecha)) |>
+    summarise(imp = sum(Imp_mes), n = n(), .groups = "drop")
+
+  stopifnot(nrow(acum) == length(sel) * length(anclas), all(acum$n == mes_fin))
+
+  cagr <- function(v_fin, v_ini, n) ((v_fin / v_ini)^(1 / n) - 1) * 100
+
+  tcac <- acum |>
+    select(-n) |>
+    pivot_wider(names_from = Año, values_from = imp, names_prefix = "a") |>
+    arrange(match(País, c("México", "Canadá", "Vietnam", "Taiwán", "China", "Corea del Sur", "Tailandia", "Alemania", "Japón", "India"))) |>
+    transmute(
+      País,
+      p1 = cagr(a2017, a2010, 7),
+      p2 = cagr(a2024, a2017, 7),
+      p3 = cagr(.data[[paste0("a", anio_fin)]], a2024, anio_fin - 2024)
+    )
+
+  saveRDS(tcac, here::here("RDS", "tcac_imp_origenes.rds"))
+
+  nota <- paste0(
+    "Nota: TCAC calculadas sobre las importaciones acumuladas de enero a ",
+    meses_es[mes_fin], " de cada año (", mes_fin, " meses), sin ajuste estacional. ",
+    "Cada período se mide desde el último año del período anterior: ",
+    "2017/2010, 2024/2017 y ", anio_fin, "/2024.\n",
+    "Fuente: elaboración propia con base en US Census Bureau - International Trade API."
+  )
+
+  tabla <- tcac |>
+    flextable() |>
+    set_header_labels(
+      País = "País de origen",
+      p1   = "2010–2017",
+      p2   = "2018–2024",
+      p3   = paste0("2025–", anio_fin)
+    ) |>
+    colformat_double(j = c("p1", "p2", "p3"), suffix = "%", digits = 1) |>
+    flextable::align(j = c("p1", "p2", "p3"), align = "center", part = "all") |>
+    add_footer_lines(nota) |>
+    fontsize(size = 10, part = "all") |>
+    fontsize(size = 8, part = "footer") |>
+    theme_booktabs() |>
+    width(j = 1, width = 1.8) |>
+    width(j = 2:4, width = 1.2)
+
+  dir.create(here::here("Tablas"), showWarnings = FALSE)
+  saveRDS(tabla, here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
+  save_as_docx(tabla, path = here::here("Tablas", "tabla_tcac_imp_origenes.docx"))
+})
+```
 
 ```{r}
 #| label: save-fig-exp-subpartidas
@@ -644,38 +735,15 @@ rm(p)
 
 Los cambios en los orígenes de las importaciones de los Estados Unidos se pueden apreciar de un vistazo en la @fig-ImpEUA-cintas.
 
-Para elaborar el gráfico se identificaron los diez orígenes más importantes de las importaciones de EUA considerando el total acumulado entre enero 2025 y octubre 2026, que representaron casi el 70% de las importaciones totales en ese perído.  La posición relativa y el valor de las exportaciones provenientes de cada uno de estos orígenes se muestra en el extremo derecho del gráfico, en el que además se muestran la posición relativa y el volumen de las importaciones en tres fechas adicionales: 2024, 2018 y 2026,
-
+Para elaborar el gráfico se identificaron los diez orígenes más importantes de las importaciones de EUA considerando el total acumulado entre enero 2025 y octubre 2026, que representaron el 71% de las importaciones totales en ese período. La posición relativa y el valor de las exportaciones provenientes de cada uno de estos orígenes se muestra en el extremo derecho del gráfico, en el que además se muestran la posición relativa y el volumen de las importaciones en tres fechas adicionales: 2024, 2018 y 2026,
 
 El gráfico muestra la posición relativa y el valor de las importaciones de cada origen en 2026, así como el valor y la posición relativa de cada uno de esos orígenes en tres fechas adicionales: 2024, 2018 y 2010.
 
-¿Cómo interpretar el gráfico?  Los cambios entre 2010 y 2018 muestran las tendencias que venían en operación durante los años finales de la globalización pre-Trump:
+¿Cómo interpretar el gráfico? Los cambios entre 2010 y 2018 muestran las tendencias que venían en operación durante los años finales de la globalización pre-Trump, y ponen en evidencia el ascenso de China y México, pero también, aunque partiendo de niveles mucho más bajos, de Corea del Sur y de Vietnam. Las cosas cambian a partir de 2018, con la primera administración Trump, los cambios en la política comercial de EUA a partir de ese momento, y el inicio de la guerra comercial con China[^2]: entre 2018 y 2024 México desplaza a China como principal origen de las importaciones de EUA, y aunque este último país sigue siendo el segundo origen por orden de importancia, el valor de sus exportaciones a EUA disminuye. Vietnam asciende hasta la posición 6, un avance notable con respecto a 2010, cuando era el 12º origen en orden de importancia.
 
+[^2]: Por ahora nos limitamos a indicar los cambios que tienen lugar en los flujos comerciales, pero en el apartado siguiente se describen los cambios en la política comercial y se exploran con más detalle sus consecuencias.
 
-La manifestación más obvia de que los CGV centradas en Estados Unidos se están reorganizando, surge del examen de la evolución de sus importaciones según su país de origen.
-
-```{r}
-#| label: fig-ImpEUA-CHN-MEX
-#| message: false
-#| warning: false
-#| echo: false
-#| out.width: "100%"
-#| fig-cap: "Importaciones de EUA, principales orígenes."
-#| fig-cap-location: top
-
-knitr::include_graphics(here::here("Plots", "fig-ImpEUA-CHN-MEX.png"))
-```
-
-
-```{r}
-#| label: tbl-tcac-imp-origenes
-#| echo: false
-#| tbl-cap: "Importaciones de EUA, principales orígenes: tasa de crecimiento anual compuesta (TCAC)"
-#| tbl-cap-location: top
-
-readRDS(here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
-```
-
+Aunque median seis años entre 2018 y 2024 y tan solo dos entre 2024 y 2026, los cambios son mucho más marcados en el segundo de estos períodos: México se consolida como el principal proveedor del mercado de EUA y Canadá, que había sido relegada a la tercera posición, vuelve a ocupar la segunda. Los dos grandes ganadores son Taiwán, que se coloca inmediatamente después de Canadá, en la tercera posición, y Vietnam, que alcanza la quinta. El gran perdedor es, por supuesto, China.
 
 ```{r}
 #| label: fig-ImpEUA-cintas
@@ -687,21 +755,43 @@ readRDS(here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
 knitr::include_graphics(here::here("Plots", "fig-ImpEUA-cintas.png"))
 ```
 
+En la @fig-ImpEUA-cintas se mostraron los principales hitos en el cambio de las importaciones de EUA según país de origen.  La @fig-ImpeEUA-shares muestra el cambio año a año, y añade una nueva pieza de información:  el porcentaje del mercado correspondiente a cada país de origen.  Esto permite ver que México no solo se ha consolidado en la primera posición, sino que su participación se ha incrementado de un 14% en 2018 a un 17% en 2026, y si bien China se mantiene como el tercer origen por orden de importancia, la reducción de su participación de dramática: de un 21% en 2018 a un 8% en 2026.  También es evidente el ascenso de Vietnam, que pasa de menos del 3% en 202¡18 al 8% en 2026, y de Taiwán, que no llegaba ni siquiera al 3% en 2018 y alcanza también el 8% en 2026. Corea del Sur también crece y pasa de menos del 3% en 2018 al 5% en 2026.
 
-omando en cuenta los datos acumulados de enero 2025 a octubre 2026, los diez principales orígenes de las importaciones de EUA son México, Canadá, Vietnam, Taiwán, China, Corea del Sur, Alemania, Japón, Tailanda e Irlanda.
-Este examen pone de manifiesto, de manera contundente, el impacto del nearshoring sobre México y cómo este ha logrado aprovechar las oportunidades que se derivan de este fenómeno, pero también muestra que otros países están cerrando la brecha que los separa de México, y que mantener el liderazgo en ese mercado demandará de una política comercial calibrada con precisión, de negociaciones delicadas con los EUA, y de políticas públicas que permiten superar "cuellos de botella" que ha impedido un crecimiento más acelerado de las exportaciones mexicanas.
+En síntesis: consolidación de México, recuperación de Canadá, caída muy marcada de China, y asenso de Vietnam, Taiwán y Corea del Sur durante Trump 2.
 
-Nuestro análisis se inicia con la comparación de las exportaciones de México y China a EUA, mercado en el cual son los dos proveedores más importantes, y luego compara el desempeño de México con el de Vietnam y Taiwán, cuya participación porcentual es mucho menor, pero en rápido ascenso.
+```{r}
+#| label: fig-ImpEUA-shares
+#| echo: false
+#| fig-cap: |
+#|   EUA: participación porcentual en las importaciones totales,
+#|   principales orígenes, 2010-2026
+#| fig-cap-location: top
+#| out.width: "100%"
 
-### México y China
+knitr::include_graphics(here::here("Plots", "imp_pais_perc_barras.png"))
+```
 
-En la @fig-ImpEUA-CHN-MEX se muestra la evolución de la participación en el mercado de importaciones de EUA de los sus dos principales proveedores: México y China.
+Una última mirada a los cambios en los orígenes de las importaciones se presenta en la @tbl-tcac-imp-orígenes, que añade un nuevo dato: las tasas compuestas anuales de crecimiento (TCAC) para cada uno de los diez países que hemos venido analizando.  Este nuevo dato permite visualizar cambios que no son evidentes en los dos gráficos anteriores, debido a las diferencias en la escala de los datos correspondientes a cada país:  en primer lugar, el desempeño consistentemente elevado de Vietnam, cuyas exportaciones crecen a dos dígitos en los tres periodos, y alcanzas una TCAT de 46.6% en 2025-2026, así como el extraordinario crecimiento de las exportaciones de Vietnam y Tailandia en ese mismo perído (60.1 y 52.3%, respectivamente).  Por último, en el caso de México, un crecimiento más rápido en cada uno de los tres períodos, que pone en evidencia cómo el país ha sido capaz las oportunidades de "nearshoring" que surgen de los cambios en la política comercial de EUA: de un 4.6% pre-Trump, a un 7.2% a partir de su primer gobierno, y un 14% a partir del segundo.
 
-- Antes del inicio de la guerra comercial entre EUA y China, las exportaciones de México y China hacia ese país venían creciendo a un ritmo muy parecido: 4.5 y 4.80%, respectivamente; la brecha entre ambos países se ensanchaba como resultado de esta diferencia y del punto de partida mucho más bajo de México.
+```{r}
+#| label: tbl-tcac-imp-origenes
+#| echo: false
+#| tbl-cap: "Importaciones de EUA, principales orígenes: tasa de crecimiento anual compuesta (TCAC)"
+#| tbl-cap-location: top
 
-- Las cosas cambiaron de manera drástica entre 2018 y 2024: aunque las exportaciones chinas alcanzaron su nivel más alto en los primeros meses de 2022, para el período en su conjunto la tasa compuesta anual de crecimiento (TCAC) es de -1.9%, mientras que la de las exportaciones mexicanas sube a un 7%. El conflicto comercial entre EUA y China, y la imposición por parte de EUA de aranceles diferenciados a las importaciones provenientes de China, permitió a México, cuyas exportaciones durante este período se rigen por las reglas del T-MEC, superar a China y convertirse en el primer exportador de bienes a EUA.
+readRDS(here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
+```
 
-Una primera impresión, entonces, es que México se ha beneficiado tanto de la tendencia a la liberalización del comercio internacional que predominó hasta 2018 y de su participación en el NAFTA (hoy T-MEC) como del conflicto comercial entre EUA y China que se inicia en 2018, pero claramente los beneficios fueron superiores a partir de esa última fecha.
+Es necesario, sin embargo, dos acotaciones en cuanto a la reducción de las importaciones provenientes de China:
+
+- En primer lugar, alguna evidencia sugiere que parte de la reducción en las importaciones de China corresponde a reducciones en el valor reportado, y no a reducciones en el monto físico de las importaciones, ya que existe una significativa entre el valor de las importaciones reportadas por China y el valor de las importaciones provenientes de China reportado por Estados Unidos [@clark2021][@swanson2026]. Dadas las diferencias entre las tarifas que deben enfrentar las importaciones de China y las del resto del mundo, el incentivo económico para sub reportar el valor de esas importaciones, es considerable.
+
+- En segundo lugar, se ha discutido la posibilidad de que parte de la disminución de las importaciones de China refleje en realidad una triangulación de exportaciones de dicho país, particularmente Vietnam [@iyoha2025][@meltzer]. Sin embargo, es importante distinguir entre cambios en el origen de las importaciones que resultan de cambios en la ubicación de las operaciones de manufactura, sea cual sea la nacionalidad del capital, de aquellos cambios en los que cambia no es la ubicación de la manufactura sino el país del que se despachan los productos. Es decir, hay una diferencia fundamental entre el caso en el que China, o cualquier otro país, construye una planta en Vietnam y exporta a Estados Unidos, y el caso en que la manufactura no cambia de localización, pero se reporta un origen distinto para el producto, a saber, el del país en que se realizan operaciones mínimas y se despacha el producto.
+
+Ninguna de estas acotaciones debe llevar a la conclusión de que el cambio en el origen de las importaciones norteamericanas es ilusorio, pero señalan - de la misma manera que los datos sobre inversión china en México, que se discuten en el Capítulo 7 - que existe una considerable cantidad de "ruido" en la información de que disponemos, y que si bien es posible identificar tendencias claras, será necesario mucho trabajo adicional para elevar el grado de precisión de nuestros diagnósticos.
+
+## El primer gobierno de Trump y el inicio de la guerra comercial EUA-China
+
 
 
 ```{r}
@@ -713,23 +803,12 @@ Una primera impresión, entonces, es que México se ha beneficiado tanto de la t
 knitr::include_graphics(here::here("Plots", "fig-exp-subpartidas.png"))
 ```
 
-Es necesario hacer tres acotaciones para no dar un peso injustificadamente elevado a estos primeros datos:
 
-- En primer lugar, alguna evidencia sugiere que parte de la reducción en las importaciones de China corresponde a reducciones en el valor reportado, y no a reducciones en el monto físico de las importaciones, ya que existe una significativa entre el valor de las importaciones reportadas por China y el valor de las importaciones provenientes de China reportado por Estados Unidos [@clark2021][@swanson2026]. Dadas las diferencias entre las tarifas que deben enfrentar las importaciones de China y las del resto del mundo, el incentivo económico para sub reportar el valor de esas importaciones, es considerable.
 
-- En segundo lugar, se ha discutido la posibilidad de que parte de la disminución de las importaciones de China refleje en realidad una triangulación de exportaciones de dicho país, particularmente Vietnam [@iyoha2025][@meltzer]. Sin embargo, es importante distinguir entre cambios en el origen de las importaciones que resultan de cambios en la ubicación de las operaciones de manufactura, sea cual sea la nacionalidad del capital, de aquellos cambios en los que cambia no es la ubicación de la manufactura sino el país del que se despachan los productos. Es decir, hay una diferencia fundamental entre el caso en el que China, o cualquier otro país, construye una planta en Vietnam y exporta a Estados Unidos, y el caso en que la manufactura no cambia de localización, pero se reporta un origen distinto para el producto, a saber, el del país en que se realizan operaciones mínimas y se despacha el producto.
 
-- En tercer lugar, los datos del último período no reflejan tanto el impacto de una nueva política comercial de EUA, sino más bien la incertidumbre asociada con esa política, que cambia día a día como resultado de negociaciones comerciales y resoluciones judiciales, así como la profundización del conflicto comercial y geopolítico entre EUA y China. Conforme - y si es que - la nueva política comercial se estabilice, el impacto sobre la competitividad de diversos exportadores al mercado de EUA, en diferentes productos, podría variar sustancialmente.
 
-Ninguna de estas acotaciones debe llevar a la conclusión de que el cambio en el origen de las importaciones norteamericanas no es real, pero señalan - de la misma manera que los datos sobre inversión china en México, que se discuten en el Capítulo 8 - que existe una considerable cantidad de "ruido" en la información de que disponemos, y que si bien es posible identificar tendencias claras, será necesario mucho trabajo adicional para elevar el grado de precisión de nuestros diagnósticos.
 
-### Los 20 participantes de más peso en el mercado de EUA
 
-Tal y como se explicó en el capítulo 1, durante esta primera fase del nearshoring, México tuvo una ventaja considerable con respecto a China en las condiciones de acceso al mercado de EUA, pero otros países también se vieron en una posición de ventaja competitiva con respecto a China, y con una desventaja apenas moderada con respecto a México; si bien las exportaciones mexicanas al amparo del NAFTA y luego el T-MEC ingresaban a ese mercado sin pagar aranceles, otros países, al amparo de la norma de Nación más Favorecida (NMF) pagaban un arancel modesto, de alrededor del 2.5%. Las exportaciones mexicanas fuera de NAFTA / T-MEC pagaban ese mismo arancel.
-
-China y México son los dos exportadores más importantes a los EUA, pero no los únicos. Más importante: salvo que hubiese un cambio radical en el estado de las relaciones comerciales entre EUA y China, los principales retos competitivos para México en el mercado de EUA no vendrán de China, sino de otros países cuyas exportaciones están creciendo rápidamente, y en algunos casos justamente en los productos más importantes dentro de las exportaciones mexicanas.
-
-Es necesario, pues, ampliar la mirada. Con este propósito, se identificaron los 20 orígenes más importantes de las importaciones de Estados Unidos y los cambios en la participación de cada uno de ellos en los años finales de la globalización y durante la primera fase del nearshoring. Estos cambios se muestran en la @fig-imp-cambio-pais:
 
 ```{r}
 #| label: origAnualPerc
@@ -847,109 +926,7 @@ Estos datos bastan para sugerir que estos dos países podrían ser los principal
 
 El relativo estancamiento de las exportaciones mexicanas a EUA también puede ser explicado, en parte, por restricciones internas que le impiden sacar pleno provecho de sus oportunidades comerciales. Dos de estas posibles restricciones, acceso a energía y acceso a agua se examinan en los capítulos 6 y 7, respectivamente.
 
-```{r}
-#| label: save-impPais_perc_plot
-#| eval: false
-#| include: false
 
-# Barras apiladas al 100%: diez orígenes + Otros (en blanco)
-p <- local({
-  sel <- c("México", "China", "Canadá", "Vietnam", "Taiwán", "Corea del Sur",
-           "Japón", "Alemania", "Tailandia", "India")
-
-  datos <- impPais |>
-    mutate(País = recode(as.character(País), "Corea_S" = "Corea del Sur")) |>
-    filter(País %in% c(sel, "Total"))
-
-  anio_fin <- year(max(datos$fecha))
-  mes_fin  <- month(max(datos$fecha))
-  anios    <- 2010:anio_fin
-  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
-
-  # Participación en el total, acumulado enero-último mes disponible (sin ajuste)
-  acum <- datos |>
-    filter(year(fecha) %in% anios, month(fecha) <= mes_fin) |>
-    group_by(País, año = year(fecha)) |>
-    summarise(imp = sum(Imp_mes), n = n(), .groups = "drop")
-
-  stopifnot(nrow(acum) == (length(sel) + 1) * length(anios), all(acum$n == mes_fin))
-
-  shares <- acum |>
-    group_by(año) |>
-    mutate(share = imp / imp[País == "Total"]) |>
-    ungroup() |>
-    filter(País != "Total") |>
-    select(año, País, share)
-
-  # Otros = todo lo que no está en los diez orígenes
-  apiladas <- shares |>
-    group_by(año) |>
-    summarise(share = 1 - sum(share), .groups = "drop") |>
-    mutate(País = "Otros") |>
-    bind_rows(shares) |>
-    mutate(País = factor(País, levels = c(sel, "Otros")))
-
-  nota <- paste0(
-    "Participación en las importaciones de enero a ", meses_es[mes_fin],
-    " de cada año, sin ajuste estacional.\n",
-    "Elaboración propia con base en US Census Bureau."
-  )
-
-  ggplot(apiladas, aes(año, share, fill = País)) +
-    geom_col(width = 0.85, position = position_stack(reverse = TRUE)) +
-    # Contorno de cada barra completa
-    annotate(
-      "rect",
-      xmin = anios - 0.425, xmax = anios + 0.425, ymin = 0, ymax = 1,
-      fill = NA, colour = "black", linewidth = 0.25
-    ) +
-    geom_text(
-      aes(
-        label = if_else(share >= 0.03, scales::percent(share, accuracy = 1), ""),
-        group = País,   # sin esto, el color del texto altera el orden de apilado
-        color = País %in% c("Vietnam", "Corea del Sur", "Tailandia", "Otros")
-      ),
-      position = position_stack(vjust = 0.5, reverse = TRUE),
-      size = 2.7
-    ) +
-    scale_x_continuous(breaks = anios, expand = expansion(add = 0.3)) +
-    scale_y_continuous(
-      labels = scales::percent_format(accuracy = 1),
-      expand = expansion(mult = c(0, 0.01))
-    ) +
-    scale_fill_manual(values = c(paleta_pais[sel], "Otros" = "white"), breaks = c(sel, "Otros")) +
-    scale_color_manual(values = c(`TRUE` = "black", `FALSE` = "white"), guide = "none") +
-    # Borde solo en la clave de "Otros", para que se vea sobre fondo blanco
-    guides(fill = guide_legend(
-      nrow = 2,
-      override.aes = list(colour = c(rep(NA, length(sel)), "black"), linewidth = 0.25)
-    )) +
-    labs(x = NULL, y = NULL, fill = NULL, caption = nota) +
-    theme_bw() +
-    theme(
-      legend.position = "bottom",
-      panel.grid      = element_blank()
-    )
-})
-
-p
-ggsave(here::here("Plots", "imp_pais_perc_barras.pdf"), plot = p, width = 11, height = 7, device = cairo_pdf)
-ggsave(here::here("Plots", "imp_pais_perc_barras.png"), plot = p, width = 11, height = 7, dpi = 150)
-rm(p)
-```
-
-```{r}
-#| label: fig-ImpEUA-shares
-#| echo: false
-#| fig-cap: |
-#|   EUA: participación porcentual en las importaciones totales,
-#|   principales orígenes, 2010-2026
-#| fig-cap-location: top
-#| out.width: "100%"
-
-knitr::include_graphics(here::here("Plots", "imp_pais_perc_barras.png"))
-```
 
 ```{r}
 #| label: cleanup-imp-pais
@@ -1171,9 +1148,9 @@ rm(p, impMex_sec_pct)
 
 ### Por Sección del SA
 
-El crecimiento de las exportaciones mexicanas a EUA quedó documentado en el apartado sección anterior. Este crecimiento ha sido acompañado por un cambio sustancial de la composición de esas exportaciones, con diferentes sectores "ganadores" o "perdedores" (en el sentido de sectores cuya participación porcentual dentro del total de exportaciones mexicanas período aumentó o disminuyó) en cada período [^4].
+El crecimiento de las exportaciones mexicanas a EUA quedó documentado en el apartado sección anterior. Este crecimiento ha sido acompañado por un cambio sustancial de la composición de esas exportaciones, con diferentes sectores "ganadores" o "perdedores" (en el sentido de sectores cuya participación porcentual dentro del total de exportaciones mexicanas período aumentó o disminuyó) en cada período [^3].
 
-[^4]: A todo lo largo de este capítulo se utilizan los numerales romanos para identificar secciones del SA, y los números correspondientes a capítulos y partidas, lo que permite identificarlos sin ambigüedad. En aras de la brevedad en el texto, y de la legibilidad en los figuras, se usan nombres cortos, informales, para cada uno de estos niveles del SA. La nomenclatura oficial de todas las secciones y capítulos del SA, y de las partidas que se identifican de manera individual en este capítulo, se presenta en el Anexo 7.3
+[^3]: A todo lo largo de este capítulo se utilizan los numerales romanos para identificar secciones del SA, y los números correspondientes a capítulos y partidas, lo que permite identificarlos sin ambigüedad. En aras de la brevedad en el texto, y de la legibilidad en los figuras, se usan nombres cortos, informales, para cada uno de estos niveles del SA. La nomenclatura oficial de todas las secciones y capítulos del SA, y de las partidas que se identifican de manera individual en este capítulo, se presenta en el Anexo 7.3
 
 La @fig-imp-cambio-sec-mex permite visualizar claramente estos cambios.
 
@@ -1488,9 +1465,9 @@ El siguiente nivel de desagregación en el SA, tras las Secciones, son los Capí
 knitr::include_graphics(here::here("Plots", "fig-treemap-caps-seccion_2024.png"))
 ```
 
-Con ese propósito, se procedió de la siguiente manera: se identificaron las 50 partidas de exportación de México más importantes de México en 2024. 2025 y 2026 (enero-agosto) y se determinó que existía poca variación entre ellas, por lo que se mantuvieron en un primer paso todas ellas. Luego, se ordenaron las partidas de mayor a menor en 2024 [^5] y se seleccionaron las que representaban al menos el 89% de las exportaciones de cada capítulo para análisis individual. Las demás partidas se agruparon en una categoría residual, "Otros".
+Con ese propósito, se procedió de la siguiente manera: se identificaron las 50 partidas de exportación de México más importantes de México en 2024. 2025 y 2026 (enero-agosto) y se determinó que existía poca variación entre ellas, por lo que se mantuvieron en un primer paso todas ellas. Luego, se ordenaron las partidas de mayor a menor en 2024 [^4] y se seleccionaron las que representaban al menos el 89% de las exportaciones de cada capítulo para análisis individual. Las demás partidas se agruparon en una categoría residual, "Otros".
 
-[^5]: Para este capítulo
+[^4]: Para este capítulo
 
 Se identificaron además las 50 partidas que mostraron el mayor crecimiento entre 2010 y 2025. En todos los casos, el punto de partida era muy bajo, y el volumen aún en 2025 aún muy pequeño, por lo que ninguna de ellas se incluyó en el análisis.
 
@@ -2184,9 +2161,9 @@ La desaceleración en el segundo período es manifiesta: la TCAC pasa de 5.2% en
 
 Como ya se discutió en el capítulo 1, la dinámica del empleo en la ZLFN parece estar fuertemente correlacionada con la evolución del salario mínimo en esa zona, significativamente superior al del resto del país, y que se acelera a partir de 2025, como se verá en detalle en el próximo capítulo.
 
-Por otra parte, la asociación entre empleo exportador y empleo IMMEX es imperfecta: las reglas para la incorporación en el régimen, en opinión de muchos de los empresarios entrevistados se han hecho más estrictas, y otros mecanismos, tales como el "safe harbour", resultan más atractivos y menos onerosos para muchas empresas. Además, el costo de incorporación hace que este régimen sea atractivo únicamente para grandes empresas, y las PyMes que forman uno de los componentes importantes del proceso de NS con frecuencia no pueden adoptarlo, o simplemente encuentran que no resulta rentable hacerlo[^6].
+Por otra parte, la asociación entre empleo exportador y empleo IMMEX es imperfecta: las reglas para la incorporación en el régimen, en opinión de muchos de los empresarios entrevistados se han hecho más estrictas, y otros mecanismos, tales como el "safe harbour", resultan más atractivos y menos onerosos para muchas empresas. Además, el costo de incorporación hace que este régimen sea atractivo únicamente para grandes empresas, y las PyMes que forman uno de los componentes importantes del proceso de NS con frecuencia no pueden adoptarlo, o simplemente encuentran que no resulta rentable hacerlo[^5].
 
-[^6]: Ver Capítulo 4.
+[^5]: Ver Capítulo 4.
 
 ```{r}
 #| label: save-fig-immex-empleo
@@ -2479,11 +2456,11 @@ Como se explicó en el capítulo 1, sería un error identificar el nearshoring c
 
 ### IED total y por origen
 
-En la @fig-ied-total-origen se muestra la evolución de la IED en México de 2010 a 2024. La línea de tendencia[^7] muestra un crecimiento modesto entre 2010 y 2016, una meseta que se extiende hasta 2021, y de nuevo un crecimiento anual modesto a partir de ese último año. El pico de 2013 que refleja la adquisición del Grupo Modelo por parte de AB InBev[^8].
+En la @fig-ied-total-origen se muestra la evolución de la IED en México de 2010 a 2024. La línea de tendencia[^6] muestra un crecimiento modesto entre 2010 y 2016, una meseta que se extiende hasta 2021, y de nuevo un crecimiento anual modesto a partir de ese último año. El pico de 2013 que refleja la adquisición del Grupo Modelo por parte de AB InBev[^7].
 
-[^7]: Descriptiva: se aplica el método LOESS, que filtra la variación de corto plazo, especificado de tal manera que se minimice la influencia de observaciones atípicas, como la de 2013. No hay una determinación estadística de cambios de tendencia en el gráfico.
+[^6]: Descriptiva: se aplica el método LOESS, que filtra la variación de corto plazo, especificado de tal manera que se minimice la influencia de observaciones atípicas, como la de 2013. No hay una determinación estadística de cambios de tendencia en el gráfico.
 
-[^8]: (<https://www.bevindustry.com/articles/86441-anheuser-busch-inbev-completes-acquisition-of-grupo-modelo>)
+[^7]: (<https://www.bevindustry.com/articles/86441-anheuser-busch-inbev-completes-acquisition-of-grupo-modelo>)
 
 En cuanto a los orígenes de la IED, hay un ligero incremento de la participación de conjunta de EUA y Canadá, que pasa del 46.6 al 51%, y un aumento notable de la participación de Asia: el porcentaje de la inversión proveniente de Japón pasa de 4.5 a 10.9%, mientras que china y Corea del Sur, cuya participación es demasiado pequeña para identificarla de manera individual en 2010, alcanzan el 2.4 y 3.5% del total, respectivamente. En total, la participación de Asia se incrementa en cerca de 10 pp, anticipando una tendencia que se hará más marcada a partir de 2025.
 
@@ -3220,11 +3197,11 @@ knitr::include_graphics(here::here("Plots", "zafra-capex-origen.png"))
 
 ### Desarrollo inmobiliario industrial
 
-El impacto del nearshoring también se evidencia en la demanda de suelo industrial. Según CBRE[^9], la demanda anual de bienes raíces industriales atribuida al nearshoring[^10] en México creció de casi 5 millones de pies cuadrados en 2019 a 21.5 millones de pies cuadrados en 2024 (si bien en 2024 el nivel fue 5% inferior a 2023), y la contribución de este fenómeno a la absorción bruta total de bienes inmuebles industriales pasó de menos del 10% al 28%. Durante el periodo de análisis que cubre la firma, la proporción de uso de suelo industrial por el nearshoring proveniente de expansiones en vez de nuevas empresas fue incrementando gradualmente. Esto refleja una expansión de compañías después de su relocalización en México por el aumento en el volumen de producción y nuevas líneas de negocio, una vez que sus operaciones iniciales comenzaron con éxito.
+El impacto del nearshoring también se evidencia en la demanda de suelo industrial. Según CBRE[^8], la demanda anual de bienes raíces industriales atribuida al nearshoring[^9] en México creció de casi 5 millones de pies cuadrados en 2019 a 21.5 millones de pies cuadrados en 2024 (si bien en 2024 el nivel fue 5% inferior a 2023), y la contribución de este fenómeno a la absorción bruta total de bienes inmuebles industriales pasó de menos del 10% al 28%. Durante el periodo de análisis que cubre la firma, la proporción de uso de suelo industrial por el nearshoring proveniente de expansiones en vez de nuevas empresas fue incrementando gradualmente. Esto refleja una expansión de compañías después de su relocalización en México por el aumento en el volumen de producción y nuevas líneas de negocio, una vez que sus operaciones iniciales comenzaron con éxito.
 
-[^9]: Una de las firmas líderes a nivel mundial en consultoría y servicios inmobiliarios, con fuerte presencia en México en los segmentos de parques industriales, oficinas y logística.
+[^8]: Una de las firmas líderes a nivel mundial en consultoría y servicios inmobiliarios, con fuerte presencia en México en los segmentos de parques industriales, oficinas y logística.
 
-[^10]: Absorción bruta de inmuebles industriales ya sea de nuevas empresas que llegan al país o de nuevas líneas de producción de empresas establecidas, ambas con el objetivo de abastecer al mercado norteamericano.
+[^9]: Absorción bruta de inmuebles industriales ya sea de nuevas empresas que llegan al país o de nuevas líneas de producción de empresas establecidas, ambas con el objetivo de abastecer al mercado norteamericano.
 
 ```{r}
 #| label: fig-absorcion-bruta-nearshoring
@@ -3269,9 +3246,9 @@ Por país de origen, China concentró el 37% de la demanda de suelo industrial p
 knitr::include_graphics(here::here("Plots", "zafra-absorcion-origen.png"))
 ```
 
-Con información de la absorción neta (superficie ocupada menos desalojada) de suelo industrial en principales ciudades provistas por Logan Valuation[^11] entre 2019 y 2024, se observa también un crecimiento notable a partir de 2021 y más marcado en el Norte. Durante dicho periodo, en las principales ciudades del Norte la absorción neta creció a una tasa media anual compuesta de 46.8%, mientras que en las del Centro-Bajío a una tasa de 37.4%, si bien en las primeras se observó una desaceleración en 2024 atribuida a la incertidumbre de la demanda externa, mientras que en las segundas el ritmo se sostuvo porque los espacios industriales también se emplean para atender la demanda interna.
+Con información de la absorción neta (superficie ocupada menos desalojada) de suelo industrial en principales ciudades provistas por Logan Valuation[^10] entre 2019 y 2024, se observa también un crecimiento notable a partir de 2021 y más marcado en el Norte. Durante dicho periodo, en las principales ciudades del Norte la absorción neta creció a una tasa media anual compuesta de 46.8%, mientras que en las del Centro-Bajío a una tasa de 37.4%, si bien en las primeras se observó una desaceleración en 2024 atribuida a la incertidumbre de la demanda externa, mientras que en las segundas el ritmo se sostuvo porque los espacios industriales también se emplean para atender la demanda interna.
 
-[^11]: Firma especializada en valuación y consultoría inmobiliaria para clientes institucionales en México y América Latina.
+[^10]: Firma especializada en valuación y consultoría inmobiliaria para clientes institucionales en México y América Latina.
 
 ```{r}
 #| label: fig-absorcion-neta-ciudades
@@ -3476,7 +3453,7 @@ Los dos períodos tienen la misma duración (siete variaciones interanuales cada
 #### Qué se calculó en cada figura y tabla
 
 | Resultado | Variable | Cálculo |
-|:---|:---|:---|
+|:-----------------------|:-----------------------|:-----------------------|
 | Cambio de participación por país y por sección (importaciones de EUA) | Participación anual | Diferencia en pp: 2010→2017 y 2017→2024 |
 | Series China y México | Total anual de la serie original, sin ajuste estacional | TCAC 2010→2017 y 2017→2024; la línea dibujada sí es desestacionalizada, solo para graficar |
 | Tablas de partidas, Capítulos 84, 85, 87 y 90 | Valor anual de exportaciones por partida | TCAC 2010→2017 y 2017→2024; se resaltan las partidas con TCAC mayor en el segundo período |
