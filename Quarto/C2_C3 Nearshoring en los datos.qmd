@@ -39,7 +39,7 @@ link-citations: true
 # el caso de sf, las librerías GDAL/PROJ que trae consigo) en cada render.
 # geodata se eliminó por completo: nunca se invoca como paquete, solo
 # aparece como nombre de carpeta en rutas de archivo (here::here("geodata", ...)).
-pacman::p_load(tidyverse, here, scales, knitr, flextable, ggplot2, lubridate)
+pacman::p_load(tidyverse, here, scales, knitr, flextable, ggplot2, lubridate,usethis)
 
 # flextable produce tablas Word (docx) con <w:tblGrid> y anchos de columna
 # explícitos; gt() NO lo hace en esta versión y sus tablas se ven con texto
