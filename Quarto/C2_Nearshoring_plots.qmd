@@ -1,0 +1,2584 @@
+---
+title: "Capítulo 2: código de las figuras"
+editor: source
+editor_options:
+  chunk_output_type: console
+---
+
+<!-- No se renderiza: los chunks se corren a mano. Cada figura se guarda en Plots/
+     y C2_Nearshoring_texto.qmd solo la inserta. Incluye figuras que el texto
+     no usa por ahora. -->
+
+```{r}
+#| label: loadlibs
+#| echo: false
+#| code-summary: "Carga de bibliotecas"
+
+# Paquetes comunes. Los específicos de cada figura (patchwork, sf, cowplot,
+# ggrepel, treemapify, glue, WDI) se cargan dentro de su propio chunk.
+pacman::p_load(tidyverse, here, scales, knitr, flextable, ggplot2, lubridate,usethis)
+
+# flextable produce tablas Word (docx) con <w:tblGrid> y anchos de columna
+# explícitos; gt() NO lo hace en esta versión y sus tablas se ven con texto
+# partido letra por letra al abrir el documento en Word. Por eso las tablas
+# con color (tbl-tcac-estados, prep-tablas-cap, tbl-disponibilidad-estado-sector)
+# usan flextable, y las tablas simples sin color usan kable().
+set_flextable_defaults(fonts_ignore = TRUE)
+```
+
+```{r}
+#| label: setup
+#| include: false
+
+source(here::here("Scripts", "funciones.R"))
+```
+
+## Introducción
+
+```{r}
+#| label: save-fig-media-cloud
+#| include: false
+#| eval: false
+#| code-summary: "Menciones de nearshoring en medios (Media Cloud): figuras por país y ventana"
+
+# Datos: RDS/media_cloud_mensual.rds (Scripts/Query10_NS_MentionsMX.R; búsqueda
+# "nearshoring", colecciones nacionales de México y EUA, vía API).
+# Conteo mensual de menciones (barras) + media móvil de 3 meses (línea), un
+# panel por país (EUA arriba, México abajo), cada uno con su propia escala en y,
+# desde enero de 2017 hasta el último mes completo.
+# El título general lo pone el fig-cap del qmd; el título de cada panel solo
+# identifica el país. La fuente va dentro de la imagen.
+# Guarda en Plots/fig_media_cloud_menciones (PDF + PNG).
+
+local({
+
+  media_cloud_mensual <- readRDS(here::here("RDS", "media_cloud_mensual.rds"))
+  ULTIMO_MES <- max(media_cloud_mensual$anio_mes)   # último mes completo
+
+  paises <- tribble(
+    ~pais,    ~sufijo,
+    "México", "mex",
+    "EUA",    "usa"
+  )
+
+  # Hitos editoriales relevantes (cada versión muestra solo los que caen en su ventana)
+  hitos <- tibble(
+    fecha = as.Date(c("2017-01-20",   # Primer gobierno Trump
+                      "2018-07-06",   # Aranceles China Ronda 1 (Lista 1)
+                      "2020-07-01",   # Entrada en vigor T-MEC
+                      "2022-02-01",   # Inicio publicación masiva nearshoring MX
+                      "2025-01-20")), # Segundo gobierno Trump
+    etiqueta = c("Primer gobierno\nTrump", "Aranceles\nEE.UU.-China", "T-MEC",
+                 "Auge\nnearshoring", "Segundo gobierno\nTrump")
+  )
+
+  # datos = tabla mensual larga (pais, anio_mes, menciones, mm3); pais_sel = "México" / "EUA"
+  fig_menciones <- function(datos, pais_sel, fecha_fin) {
+    hitos_v <- hitos |> filter(fecha <= fecha_fin)
+
+    datos |>
+      filter(pais == pais_sel,
+             anio_mes >= as.Date("2017-01-01"), anio_mes <= fecha_fin) |>
+      ggplot(aes(x = anio_mes)) +
+      geom_col(aes(y = menciones), fill = paleta_pais[[pais_sel]], alpha = 0.7, width = 25) +
+      geom_line(aes(y = mm3), color = COL_TENDENCIA, linewidth = 0.8, na.rm = TRUE) +
+      geom_vline(data = hitos_v, aes(xintercept = fecha),
+                 linetype = "dashed", color = "grey40", linewidth = 0.5) +
+      geom_text(data = hitos_v, aes(x = fecha, y = Inf, label = etiqueta),
+                vjust = 1.3, hjust = -0.07, size = 2.8, color = "grey30",
+                lineheight = 0.9) +
+      scale_x_date(
+        breaks = seq(as.Date("2017-01-01"), floor_date(fecha_fin, "year"), by = "1 year"),
+        date_labels = "%Y",
+        expand = expansion(mult = c(0.01, 0.04))
+      ) +
+      scale_y_continuous(labels = comma_format(big.mark = ",")) +
+      labs(title = pais_sel, x = NULL, y = "Menciones mensuales") +
+      theme_bw() +
+      theme(
+        plot.title       = element_text(size = 11, face = "bold"),
+        panel.grid.minor = element_blank(),
+        axis.text.x      = element_text(angle = 0)
+      )
+  }
+
+  figs <- paises |>
+    mutate(fecha_fin = ceiling_date(ULTIMO_MES, "month") - days(1),
+           nombre = paste0("fig_media_cloud_menciones_", sufijo))
+
+  figs_lista <- pmap(list(figs$pais, figs$fecha_fin),
+                     \(p, f) fig_menciones(media_cloud_mensual, p, f)) |>
+    set_names(figs$nombre)
+
+  # PDF para diseño/Word, PNG 150 dpi para Quarto. Si el archivo existe se borra
+  # antes de escribir: si Windows lo tiene bloqueado (abierto en un visor, en el
+  # panel de RStudio, etc.), el aviso nombra el archivo en vez del críptico
+  # "agg could not write to the given file".
+  guardar_fig <- function(p, ruta, ...) {
+    if (file.exists(ruta) && !file.remove(ruta)) {
+      warning("No se pudo reemplazar (¿abierto en otro programa?): ", ruta, call. = FALSE)
+      return(invisible(FALSE))
+    }
+    ggsave(ruta, plot = p, width = 10, height = 10, ...)
+    message("✓ ", basename(ruta))
+    invisible(TRUE)
+  }
+
+  # Panel 2x1 con la fuente al pie
+  panel <- patchwork::wrap_plots(
+    figs_lista$fig_media_cloud_menciones_usa,
+    figs_lista$fig_media_cloud_menciones_mex,
+    ncol = 1
+  ) +
+    patchwork::plot_annotation(
+      caption = "Fuente: Elaboración propia con base en datos de Media Cloud\n(búsqueda \"nearshoring\" en las colecciones de medios nacionales de EUA y México).",
+      theme = theme(plot.caption = element_text(size = 9, hjust = 0))
+    )
+
+  guardar_fig(panel, here::here("Plots", "fig_media_cloud_menciones.pdf"), device = cairo_pdf)
+  guardar_fig(panel, here::here("Plots", "fig_media_cloud_menciones.png"), dpi = 150)
+
+})
+```
+
+### La conversación sobre el nearshoring.
+
+### Alcance del capítulo
+
+## Cambios en el origen de las importaciones de EUA: 2018 - 2026
+
+```{r}
+#| label: load-imp-pais
+#| echo: false
+#| eval: false
+
+impPais <- readRDS(here::here("RDS", "imp_por_pais.rds"))
+```
+
+```{r}
+#| label: save-fig-ImpEUA-cintas
+#| include: false
+#| eval: false
+
+p <- local({
+  # Enero-octubre de cada año, serie original. Ancho de la cinta = valor importado;
+  # orden vertical = posición entre los diez; "#" = posición entre TODOS los orígenes.
+  pacman::p_load(ggrepel)
+
+  anios_c   <- c(2010, 2018, 2024, 2026)
+  MES_CORTE <- 10
+  HUECO     <- 8      # separación entre cintas (miles de millones de US$)
+  ANCHO     <- 0.07   # semiancho de la barra de cada año
+
+  paises_c <- c(
+    "MEXICO" = "México", "CANADA" = "Canadá", "CHINA" = "China",
+    "TAIWAN" = "Taiwán", "VIETNAM" = "Vietnam", "KOREA, SOUTH" = "Corea del Sur",
+    "GERMANY" = "Alemania", "JAPAN" = "Japón", "THAILAND" = "Tailandia",
+    "INDIA" = "India"
+  )
+
+  # Valor y posición mundial de cada origen
+  base_c <- readRDS(here::here("RDS", "imp_por_pais_all.rds")) |>
+    filter(year(fecha) %in% anios_c, month(fecha) <= MES_CORTE) |>
+    mutate(fecha_anio = year(fecha)) |>
+    summarise(valor = sum(Imp_mes, na.rm = TRUE) / 1e9, meses = n_distinct(fecha),
+              .by = c(CTY_NAME, fecha_anio)) |>
+    mutate(puesto = min_rank(desc(valor)), .by = fecha_anio)
+
+  # Apilado: el mayor arriba
+  nodos <- base_c |>
+    filter(CTY_NAME %in% names(paises_c)) |>
+    mutate(País = unname(paises_c[CTY_NAME]), x = match(fecha_anio, anios_c)) |>
+    arrange(x, valor) |>
+    mutate(ymin = cumsum(lag(valor + HUECO, default = 0)),
+           ymax = ymin + valor, ymid = (ymin + ymax) / 2, .by = x)
+
+  stopifnot(nrow(nodos) == length(paises_c) * length(anios_c),
+            all(nodos$meses == MES_CORTE))
+
+  # Cintas: transición suave (coseno) entre años consecutivos
+  t_c <- seq(0, 1, length.out = 60)
+  s_c <- (1 - cos(pi * t_c)) / 2
+
+  cintas <- nodos |>
+    arrange(País, x) |>
+    mutate(ymin2 = lead(ymin), ymax2 = lead(ymax), .by = País) |>
+    filter(!is.na(ymin2)) |>
+    reframe(
+      xx = x + ANCHO + t_c * (1 - 2 * ANCHO),
+      lo = ymin + s_c * (ymin2 - ymin),
+      hi = ymax + s_c * (ymax2 - ymax),
+      .by = c(País, x)
+    )
+
+  rotulo <- function(d) sprintf("%s  #%d  %.0f", d$País, d$puesto, d$valor)
+  extremo <- function(i, lado) {
+    d <- filter(nodos, x == i)
+    geom_text_repel(
+      data = d, aes(x, ymid, label = rotulo(d), colour = País),
+      nudge_x = lado * 0.18, direction = "y", hjust = if (lado < 0) 1 else 0,
+      size = 3, segment.colour = "grey70", min.segment.length = 0.2, seed = 1
+    )
+  }
+
+  # Años intermedios: rótulo solo si la barra es suficientemente alta
+  medios <- nodos |> filter(x %in% c(2, 3), valor >= 45)
+
+  ggplot() +
+    geom_ribbon(data = cintas,
+                aes(xx, ymin = lo, ymax = hi, fill = País, group = interaction(País, x)),
+                alpha = 0.55) +
+    geom_rect(data = nodos,
+              aes(xmin = x - ANCHO, xmax = x + ANCHO, ymin = ymin, ymax = ymax,
+                  fill = País)) +
+    geom_text(data = medios, aes(x, ymid, label = sprintf("#%d  %.0f", puesto, valor)),
+              size = 2.6, colour = "white", fontface = "bold") +
+    extremo(1, -1) +
+    extremo(length(anios_c), 1) +
+    scale_fill_manual(values = paleta_pais[unname(paises_c)], guide = "none") +
+    scale_colour_manual(values = paleta_pais[unname(paises_c)], guide = "none") +
+    scale_x_continuous(breaks = seq_along(anios_c), labels = anios_c,
+                       limits = c(0.25, length(anios_c) + 0.75)) +
+    labs(
+      title    = "Importaciones de EUA: diez principales orígenes",
+      subtitle = "Enero-octubre, miles de millones de US$. #: posición entre todos los orígenes",
+      x = NULL, y = NULL,
+      caption  = "Elaboración propia con base en US Census Bureau - International Trade API."
+    ) +
+    theme_bw() +
+    theme(panel.grid = element_blank(), panel.border = element_blank(),
+          axis.text.y = element_blank(), axis.ticks = element_blank())
+})
+
+p
+ggsave(here::here("Plots", "fig-ImpEUA-cintas.pdf"),
+       plot = p, width = 11, height = 7.5, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-ImpEUA-cintas.png"),
+       plot = p, width = 11, height = 7.5, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: save-impPais_perc_plot
+#| eval: false
+#| include: false
+
+# Barras apiladas al 100%: diez orígenes + Otros (en blanco)
+p <- local({
+  sel <- c("México", "China", "Canadá", "Vietnam", "Taiwán", "Corea del Sur",
+           "Japón", "Alemania", "Tailandia", "India")
+
+  datos <- impPais |>
+    mutate(País = recode(as.character(País), "Corea_S" = "Corea del Sur")) |>
+    filter(País %in% c(sel, "Total"))
+
+  anio_fin <- year(max(datos$fecha))
+  mes_fin  <- month(max(datos$fecha))
+  anios    <- 2010:anio_fin
+  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+  # Participación en el total, acumulado enero-último mes disponible (sin ajuste)
+  acum <- datos |>
+    filter(year(fecha) %in% anios, month(fecha) <= mes_fin) |>
+    group_by(País, año = year(fecha)) |>
+    summarise(imp = sum(Imp_mes), n = n(), .groups = "drop")
+
+  stopifnot(nrow(acum) == (length(sel) + 1) * length(anios), all(acum$n == mes_fin))
+
+  shares <- acum |>
+    group_by(año) |>
+    mutate(share = imp / imp[País == "Total"]) |>
+    ungroup() |>
+    filter(País != "Total") |>
+    select(año, País, share)
+
+  # Otros = todo lo que no está en los diez orígenes
+  apiladas <- shares |>
+    group_by(año) |>
+    summarise(share = 1 - sum(share), .groups = "drop") |>
+    mutate(País = "Otros") |>
+    bind_rows(shares) |>
+    mutate(País = factor(País, levels = c(sel, "Otros")))
+
+  nota <- paste0(
+    "Participación en las importaciones de enero a ", meses_es[mes_fin],
+    " de cada año, sin ajuste estacional.\n",
+    "Elaboración propia con base en US Census Bureau."
+  )
+
+  ggplot(apiladas, aes(año, share, fill = País)) +
+    geom_col(width = 0.85, position = position_stack(reverse = TRUE)) +
+    # Contorno de cada barra completa
+    annotate(
+      "rect",
+      xmin = anios - 0.425, xmax = anios + 0.425, ymin = 0, ymax = 1,
+      fill = NA, colour = "black", linewidth = 0.25
+    ) +
+    geom_text(
+      aes(
+        label = if_else(share >= 0.03, scales::percent(share, accuracy = 1), ""),
+        group = País,   # sin esto, el color del texto altera el orden de apilado
+        color = País %in% c("Vietnam", "Corea del Sur", "Tailandia", "Otros")
+      ),
+      position = position_stack(vjust = 0.5, reverse = TRUE),
+      size = 2.7
+    ) +
+    scale_x_continuous(breaks = anios, expand = expansion(add = 0.3)) +
+    scale_y_continuous(
+      labels = scales::percent_format(accuracy = 1),
+      expand = expansion(mult = c(0, 0.01))
+    ) +
+    scale_fill_manual(values = c(paleta_pais[sel], "Otros" = "white"), breaks = c(sel, "Otros")) +
+    scale_color_manual(values = c(`TRUE` = "black", `FALSE` = "white"), guide = "none") +
+    # Borde solo en la clave de "Otros", para que se vea sobre fondo blanco
+    guides(fill = guide_legend(
+      nrow = 2,
+      override.aes = list(colour = c(rep(NA, length(sel)), "black"), linewidth = 0.25)
+    )) +
+    labs(x = NULL, y = NULL, fill = NULL, caption = nota) +
+    theme_bw() +
+    theme(
+      legend.position = "bottom",
+      panel.grid      = element_blank()
+    )
+})
+
+p
+ggsave(here::here("Plots", "imp_pais_perc_barras.pdf"), plot = p, width = 11, height = 7, device = cairo_pdf)
+ggsave(here::here("Plots", "imp_pais_perc_barras.png"), plot = p, width = 11, height = 7, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: save-fig-ImpEUA-CHN-MEX
+#| echo: false
+#| eval: false
+#| code-summary: "Código del gráfico"
+
+p <- local({
+  pacman::p_load(ggrepel, patchwork)
+
+  # Orígenes con importaciones > 20 mil millones de US$ en el último mes
+  # (criterio documentado en Scripts/Explora_plots_rapidos.R)
+  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur","Alemania", "Japón", "Tailandia", "India")
+
+  imp_sel <- impPais |>
+    mutate(País = recode(País, "Corea_S" = "Corea del Sur")) |>
+    filter(País %in% sel) |>
+    arrange(País, fecha) |>
+    group_by(País) |>
+    mutate(Imp_bn_sa = sa_adj(Imp_mes / 1e9, fecha, freq = 12)) |>
+    ungroup() |>
+    mutate(País = as.character(País))
+
+  stopifnot(n_distinct(imp_sel$País) == length(sel))
+
+  # Dos paneles según el nivel del último mes: 5 principales y 5 siguientes
+  orden <- imp_sel |>
+    filter(fecha == max(fecha)) |>
+    arrange(desc(Imp_bn_sa)) |>
+    pull(País)
+
+  panel <- function(paises) {
+    df <- filter(imp_sel, País %in% paises)
+
+    ggplot(df, aes(fecha, Imp_bn_sa, colour = País)) +
+      geom_line(linewidth = 0.7) +
+      geom_text_repel(
+        data = filter(df, fecha == max(fecha)),
+        aes(label = País), direction = "y", hjust = 0, nudge_x = 120,
+        size = 3, segment.colour = "grey70"
+      ) +
+      scale_colour_manual(values = paleta_pais[sel], guide = "none") +
+      scale_x_date(date_breaks = "1 year", date_labels = "%Y",
+                   limits = c(min(imp_sel$fecha), as.Date("2029-01-01")),
+                   expand = expansion(mult = c(0.02, 0.01))) +
+      scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+      expand_limits(y = 0) +
+      labs(x = NULL, y = NULL) +
+      theme_bw() +
+      theme(panel.grid.minor = element_blank())
+  }
+
+  arriba <- panel(head(orden, 5)) +
+    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
+  abajo  <- panel(tail(orden, -5))
+
+  arriba / abajo +
+    plot_layout(heights = c(3, 2)) +
+    plot_annotation(
+      title    = "Importaciones de EUA, principales orígenes",
+      subtitle = paste("Miles de millones de US$, mensual desestacionalizado, hasta",
+                       format(max(imp_sel$fecha), "%m/%Y"),
+                       "(escalas verticales distintas)"),
+      caption  = "Elaboración propia con base en US Census Bureau - International Trade API."
+    )
+})
+
+p
+ggsave(here::here("Plots", "fig-ImpEUA-CHN-MEX.pdf"),
+       plot = p, width = 11, height = 8, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-ImpEUA-CHN-MEX.png"),
+       plot = p, width = 11, height = 8, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: save-tabla-tcac-imp-origenes
+#| echo: false
+#| eval: false
+#| code-summary: "Código de la tabla de TCAC"
+
+# Correr una sola vez (o al actualizar datos): guarda la tabla en Tablas/
+local({
+  sel <- c("México", "Canadá", "China", "Taiwán", "Vietnam", "Corea del Sur", "Tailandia", "Alemania", "Japón", "India")
+
+  datos <- impPais |>
+    mutate(País = recode(País, "Corea_S" = "Corea del Sur")) |>
+    filter(País %in% sel)
+
+  anio_fin <- year(max(datos$fecha))
+  mes_fin  <- month(max(datos$fecha))
+  anclas   <- c(2010, 2017, 2024, anio_fin)
+  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+  # Acumulado enero-último mes disponible, serie SIN ajuste estacional
+  acum <- datos |>
+    filter(year(fecha) %in% anclas, month(fecha) <= mes_fin) |>
+    group_by(País, Año = year(fecha)) |>
+    summarise(imp = sum(Imp_mes), n = n(), .groups = "drop")
+
+  stopifnot(nrow(acum) == length(sel) * length(anclas), all(acum$n == mes_fin))
+
+  cagr <- function(v_fin, v_ini, n) ((v_fin / v_ini)^(1 / n) - 1) * 100
+
+  tcac <- acum |>
+    select(-n) |>
+    pivot_wider(names_from = Año, values_from = imp, names_prefix = "a") |>
+    arrange(match(País, c("México", "Canadá", "Vietnam", "Taiwán", "China", "Corea del Sur", "Tailandia", "Alemania", "Japón", "India"))) |>
+    transmute(
+      País,
+      p1 = cagr(a2017, a2010, 7),
+      p2 = cagr(a2024, a2017, 7),
+      p3 = cagr(.data[[paste0("a", anio_fin)]], a2024, anio_fin - 2024)
+    )
+
+  saveRDS(tcac, here::here("RDS", "tcac_imp_origenes.rds"))
+
+  nota <- paste0(
+    "Nota: TCAC calculadas sobre las importaciones acumuladas de enero a ",
+    meses_es[mes_fin], " de cada año (", mes_fin, " meses), sin ajuste estacional. ",
+    "Cada período se mide desde el último año del período anterior: ",
+    "2017/2010, 2024/2017 y ", anio_fin, "/2024.\n",
+    "Fuente: elaboración propia con base en US Census Bureau - International Trade API."
+  )
+
+  tabla <- tcac |>
+    flextable() |>
+    set_header_labels(
+      País = "País de origen",
+      p1   = "2010–2017",
+      p2   = "2018–2024",
+      p3   = paste0("2025–", anio_fin)
+    ) |>
+    colformat_double(j = c("p1", "p2", "p3"), suffix = "%", digits = 1) |>
+    flextable::align(j = c("p1", "p2", "p3"), align = "center", part = "all") |>
+    add_footer_lines(nota) |>
+    fontsize(size = 10, part = "all") |>
+    fontsize(size = 8, part = "footer") |>
+    theme_booktabs() |>
+    width(j = 1, width = 1.8) |>
+    width(j = 2:4, width = 1.2)
+
+  dir.create(here::here("Tablas"), showWarnings = FALSE)
+  saveRDS(tabla, here::here("Tablas", "tabla_tcac_imp_origenes.rds"))
+  save_as_docx(tabla, path = here::here("Tablas", "tabla_tcac_imp_origenes.docx"))
+})
+```
+
+```{r}
+#| label: save-fig-exp-subpartidas
+#| include: false
+#| eval: false
+
+# Correr una sola vez (o al actualizar datos): guarda la figura en Plots/.
+# Cleveland: top 15 de 2017, 2024 o 2026 (unión), enero-octubre de cada año.
+p <- local({
+  MES_CORTE <- 10
+  anios     <- c(2010, 2017, 2024, 2026)
+
+  exp_mex <- readRDS(here("RDS", "raw_df_mex_vnm_twn.rds")) |>
+    filter(Pais == "México", month(fecha) <= MES_CORTE, year(fecha) %in% anios) |>
+    mutate(anio = year(fecha), codigo = as.character(I_COMMODITY))
+
+  # Los cuatro años deben tener los mismos meses
+  stopifnot(count(distinct(exp_mex, anio, fecha), anio)$n == rep(MES_CORTE, length(anios)))
+
+  totales <- exp_mex |>
+    filter(codigo == "-") |>
+    summarise(total = sum(GEN_VAL_MO), .by = anio)
+
+  # Uniones por cambios del SA en 2022
+  part_sub <- exp_mex |>
+    filter(nchar(codigo) == 6) |>
+    mutate(grupo = case_when(
+      codigo %in% c("870120", "870121", "870122", "870123", "870124", "870129") ~ "8701.2",
+      codigo %in% c("940190", "940191", "940199") ~ "9401.9",
+      .default = codigo
+    )) |>
+    summarise(valor = sum(GEN_VAL_MO), .by = c(anio, grupo)) |>
+    left_join(totales, by = "anio") |>
+    mutate(pct = 100 * valor / total)
+
+  sel <- part_sub |>
+    filter(anio %in% c(2017, 2024, 2026)) |>
+    slice_max(pct, n = 15, by = anio, with_ties = FALSE) |>
+    distinct(grupo) |>
+    pull(grupo)
+
+  # 980100 (devoluciones a EUA) no es un producto: fuera del gráfico, no del total
+  sel <- setdiff(sel, "980100")
+
+  # Nombres cortos (hs_dictionary solo llega a Partida). Letras = notas al pie
+  nombres <- c(
+    "847150" = "Servidores  847150",
+    "847170" = "Almacenamiento de datos  847170",
+    "851762" = "Equipo de redes  851762",
+    "852872" = "Televisores  852872",
+    "853710" = "Tableros eléctricos  853710",
+    "854430" = "Arneses  854430",
+    "270900" = "Petróleo crudo  270900",
+    "8701.2" = "Tractocamiones (a)  8701.2",
+    "9401.9" = "Partes de asientos (b)  9401.9",
+    "870322" = "Autos 1.0-1.5 L (c)  870322",
+    "870323" = "Autos 1.5-3.0 L (c)  870323",
+    "870380" = "Autos eléctricos (d)  870380",
+    "870421" = "Diésel hasta 5 t (e)  870421",
+    "870422" = "Diésel 5-20 t (e)  870422",
+    "870431" = "Pickups gasolina (e)  870431",
+    "870829" = "Carrocería (e)  870829",
+    "870899" = "Otras autopartes  870899",
+    "901890" = "Instrumental médico  901890"
+  )
+  stopifnot("Falta nombre corto para alguna subpartida" = all(sel %in% names(nombres)))
+
+  datos_sub <- part_sub |>
+    filter(grupo %in% sel) |>
+    select(grupo, anio, pct) |>
+    complete(grupo, anio) |>
+    mutate(pct = if_else(pct < 0.05, NA_real_, pct))  # no caben en escala log
+
+  orden <- datos_sub |> filter(anio == 2026) |> arrange(pct) |> pull(grupo)
+
+  datos_sub <- datos_sub |>
+    mutate(etiqueta = factor(nombres[grupo], levels = unname(nombres[orden])),
+           anio = factor(anio))
+
+  rangos <- datos_sub |>
+    filter(!is.na(pct)) |>
+    summarise(minimo = min(pct), maximo = max(pct), .by = etiqueta)
+
+  peso_2026 <- sum(datos_sub$pct[datos_sub$anio == "2026"], na.rm = TRUE)
+
+  # Azules de claro (2010) a marino (2026), sobre blanco
+  colores_anio <- setNames(c("#B5D4F4", "#85B7EB", "#378ADD", "#042C53"), anios)
+
+  notas <- paste(
+    "(a) 870120 hasta 2021; 870121-29 desde 2022.  (b) 940190 hasta 2021; 940191 y 940199 desde 2022.",
+    "(c) Hasta 2016 incluye híbridos.  (d) Sin código propio antes de 2017.",
+    "(e) En 2022 se separaron códigos nuevos; no estrictamente comparable.",
+    "No se muestran participaciones menores a 0.05%.",
+    "Elaboración propia con base en US Census Bureau - International Trade API.",
+    sep = "\n"
+  )
+
+  ggplot(datos_sub, aes(pct, etiqueta)) +
+    geom_segment(data = rangos,
+                 aes(x = minimo, xend = maximo, y = etiqueta, yend = etiqueta),
+                 colour = "#C2C2C2", linewidth = 0.6) +
+    geom_point(aes(colour = anio, size = anio), na.rm = TRUE) +
+    scale_colour_manual(values = colores_anio) +
+    scale_size_manual(values = c(3, 3, 3, 3.8)) +
+    scale_x_log10(breaks = c(0.1, 0.2, 0.5, 1, 2, 5, 10, 20),
+                  labels = function(x) paste0(x, "%")) +
+    labs(
+      subtitle = sprintf("%% del total, enero-octubre, escala logarítmica. Mostradas: %.1f%% en 2026",
+                         peso_2026),
+      x = NULL, y = NULL, colour = NULL, size = NULL,
+      caption  = notas
+    ) +
+    theme_bw() +
+    theme(
+      panel.border          = element_blank(),
+      panel.grid.minor      = element_blank(),
+      panel.grid.major.y    = element_blank(),
+      panel.grid.major.x    = element_line(colour = "#E7E7E7", linewidth = 0.4),
+      axis.ticks            = element_blank(),
+      axis.text             = element_text(colour = "#666666", size = 9),
+      legend.position       = "top",
+      legend.justification  = "left",
+      plot.title            = element_text(size = 11, face = "bold"),
+      plot.subtitle         = element_text(size = 9, colour = "#666666"),
+      plot.caption          = element_text(hjust = 0, size = 7, colour = "#666666"),
+      plot.title.position   = "plot",
+      plot.caption.position = "plot"
+    )
+})
+
+ggsave(here::here("Plots", "fig-exp-subpartidas.pdf"), p,
+       width = 9, height = 7.5, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-exp-subpartidas.png"), p,
+       width = 9, height = 7.5, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: save-fig-exp-subpartidas-b
+#| include: false
+#| eval: false
+
+# Correr una sola vez (o al actualizar datos): guarda la figura en Plots/.
+# Versión b (2017 vs. 2024). Cleveland: top 15 de 2017 o 2024 (unión), enero-octubre de cada año.
+p <- local({
+  MES_CORTE <- 10
+  anios     <- c(2017, 2024)
+  exp_mex <- readRDS(here("RDS", "raw_df_mex_vnm_twn.rds")) |>
+    filter(Pais == "México", month(fecha) <= MES_CORTE, year(fecha) %in% anios) |>
+    mutate(anio = year(fecha), codigo = as.character(I_COMMODITY))
+
+  # Los dos años deben tener los mismos meses
+  stopifnot(count(distinct(exp_mex, anio, fecha), anio)$n == rep(MES_CORTE, length(anios)))
+
+  totales <- exp_mex |>
+    filter(codigo == "-") |>
+    summarise(total = sum(GEN_VAL_MO), .by = anio)
+
+  # Uniones por cambios del SA en 2022
+  part_sub <- exp_mex |>
+    filter(nchar(codigo) == 6) |>
+    mutate(grupo = case_when(
+      codigo %in% c("870120", "870121", "870122", "870123", "870124", "870129") ~ "8701.2",
+      codigo %in% c("940190", "940191", "940199") ~ "9401.9",
+      .default = codigo
+    )) |>
+    summarise(valor = sum(GEN_VAL_MO), .by = c(anio, grupo)) |>
+    left_join(totales, by = "anio") |>
+    mutate(pct = 100 * valor / total)
+
+  sel <- part_sub |>
+    slice_max(pct, n = 15, by = anio, with_ties = FALSE) |>
+    distinct(grupo) |>
+    pull(grupo)
+
+  # 980100 (devoluciones a EUA) no es un producto: fuera del gráfico, no del total
+  sel <- setdiff(sel, "980100")
+
+  # Nombres cortos (hs_dictionary solo llega a Partida). Letras = notas al pie
+  nombres <- c(
+    "847150" = "Servidores  847150",
+    "847170" = "Almacenamiento de datos  847170",
+    "851762" = "Equipo de redes  851762",
+    "852872" = "Televisores  852872",
+    "853710" = "Tableros eléctricos  853710",
+    "854430" = "Arneses  854430",
+    "270900" = "Petróleo crudo  270900",
+    "8701.2" = "Tractocamiones (a)  8701.2",
+    "9401.9" = "Partes de asientos (b)  9401.9",
+    "870322" = "Autos 1.0-1.5 L  870322",
+    "870323" = "Autos 1.5-3.0 L  870323",
+    "870380" = "Autos eléctricos  870380",
+    "870421" = "Diésel hasta 5 t (c)  870421",
+    "870422" = "Diésel 5-20 t (c)  870422",
+    "870431" = "Pickups gasolina (c)  870431",
+    "870829" = "Carrocería (c)  870829",
+    "870899" = "Otras autopartes  870899",
+    "901890" = "Instrumental médico  901890"
+  )
+  stopifnot("Falta nombre corto para alguna subpartida" = all(sel %in% names(nombres)))
+
+  datos_sub <- part_sub |>
+    filter(grupo %in% sel) |>
+    select(grupo, anio, pct) |>
+    complete(grupo, anio) |>
+    mutate(pct = if_else(pct < 0.05, NA_real_, pct))  # no caben en escala log
+
+  orden <- datos_sub |> filter(anio == 2024) |> arrange(coalesce(pct, 0)) |> pull(grupo)
+
+  datos_sub <- datos_sub |>
+    mutate(etiqueta = factor(nombres[grupo], levels = unname(nombres[orden])),
+           anio = factor(anio))
+
+  rangos <- datos_sub |>
+    filter(!is.na(pct)) |>
+    summarise(minimo = min(pct), maximo = max(pct), .by = etiqueta)
+
+  peso_2024 <- sum(datos_sub$pct[datos_sub$anio == "2024"], na.rm = TRUE)
+
+  # Azules: claro (2017) y marino (2024), sobre blanco
+  colores_anio <- setNames(c("#85B7EB", "#042C53"), anios)
+
+  notas <- paste(
+    "(a) 870120 hasta 2021; 870121-29 desde 2022.  (b) 940190 hasta 2021; 940191 y 940199 desde 2022.",
+    "(c) En 2022 se separaron códigos nuevos; no estrictamente comparable.",
+    "No se muestran participaciones menores a 0.05%.",
+    "Elaboración propia con base en US Census Bureau - International Trade API.",
+    sep = "\n"
+  )
+
+  ggplot(datos_sub, aes(pct, etiqueta)) +
+    geom_segment(data = rangos,
+                 aes(x = minimo, xend = maximo, y = etiqueta, yend = etiqueta),
+                 colour = "#C2C2C2", linewidth = 0.6) +
+    geom_point(aes(colour = anio, size = anio), na.rm = TRUE) +
+    scale_colour_manual(values = colores_anio) +
+    scale_size_manual(values = c(3, 3.8)) +
+    scale_x_log10(breaks = c(0.1, 0.2, 0.5, 1, 2, 5, 10, 20),
+                  labels = function(x) paste0(x, "%")) +
+    labs(
+      subtitle = sprintf("%% del total, enero-octubre, escala logarítmica. Mostradas: %.1f%% en 2024",
+                         peso_2024),
+      x = NULL, y = NULL, colour = NULL, size = NULL,
+      caption  = notas
+    ) +
+    theme_bw() +
+    theme(
+      panel.border          = element_blank(),
+      panel.grid.minor      = element_blank(),
+      panel.grid.major.y    = element_blank(),
+      panel.grid.major.x    = element_line(colour = "#E7E7E7", linewidth = 0.4),
+      axis.ticks            = element_blank(),
+      axis.text             = element_text(colour = "#666666", size = 9),
+      legend.position       = "top",
+      legend.justification  = "left",
+      plot.title            = element_text(size = 11, face = "bold"),
+      plot.subtitle         = element_text(size = 9, colour = "#666666"),
+      plot.caption          = element_text(hjust = 0, size = 7, colour = "#666666"),
+      plot.title.position   = "plot",
+      plot.caption.position = "plot"
+    )
+})
+
+p
+#ggsave(here::here("Plots", "fig-exp-subpartidas-b.pdf"), p,
+#       width = 9, height = 7.5, device = cairo_pdf)
+#ggsave(here::here("Plots", "fig-exp-subpartidas-b.png"), p,
+#       width = 9, height = 7.5, dpi = 150)
+#rm(p)
+```
+
+## El primer gobierno de Trump y el inicio de la guerra comercial EUA-China
+
+```{r}
+#| label: save-fig-ventaja-mex
+#| include: false
+#| eval: false
+
+p <- local({
+  # Tasa efectiva, tasa implícita y base gravable, 2017-2024
+  # Datos: Query13. Imports for consumption, enero-octubre de cada año.
+  # Tasa efectiva = derechos / valor gravable; tasa implícita = derechos / valor
+  # de consumo; base gravable = valor gravable / valor de consumo.
+  # Izquierda: niveles. Derecha: brecha de cada competidor frente a México
+  # (competidor menos México, puntos porcentuales), 2017 y 2024. Las brechas son
+  # de lo pagado: incluyen diferencias en la canasta exportada por cada país.
+  pacman::p_load(ggrepel, patchwork)
+
+  tasas_paises <- readRDS(here("RDS", "imp_aranceles_paises_hs6.rds")) |>
+    mutate(anio = year(fecha)) |>
+    filter(Pais != "Mundo", between(anio, 2017, 2024),
+           month(fecha) <= 10) |>
+    summarise(across(c(val_consumo, val_gravable, derechos), sum),
+              .by = c(Pais, anio)) |>
+    mutate(
+      efectiva  = derechos / val_gravable,
+      implicita = derechos / val_consumo,
+      base      = val_gravable / val_consumo
+    )
+
+  competidores <- c("China", "Vietnam", "Taiwán")
+
+  # Niveles: México destacado y países rotulados al final de la línea
+  panel_niveles <- function(d, titulo, paso) {
+    ggplot(d, aes(anio, valor, colour = Pais)) +
+      geom_line(aes(linewidth = Pais == "México")) +
+      geom_point(data = filter(d, anio %in% c(2017, 2024)), size = 2.2) +
+      geom_text_repel(data = filter(d, anio == 2024), aes(label = Pais),
+                      direction = "y", hjust = 0, nudge_x = 0.25, size = 3.2,
+                      segment.colour = "grey75", seed = 1) +
+      scale_linewidth_manual(values = c("TRUE" = 0.9, "FALSE" = 0.8),
+                             guide = "none") +
+      scale_colour_manual(values = paleta_pais, guide = "none") +
+      scale_x_continuous(breaks = 2017:2024, limits = c(2017, 2025.1)) +
+      scale_y_continuous(breaks = seq(0, 1, paso), limits = c(0, NA),
+                         labels = label_percent(accuracy = 1),
+                         expand = expansion(mult = c(0.02, 0.06))) +
+      labs(title = titulo, x = NULL, y = NULL) +
+      theme_bw() +
+      theme(panel.grid.minor = element_blank(), panel.border = element_blank(),
+            axis.ticks = element_blank(),
+            plot.title = element_text(face = "bold", size = 11))
+  }
+
+  # Brecha frente a México: círculo hueco = 2017, lleno = 2024
+  panel_brecha <- function(d, titulo) {
+    g <- d |>
+      filter(anio %in% c(2017, 2024)) |>
+      select(Pais, anio, valor) |>
+      pivot_wider(names_from = Pais, values_from = valor) |>
+      pivot_longer(all_of(competidores), names_to = "Pais", values_to = "otro") |>
+      mutate(brecha = 100 * (otro - `México`),
+             Pais = factor(Pais, levels = rev(competidores))) |>
+      select(Pais, anio, brecha)
+    ancho <- g |>
+      pivot_wider(names_from = anio, values_from = brecha, names_prefix = "a")
+
+    ggplot(g, aes(brecha, Pais, colour = Pais)) +
+      geom_vline(xintercept = 0, colour = paleta_pais[["México"]],
+                 linewidth = 1.2) +
+      geom_segment(data = ancho, aes(x = a2017, xend = a2024, yend = Pais),
+                   linewidth = 1.4,
+                   arrow = arrow(length = unit(0.22, "cm"), type = "closed")) +
+      geom_point(aes(shape = factor(anio)), size = 3, fill = "white",
+                 stroke = 1.1) +
+      # 2017 rotulado debajo del punto y 2024 encima
+      geom_text(aes(label = sprintf("%+.1f", brecha),
+                    vjust = if_else(anio == 2017, 2.1, -1.1),
+                    fontface = if_else(anio == 2024, "bold", "plain")),
+                size = 3.1, show.legend = FALSE) +
+      scale_shape_manual(values = c("2017" = 21, "2024" = 16), guide = "none") +
+      scale_colour_manual(values = paleta_pais, guide = "none") +
+      scale_x_continuous(expand = expansion(mult = c(0.08, 0.12))) +
+      scale_y_discrete(expand = expansion(add = 0.7)) +
+      labs(title = titulo, x = NULL, y = NULL) +
+      theme_minimal() +
+      theme(panel.grid = element_blank(), axis.text.x = element_blank(),
+            plot.title = element_text(size = 9, colour = "grey30"))
+  }
+
+  fila <- function(medida, titulo, paso, titulo_brecha = NULL) {
+    d <- tasas_paises |> select(Pais, anio, valor = all_of(medida))
+    list(panel_niveles(d, titulo, paso), panel_brecha(d, titulo_brecha))
+  }
+
+  encabezado <- "Brecha frente a México (pp)\n○ 2017  → ● 2024"
+  paneles <- c(
+    fila("efectiva",  "Tasa efectiva",  0.02, encabezado),
+    fila("implicita", "Tasa implícita", 0.02),
+    fila("base",      "Base gravable",  0.10)
+  )
+
+  wrap_plots(paneles, ncol = 2, widths = c(2.4, 1)) +
+    plot_annotation(
+      title    = "Trump 1: la ventaja de México creció únicamente frente a China",
+      subtitle = "Aranceles pagados en EUA según origen, 2017-2024",
+      caption  = paste(
+        "Tasa efectiva: derechos arancelarios / valor gravable.",
+        "Tasa implícita: derechos arancelarios / valor total importado.",
+        "Base gravable: valor gravable / valor total importado.",
+        "Brecha: competidor menos México; incluye diferencias en la canasta exportada.",
+        "Elaboración propia con base en US Census Bureau. Imports for consumption, enero-octubre.",
+        sep = "\n"),
+      theme = theme(plot.title = element_text(face = "bold", size = 15),
+                    plot.caption = element_text(hjust = 0, colour = "grey35"))
+    )
+})
+
+p
+ggsave(here::here("Plots", "fig-ventaja-mex.pdf"), plot = p, width = 10, height = 10.5, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-ventaja-mex.png"), plot = p, width = 10, height = 10.5, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: prep-sec-pct
+#| include: false
+#| eval: false
+#| code-summary: "Preparación datos Sección: porcentajes anuales"
+
+# Calculado en Scripts/Prep04_imp_pais_mex.R
+# hs_relabel() reaplica los nombres vigentes de RDS/hs_dictionary.rds (Sección_corto, Sección_grafico)
+impMex_sec_pct <- readRDS(here::here("RDS", "impMex_sec_pct.rds")) |> hs_relabel()
+# Acumulado enero–último mes disponible de cada año (figuras por períodos)
+impMex_sec_acum <- readRDS(here::here("RDS", "impMex_sec_pct_acum.rds")) |> hs_relabel()
+```
+
+```{r}
+#| label: save-tree-sec-periodos
+#| include: false
+#| eval: false
+
+pacman::p_load(treemapify)
+
+p <- local({
+  mes_fin  <- unique(impMex_sec_acum$meses)
+  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+  # Distribución en 2017 y 2024
+  datos <- impMex_sec_acum |>
+    filter(año %in% c(2017, 2024)) |>
+    arrange(año) |>
+    mutate(
+      panel    = fct_inorder(paste0(año, " (enero–", meses_es[mes_fin], ")")),
+      etiqueta = paste0(Sección, ". ", Sección_corto, "\n", percent(pct, accuracy = 1)),
+      grupo    = if_else(Sección %in% c("XVI", "XVII", "XVIII"), as.character(Sección), "Otras"),
+      txt      = if_else(grupo %in% c("XVI", "XVII"), "claro", "oscuro")
+    )
+
+  ggplot(datos, aes(area = pct, fill = grupo, label = etiqueta)) +
+    geom_treemap(layout = "squarified", color = "white", size = 1) +
+    geom_treemap_text(
+      aes(colour = txt),
+      place = "centre", size = 11,
+      reflow = TRUE, fontface = "bold", min.size = 5
+    ) +
+    facet_wrap(~panel, ncol = 1) +
+    scale_fill_manual(values = paleta_seccion) +
+    scale_colour_manual(values = c(claro = "white", oscuro = "grey15")) +
+    theme_bw() +
+    labs(caption = paste0(
+      "Importaciones acumuladas de enero a ", meses_es[mes_fin],
+      " de cada año, sin ajuste estacional.\n",
+      "Elaboración propia con base en US Census Bureau."
+    )) +
+    theme(
+      legend.position  = "none",
+      strip.background = element_blank(),
+      strip.text       = element_text(size = 11, face = "bold")
+    )
+})
+p
+ggsave(here::here("Plots", "treemaps_exMex_sec_2017-2024.pdf"), plot = p, width = 8, height = 7.5, device = cairo_pdf)
+ggsave(here::here("Plots", "treemaps_exMex_sec_2017-2024.png"), plot = p, width = 8, height = 7.5, dpi = 150)
+
+rm(p)
+```
+
+```{r}
+#| label: origAnualPerc
+#| echo: false
+#| eval: false
+
+# Calculado en Scripts/Prep04_imp_pais_mex.R
+impPais_Perc <- readRDS(here::here("RDS", "impPais_Perc.rds"))
+```
+
+```{r}
+#| label: save-fig-imp-cambio-pais
+#| include: false
+#| eval: false
+
+p <- local({
+  sel <- c("México", "Canadá", "Vietnam", "Taiwán", "China", "Corea del Sur")
+
+  datos <- impPais |>
+    mutate(País = recode(País, "Corea_S" = "Corea del Sur"))
+
+  anio_fin <- year(max(datos$fecha))
+  mes_fin  <- month(max(datos$fecha))
+  anclas   <- c(2010, 2017, 2024, anio_fin)
+  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+  # Participación en el total, acumulado enero-último mes disponible (sin ajuste)
+  acum <- datos |>
+    filter(País %in% c(sel, "Total"), year(fecha) %in% anclas,
+           month(fecha) <= mes_fin) |>
+    group_by(País, año = year(fecha)) |>
+    summarise(imp = sum(Imp_mes), n = n(), .groups = "drop")
+
+  stopifnot(nrow(acum) == (length(sel) + 1) * length(anclas), all(acum$n == mes_fin))
+
+  shares <- acum |>
+    group_by(año) |>
+    mutate(share = imp / imp[País == "Total"]) |>
+    ungroup() |>
+    filter(País != "Total")
+
+  periodos <- tibble(
+    ini     = c(2010, 2017, 2024),
+    fin     = c(2017, 2024, anio_fin),
+    periodo = c("2010 – 2017", "2018 – 2024", paste0("2025 – ", anio_fin))
+  )
+
+  cambios <- periodos |>
+    left_join(select(shares, País, ini = año, share_ini = share),
+              by = "ini", relationship = "many-to-many") |>
+    left_join(select(shares, País, fin = año, share_fin = share),
+              by = c("País", "fin")) |>
+    mutate(
+      cambio_pp = (share_fin - share_ini) * 100,
+      periodo   = factor(periodo, levels = periodos$periodo)
+    ) |>
+    # Orden propio en cada panel: del mayor ganador al mayor perdedor
+    arrange(periodo, desc(cambio_pp)) |>
+    mutate(barra = fct_inorder(paste(País, periodo, sep = "___")))
+
+  ggplot(cambios, aes(barra, cambio_pp, fill = País)) +
+    geom_col() +
+    geom_text(
+      aes(label = sprintf("%+.1f", cambio_pp),
+          vjust = if_else(cambio_pp > 0, -0.4, 1.3)),
+      size = 3
+    ) +
+    geom_hline(yintercept = 0, linewidth = 0.4, color = "grey30") +
+    facet_wrap(~periodo, ncol = 1, scales = "free_x") +
+    scale_x_discrete(labels = \(x) sub("___.*$", "", x)) +
+    scale_fill_manual(values = paleta_pais[sel], guide = "none") +
+    scale_y_continuous(expand = expansion(mult = c(0.18, 0.18))) +
+    labs(
+      x = NULL, y = "Puntos porcentuales",
+      caption = paste0(
+        "Participación en las importaciones de enero a ", meses_es[mes_fin],
+        " de cada año, sin ajuste estacional.\n",
+        "Cada período se mide desde el último año del período anterior.\n",
+        "Elaboración propia con base en US Census Bureau."
+      )
+    ) +
+    theme_bw() +
+    theme(
+      panel.grid.major.x = element_blank(),
+      panel.grid.minor   = element_blank()
+    )
+})
+
+p
+ggsave(here::here("Plots", "fig-imp-cambio-pais.pdf"), plot = p, width = 8, height = 11, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-imp-cambio-pais.png"), plot = p, width = 8, height = 11, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: cleanup-imp-pais
+#| include: false
+#| eval: false
+
+rm(impPais, impPais_Perc)
+```
+
+## Cambios en la composición de las exportaciones mexicanas a EUA
+
+```{r}
+#| label: save-fig-imp-cambio-sec-mex
+#| include: false
+#| eval: false
+
+pacman::p_load(patchwork, glue)
+
+p <- local({
+  hacer_divbar_sec <- function(ini, fin, datos) {
+    col_ini <- paste0("y", ini)
+    col_fin <- paste0("y", fin)
+    
+    cambios <- datos |>
+      filter(año %in% c(ini, fin)) |>
+      select(Sección, Sección_grafico, año, pct) |>
+      pivot_wider(names_from = año, values_from = pct, names_prefix = "y", values_fill = 0) |>
+      mutate(
+        cambio_pp   = (.data[[col_fin]] - .data[[col_ini]]) * 100,
+        Sección     = fct_reorder(Sección, cambio_pp),
+        color_grupo = case_when(
+          Sección == "XVII"  ~ "transporte",
+          Sección == "XVI"   ~ "maquinaria",
+          Sección == "XVIII" ~ "instrumentos",
+          cambio_pp > 0      ~ "positivo",
+          TRUE               ~ "negativo"
+        ),
+        nombre = Sección_grafico   # nombre ultracorto: Excel/hs_nombres_cortos.csv, columna nombre_grafico
+      )
+    
+    # separación entre el cero y el nombre, proporcional al rango del panel
+    gap <- 0.02 * diff(range(c(0, cambios$cambio_pp)))
+    
+    ggplot(cambios, aes(x = Sección, y = cambio_pp, fill = color_grupo)) +
+      geom_col() +
+      geom_text(
+        aes(label = sprintf("%.1f", cambio_pp), vjust = if_else(cambio_pp > 0, -0.4, 1.4)),
+        size = 2.8, fontface = "bold"
+      ) +
+      # nombre rotado, junto al cero y del lado opuesto a la barra:
+      # encima del cero si la barra es negativa; debajo si crece o no cambia
+      geom_text(
+        aes(
+          y     = if_else(cambio_pp < 0, gap, -gap),
+          label = nombre,
+          hjust = if_else(cambio_pp < 0, 0, 1)
+        ),
+        angle = 90, vjust = 0.5, size = 2.7, color = "grey20"
+      ) +
+      geom_hline(yintercept = 0, linewidth = 0.4, color = "grey30") +
+      scale_y_continuous(
+        labels = \(x) paste0(x, " pp"),
+        expand = expansion(mult = c(0.18, 0.18))
+      ) +
+      scale_fill_manual(values = c(
+        "transporte"   = paleta_seccion[["XVII"]],
+        "maquinaria"   = paleta_seccion[["XVI"]],
+        "instrumentos" = paleta_seccion[["XVIII"]],
+        "positivo"     = paleta_seccion[["Otras"]],
+        "negativo"     = paleta_seccion[["Otras"]]
+      )) +
+      theme_bw() +
+      labs(x = NULL, y = NULL, title = etiqueta_periodo(ini, fin)) +
+      theme(
+        legend.position    = "none",
+        panel.grid.major.x = element_blank(),
+        axis.text.x        = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 7),
+        axis.text.y        = element_text(size = 9)
+      )
+  }
+  
+  anio_fin <- max(impMex_sec_acum$año)
+  mes_fin  <- unique(impMex_sec_acum$meses)
+  meses_es <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+  # Cada bloque se mide desde el último año del anterior
+  periodos   <- list(c(2010, 2017), c(2017, 2024), c(2024, anio_fin))
+  divbar_sec <- map(periodos, \(pr) hacer_divbar_sec(pr[1], pr[2], impMex_sec_acum))
+  
+  reduce(divbar_sec, `/`) +
+    plot_annotation(caption = paste0(
+      "Participación en las importaciones de enero a ", meses_es[mes_fin],
+      " de cada año, sin ajuste estacional.\n",
+      "Cada período se mide desde el último año del período anterior.\n",
+      "Elaboración propia con base en US Census Bureau."
+    )) &
+    theme(plot.caption = element_text(hjust = 1))
+})
+
+p
+
+ggsave(here::here("Plots", "fig-imp-cambio-sec-mex.pdf"), plot = p, width = 8, height = 11, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-imp-cambio-sec-mex.png"), plot = p, width = 8, height = 11, dpi = 150)
+
+rm(p)
+
+```
+
+```{r}
+#| label: save-tree-sec
+#| include: false
+#| eval: false
+
+pacman::p_load(treemapify)
+
+p <- local({
+  impMex_sec_pct |>
+    filter(año == ANIO_FIN) |>
+    mutate(
+      etiqueta = paste0(Sección, ". ", Sección_corto, "\n", percent(pct, accuracy = 1)),
+      grupo    = if_else(Sección %in% c("XVI", "XVII", "XVIII"), as.character(Sección), "Otras"),
+      txt      = if_else(grupo %in% c("XVI", "XVII"), "claro", "oscuro")
+    ) |> 
+    ggplot(aes(area = pct, fill = grupo, label = etiqueta)) +
+    geom_treemap(layout = "squarified", color = "white", size = 1) +
+    geom_treemap_text(
+      aes(colour = txt),
+      place = "centre", size = 11,
+      reflow = TRUE, fontface = "bold", min.size = 5
+    ) +
+    scale_fill_manual(values = paleta_seccion) +
+    scale_colour_manual(values = c(claro = "white", oscuro = "grey15")) +
+    theme_bw() +
+    labs(
+      title   = "",
+      caption = "Elaboración propia con base en US Census Bureau"
+    ) +
+    theme(
+      legend.position  = "none",
+      strip.background = element_blank(),
+      strip.text       = element_text(size = 16, face = "plain")
+    )
+})
+p
+ggsave(here::here("Plots", "impMex_sec_perc_2024.pdf"), plot = p, width = 11, height = 6, device = cairo_pdf)
+ggsave(here::here("Plots", "impMex_sec_perc_2024.png"), plot = p, width = 11, height = 6, dpi = 150)
+
+rm(p, impMex_sec_pct)
+```
+
+### Por Sección del SA
+
+### Por Capítulo y Partida del SA
+
+```{r}
+#| label: prep-caps
+#| include: false
+#| eval: false
+# impMex_caps_2025.rds (Prep04_imp_pais_mex.R) solo trae 2025; para 2024 se agregan
+# aquí los Capítulos de las Secciones XVI-XVIII desde imp_mex_sec_cap.rds (misma lógica del Prep).
+df_caps_2024 <- readRDS(here::here("RDS", "imp_mex_sec_cap.rds")) |>
+  hs_relabel() |>
+  filter(Sección %in% c("XVI", "XVII", "XVIII"), year(fecha) == ANIO_FIN) |>
+  group_by(Sección, Sección_corto, Capítulo, Cap_corto) |>
+  summarise(Val_anual = sum(Val_mes, na.rm = TRUE), .groups = "drop") |>
+  group_by(Sección) |>
+  mutate(pct = Val_anual / sum(Val_anual)) |>
+  ungroup() |>
+  mutate(
+    etiqueta    = paste0("Cap. ", Capítulo, "\n", Cap_corto, "\n", percent(pct, accuracy = 1)),
+    strip_label = paste0("Sección ", Sección, "  —  ", Sección_corto)
+  )
+```
+
+```{r}
+#| label: save-fig-treemap-caps-seccion
+#| include: false
+#| eval: false
+
+p <- local({
+  # Tonos claros de azul grisáceo (el texto es oscuro); un tono por Capítulo
+  pal_caps <- colorRampPalette(c("#8fa8bb", "#e3e6e9"))(n_distinct(df_caps_2024$Cap_corto))
+  names(pal_caps) <- sort(unique(df_caps_2024$Cap_corto))
+
+  ggplot(df_caps_2024, aes(area = Val_anual, fill = Cap_corto, label = etiqueta)) +
+    geom_treemap(layout = "squarified", color = "white", size = 1.5) +
+    geom_treemap_text(
+      place = "centre", size = 13, colour = "black",
+      reflow = TRUE, fontface = "bold", min.size = 4
+    ) +
+    facet_wrap(~ strip_label, ncol = 3) +
+    scale_fill_manual(values = pal_caps) +
+    theme_bw() +
+    labs(caption = "Elaboración propia con base en US Census Bureau") +
+    theme(
+      legend.position  = "none",
+      strip.background = element_blank(),
+      strip.text       = element_text(size = 13, face = "plain")
+    )
+})
+ggsave(here::here("Plots", "fig-treemap-caps-seccion_2024.pdf"), plot = p, width = 11, height = 6, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-treemap-caps-seccion_2024.png"), plot = p, width = 11, height = 6, dpi = 150)
+rm(p, df_caps_2024)
+```
+
+```{r}
+#| label: prep-top-partidas-quiebres
+#| include: false
+#| eval: false
+
+# Quiebres estructurales (Bai-Perron) y tendencia por partida, calculados en
+# Scripts/Prep05_partidas_quiebres.R (correrlo cuando cambien los datos).
+# Los nombres de partida se reaplican desde el diccionario vigente, de modo que los
+# paneles usen siempre Excel/hs_nombres_cortos.csv aunque Prep05 se haya corrido
+# antes de editar un nombre.
+partidas_tendencia <- readRDS(here::here("RDS", "partidas_tendencia.rds")) |>
+  select(-any_of(c("Part_corto", "Part_tabla", "Nombre_corto_partida", "label_partida"))) |>
+  hs_etiquetas_partida() |>
+  mutate(label_partida = paste0(sprintf("%04d", as.integer(Cod_partida)), " — ", Part_corto))
+quiebres_partida <- readRDS(here::here("RDS", "quiebres_partida.rds")) |>
+  select(-any_of("label_partida")) |>
+  left_join(distinct(partidas_tendencia, Cod_partida, label_partida), by = "Cod_partida")
+```
+
+```{r}
+#| label: save-top-partidas-paneles
+#| include: false
+#| eval: false
+#| code-summary: "Construcción y guardado de los paneles (Capítulos 84, 85, 87+90)"
+
+# Ya no se fija el tamaño físico de cada panel de faceta (antes vía
+# ggh4x::force_panelsizes()) ni se mide el gtable resultante para inferir el
+# lienzo necesario (medir_panel()). En su lugar, ggplot/facet_wrap reparten
+# libremente el lienzo que se les da: el ancho es fijo e igual en los cuatro
+# capítulos (ANCHO_PANEL, con NCOL_FACET columnas siempre), y el alto se
+# calcula a partir del número de filas de faceta de cada capítulo
+# (ALTO_BASE + ALTO_POR_FILA * n_filas), para que capítulos con más partidas
+# (más filas) reciban un lienzo más alto en vez de inflar cada panel
+# individual. ALTO_BASE es una estimación fija del espacio que ocupan
+# subtítulo, ejes y caption; si el caption se corta o sobra espacio en algún
+# capítulo, ajustar ALTO_BASE o ALTO_POR_FILA. Capítulos 87 y 90 se guardan
+# como figuras separadas (antes se combinaban con patchwork).
+
+NCOL_FACET    <- 3
+ANCHO_PANEL   <- 6        # ancho total del panel, igual en los 4 capítulos (pulgadas)
+ALTO_POR_FILA <- 2.2      # alto asignado por fila de faceta (pulgadas)
+ALTO_BASE     <- 1.1      # espacio fijo para subtítulo, ejes y caption (pulgadas)
+CAPTION_PANEL <- "Elaboración propia con base en US Census Bureau. Serie mensual ajustada por estacionalidad (X-13ARIMA-SEATS)"
+
+construir_panel <- function(num_cap_obj, ncol_facet = NCOL_FACET, incluir_caption = TRUE) {
+  # Tendencias y quiebres se estimaron con la serie completa; aquí solo se corta lo dibujado
+  datos_cap    <- partidas_tendencia |> filter(num_cap == num_cap_obj, fecha <= FECHA_FIN)
+  quiebres_cap <- quiebres_partida   |> filter(num_cap == num_cap_obj, psi_fecha <= FECHA_FIN)
+
+  # Sin título: el capítulo y rango de años ya están en el fig-cap de Quarto
+  # (ver @fig-capXX-partidas). Sin mención de "ajustado por estacionalidad"
+  # en el subtítulo: ya se indica en el caption inferior (CAPTION_PANEL).
+  datos_cap |>
+    ggplot(aes(x = fecha, y = Indice)) +
+    geom_line(color = COL_SERIE, na.rm = TRUE) +
+    geom_line(aes(y = Indice_tendencia), color = COL_TENDENCIA,
+              linewidth = 0.8, na.rm = TRUE) +
+    geom_vline(
+      data = quiebres_cap,
+      aes(xintercept = psi_fecha),
+      linetype = "dotted", color = "grey30", linewidth = 0.5
+    ) +
+    geom_hline(yintercept = 100, linetype = "dashed", color = "grey50") +
+    facet_wrap(~ label_partida, scales = "free_y", ncol = ncol_facet) +
+    scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
+    labs(
+      subtitle = "Enero 2018 = 100. Línea naranja: tendencia (strucchange, Bai-Perron)",
+      x = NULL, y = "Índice (ene-2018 = 100)",
+      caption  = if (incluir_caption) CAPTION_PANEL else NULL
+    ) +
+    theme_bw() +
+    theme(
+      axis.text.x = element_text(angle = 90, vjust = 0.5),
+      strip.text  = element_text(size = 9)
+    )
+}
+
+# Número de filas de faceta que tendrá el panel de un capítulo, dado
+# ncol_facet columnas fijas.
+n_filas_panel <- function(num_cap_obj, ncol_facet = NCOL_FACET) {
+  n_partidas <- partidas_tendencia |>
+    filter(num_cap == num_cap_obj) |>
+    distinct(label_partida) |>
+    nrow()
+  ceiling(n_partidas / ncol_facet)
+}
+
+guardar_panel <- function(num_cap_obj) {
+  panel <- construir_panel(num_cap_obj, incluir_caption = TRUE)
+  alto  <- ALTO_BASE + ALTO_POR_FILA * n_filas_panel(num_cap_obj)
+  archivo_base <- paste0("panel_partidas_cap", num_cap_obj, "_2024")
+
+  ggsave(here::here("Plots", paste0(archivo_base, ".pdf")), plot = panel,
+         width = ANCHO_PANEL, height = alto, units = "in",
+         device = cairo_pdf)
+  ggsave(here::here("Plots", paste0(archivo_base, ".png")), plot = panel,
+         width = ANCHO_PANEL, height = alto, units = "in",
+         dpi = 150)
+}
+
+walk(c(84, 85, 87, 90), guardar_panel)
+
+rm(construir_panel, n_filas_panel, guardar_panel,
+   NCOL_FACET, ANCHO_PANEL, ALTO_POR_FILA, ALTO_BASE, CAPTION_PANEL,
+   partidas_tendencia, quiebres_partida)
+```
+
+### La evidencia econométrica
+
+## Dimensiones regionales del nearshoring
+
+### Distribución territorial de las exportaciones
+
+```{r}
+#| label: save-fig-tcac-estados
+#| include: false
+#| eval: false
+
+pacman::p_load(sf, cowplot, ggrepel)
+
+# ---- mapa_xmex_2periodos_tcac_2024 ----
+# 2 mapas de México (2010-2017, 2018-2024; 2º bloque medido desde 2017) con la TCAC de las
+# exportaciones de cada estado en cada subperíodo, en layout 2x1 (vertical).
+# 7 categorías de TCAC, paleta manual (naranja -> amarillo -> azul), etiquetas
+# abreviadas por estado, leyenda a la derecha en una sola columna.
+# Guarda mapa_xmex_2periodos_tcac_2024.pdf / .png
+
+# Datos preparados por Scripts/Prep06_tcac_estados.R (TCAC por estado y período,
+# abreviaturas y nombres GADM). Categorías y paleta: breaks_tcac, labels_tcac y
+# paleta_tcac, definidas en Scripts/funciones.R.
+tcac_estados   <- readRDS(here::here("RDS", "tcac_estados.rds"))
+estados_lookup <- readRDS(here::here("RDS", "estados_lookup.rds"))
+
+p <- local({
+  # Lectura desde caché local (gadm41_MEX_1_pk.rds) -- sin llamada al servidor.
+  mexico_sf <- here::here("geodata", "gadm", "gadm41_MEX_1_pk.rds") |>
+    readRDS() |>
+    terra::unwrap() |>
+    sf::st_as_sf() |>
+    mutate(
+      nombre_join = coalesce(unname(estados_lookup$gadm_a_nombre[NAME_1]), NAME_1)
+    )
+
+  abreviaturas <- estados_lookup$abreviaturas
+
+  centroides_sf <- suppressWarnings(
+    mexico_sf |>
+      sf::st_point_on_surface() |>
+      mutate(abrev = abreviaturas[nombre_join])
+  )
+
+  tcac_periodo <- function(año_ini, año_fin) {
+    tcac_estados |>
+      filter(año_ini == !!año_ini, año_fin == !!año_fin) |>
+      select(nombre, tcac_pct)
+  }
+
+  make_map <- function(año_ini, año_fin) {
+    mapa_data <- mexico_sf |>
+      left_join(tcac_periodo(año_ini, año_fin), by = c("nombre_join" = "nombre")) |>
+      mutate(
+        cat_tcac = factor(
+          cut(tcac_pct, breaks = breaks_tcac, labels = labels_tcac,
+              include.lowest = TRUE),
+          levels = labels_tcac
+        )
+      )
+
+    ggplot(mapa_data) +
+      geom_sf(aes(fill = cat_tcac), color = "grey25", linewidth = 0.35) +
+      ggrepel::geom_label_repel(
+        data               = centroides_sf,
+        aes(label          = abrev, geometry = geometry),
+        stat               = "sf_coordinates",
+        size               = 2.0,
+        label.size         = 0.15,
+        label.padding      = unit(0.12, "lines"),
+        min.segment.length = 0,
+        segment.color      = "grey40",
+        segment.size       = 0.3,
+        fill               = alpha("white", 0.7),
+        color              = "grey10",
+        fontface           = "plain",
+        max.overlaps       = Inf
+      ) +
+      scale_fill_manual(values = paleta_tcac, limits = labels_tcac,
+                        name = NULL, na.value = "grey80", drop = FALSE) +
+      labs(title = etiqueta_periodo(año_ini, año_fin)) +
+      # ncol = 1 -- leyenda apilada verticalmente (se usará a la derecha,
+      # no abajo); legend.position se fija en "none" aquí porque el panel
+      # individual no la muestra -- se extrae aparte más abajo.
+      guides(fill = guide_legend(ncol = 1, keywidth = unit(0.5, "cm"),
+                                 keyheight = unit(0.5, "cm"))) +
+      theme_void() +
+      theme(
+        plot.title      = element_text(face = "bold", size = 11, hjust = 0.5,
+                                       margin = margin(b = 4)),
+        legend.position = "none",
+        plot.margin     = margin(6, 6, 6, 6)
+      )
+  }
+
+  periodos <- list(c(2010, 2017), c(2017, 2024))   # 2º bloque (2018-2024) medido desde 2017
+  plots    <- map(periodos, \(pr) make_map(pr[1], pr[2]))
+
+  # Leyenda extraída de un gráfico auxiliar que contiene los 7 niveles de
+  # categoría (una fila por nivel), con la misma escala (paleta_tcac, labels_tcac)
+  # que los mapas. NO se extrae del último mapa: en 2018-2024 ningún estado cae
+  # en "-5 a -2.5%" ni en "-2.5 a 0%", y geom_sf dibuja la casilla de color solo
+  # para los niveles presentes en los datos del panel (las otras salen vacías).
+  p_leyenda <- tibble(cat_tcac = factor(labels_tcac, levels = labels_tcac)) |>
+    ggplot(aes(x = 1, y = 1, fill = cat_tcac)) +
+    geom_tile() +
+    scale_fill_manual(values = paleta_tcac, limits = labels_tcac,
+                      name = NULL, drop = FALSE) +
+    guides(fill = guide_legend(ncol = 1, keywidth = unit(0.5, "cm"),
+                               keyheight = unit(0.5, "cm"))) +
+    theme_void() +
+    theme(legend.position = "right", legend.text = element_text(size = 8),
+          legend.key.size = unit(0.5, "cm"))
+
+  leyenda <- cowplot::get_legend(p_leyenda)
+
+  mapas_col <- cowplot::plot_grid(plotlist = plots, ncol = 1)
+
+  # Layout final: columna de mapas a la izquierda, leyenda vertical a la
+  # derecha -- en vez de mapas arriba + leyenda en una fila abajo.
+  cowplot::plot_grid(
+    mapas_col, leyenda,
+    ncol        = 2,
+    rel_widths  = c(1, 0.16)
+  )
+})
+
+print(p)
+ggsave(here::here("Plots", "mapa_xmex_2periodos_tcac_2024.pdf"), plot = p,
+       width = 11, height = 9, device = cairo_pdf)
+ggsave(here::here("Plots", "mapa_xmex_2periodos_tcac_2024.png"), plot = p,
+       width = 11, height = 9, dpi = 150)
+rm(p, tcac_estados, estados_lookup)
+```
+
+### Exportaciones de los estados de la frontera, partidas seleccionadas
+
+```{r}
+#| label: load-etef
+#| echo: false
+#| eval: false
+
+etef <- readRDS(here::here("RDS", "etef_tidy.rds"))
+```
+
+```{r}
+#| label: save-fig-scian-frontera
+#| include: false
+#| eval: false
+#| code-summary: "Exportaciones por estado, sectores SCIAN 333-336: una figura por sector"
+
+# Una figura por sector (Plots/fig-etef-sector-<sector>_2024.{pdf,png}).
+# Valores en miles de USD en la fuente; se grafican en miles de millones de USD
+# (ESCALA). Los nombres de los estados van fuera del panel, a la derecha, en el
+# mismo orden vertical de los valores de la última observación.
+
+plots <- local({
+
+  ESCALA <- 1e6   # miles de USD -> miles de millones de USD
+
+  estados_limpios <- list(
+    "333" = c(
+      "Baja California", "Chihuahua", "Ciudad de México",
+      "Coahuila de Zaragoza", "Guanajuato", "Jalisco", "México",
+      "Nuevo León", "Puebla", "Querétaro", "San Luis Potosí",
+      "Sonora", "Tamaulipas"
+    ),
+    "334" = c(
+      "Baja California", "Chihuahua", "Ciudad de México",
+      "Coahuila de Zaragoza", "Jalisco", "México",
+      "Nuevo León", "Querétaro", "Sonora", "Tamaulipas"
+    ),
+    "335" = c(
+      "Baja California", "Chihuahua", "Ciudad de México",
+      "Coahuila de Zaragoza", "Guanajuato", "Jalisco", "México",
+      "Nuevo León", "Querétaro", "San Luis Potosí",
+      "Sonora", "Tamaulipas"
+    ),
+    "336" = c(
+      "Aguascalientes", "Baja California", "Chihuahua", "Ciudad de México",
+      "Coahuila de Zaragoza", "Durango", "Guanajuato", "Hidalgo",
+      "Jalisco", "México", "Morelos", "Nuevo León", "Puebla",
+      "Querétaro", "San Luis Potosí", "Sonora", "Tamaulipas",
+      "Tlaxcala", "Zacatecas"
+    )
+  )
+
+  # Umbral (miles de USD, serie original) del último trimestre para incluir un estado
+  umbrales <- c(
+    "333" =   250000,
+    "334" = 2500000,
+    "335" =   500000,
+    "336" = 2500000
+  )
+
+  etiquetas_cortas <- c(
+    "333" = "Maquinaria y equipo",
+    "334" = "Equipo de computación y comunicación",
+    "335" = "Accesorios y equipo eléctrico",
+    "336" = "Equipo de transporte"
+  )
+
+  # Separa verticalmente las etiquetas para que no se superpongan, conservando
+  # el orden de los valores y el centro del bloque.
+  separar_etiquetas <- function(y, sep) {
+    o   <- order(y, decreasing = TRUE)
+    adj <- y[o]
+    for (i in seq_along(adj)[-1]) {
+      if (adj[i - 1] - adj[i] < sep) adj[i] <- adj[i - 1] - sep
+    }
+    adj <- adj + (mean(y) - mean(adj))
+    out <- numeric(length(y))
+    out[o] <- adj
+    out
+  }
+
+  grafica_sector <- function(sector_codigo) {
+    umbral  <- umbrales[[sector_codigo]]
+    estados <- estados_limpios[[sector_codigo]]
+
+    datos_sector <- etef |>
+      filter(
+        codigo_scian == sector_codigo,
+        entidad      %in% estados,
+        !es_total,
+        !es_no_especificado,
+        fecha  >= "2010-01-01"
+      )
+
+    # Último trimestre dentro de la ventana (para el umbral)
+    ultimo_trimestre <- datos_sector |>
+      filter(!is.na(val_miles_usd), fecha <= FECHA_FIN) |>
+      slice_max(fecha, n = 1, with_ties = FALSE) |>
+      pull(fecha)
+
+    estados_sobre_umbral <- datos_sector |>
+      filter(fecha == ultimo_trimestre, !is.na(val_miles_usd),
+             val_miles_usd >= umbral) |>
+      pull(entidad)
+
+    datos_plot <- datos_sector |>
+      filter(entidad %in% estados_sobre_umbral) |>
+      arrange(entidad, fecha) |>
+      group_by(entidad) |>
+      mutate(
+        val_sa = if (any(is.na(val_miles_usd))) {
+          val_miles_usd
+        } else {
+          sa_adj(val_miles_usd, fecha, freq = 4)
+        }
+      ) |>
+      ungroup() |>
+      filter(fecha <= FECHA_FIN) |>   # corte solo al graficar (X-13 sobre serie completa)
+      mutate(val_plot = val_sa / ESCALA)
+
+    x_ini <- min(datos_plot$fecha)
+    x_ult <- max(datos_plot$fecha)
+    span  <- as.numeric(x_ult - x_ini)
+    x_der <- x_ult + 0.02 * span          # borde derecho del panel
+    x_lab <- x_der + 0.012 * span         # inicio del texto, fuera del panel
+
+    # Una etiqueta por estado, en la última observación, ordenada por valor
+    etiquetas <- datos_plot |>
+      filter(!is.na(val_plot)) |>
+      group_by(entidad) |>
+      slice_max(fecha, n = 1, with_ties = FALSE) |>
+      ungroup() |>
+      arrange(desc(val_plot)) |>
+      mutate(y_lab = separar_etiquetas(
+        val_plot, sep = 0.05 * diff(range(datos_plot$val_plot, na.rm = TRUE))))
+
+    datos_plot |>
+      ggplot(aes(x = fecha, y = val_plot, color = entidad)) +
+      geom_vline(
+        xintercept = seq(as.Date("2010-01-01"), as.Date("2024-01-01"), by = "year"),
+        color      = "grey85",
+        linewidth  = 0.3
+      ) +
+      geom_line(linewidth = 0.7) +
+      geom_point(size = 1.2, alpha = 0.6) +
+      geom_segment(
+        data = etiquetas,
+        aes(x = fecha, xend = x_der + 0.006 * span, y = val_plot, yend = y_lab),
+        linewidth = 0.3, show.legend = FALSE
+      ) +
+      geom_text(
+        data = etiquetas,
+        aes(x = x_lab, y = y_lab, label = entidad),
+        hjust = 0, size = 3.3, show.legend = FALSE
+      ) +
+      scale_x_date(breaks = seq(as.Date("2010-01-01"), as.Date("2024-01-01"), by = "year"),
+                   date_labels = "%Y") +
+      scale_y_continuous(labels = scales::label_number(big.mark = ",")) +
+      coord_cartesian(xlim = c(x_ini - 0.02 * span, x_der), expand = FALSE, clip = "off") +
+      labs(
+        subtitle = paste0("Miles de millones de USD, trimestral, desestacionalizado. ",
+                          "Estados con al menos ", scales::number(umbral / ESCALA, accuracy = 0.01),
+                          " en el último trimestre"),
+        x        = NULL,
+        y        = NULL,
+        caption  = "Elaboración propia con base en INEGI/ETEF. Ajuste estacional: X-13ARIMA-SEATS."
+      ) +
+      theme_bw() +
+      theme(
+        legend.position  = "none",
+        panel.grid.minor = element_blank(),
+        plot.subtitle    = element_text(size = 9),
+        axis.text        = element_text(size = 8),
+        plot.margin      = margin(t = 5, r = 115, b = 5, l = 5)   # espacio para los nombres
+      )
+  }
+
+  sectores <- c("333", "334", "335", "336")
+  set_names(map(sectores, grafica_sector), sectores)
+})
+
+walk(plots, print)
+
+iwalk(plots, \(p, sector) {
+  nm <- paste0("fig-etef-sector-", sector, "_2024")
+  ggsave(here::here("Plots", paste0(nm, ".pdf")), plot = p, width = 10, height = 5.5, device = cairo_pdf)
+  ggsave(here::here("Plots", paste0(nm, ".png")), plot = p, width = 10, height = 5.5, dpi = 150)
+})
+rm(plots)
+```
+
+```{r}
+#| label: cleanup-etef
+#| include: false
+#| eval: false
+
+rm(etef)
+```
+
+### Evolución del empleo IMMEX en manufactura
+
+```{r}
+#| label: load-immex
+#| echo: false
+#| eval: false
+
+immex <- readRDS(here::here("RDS", "immex_empleo.rds"))
+```
+
+```{r}
+#| label: save-fig-immex-empleo
+#| include: false
+#| eval: false
+
+p <- local({
+  col_total <- paleta_pais[["México"]]
+  col_zlfn  <- paleta_seccion[["XVII"]]
+  col_dif   <- COL_RESTO
+
+  emp_dic <- immex |>
+    filter(
+      CVE_ENT %in% c("TOT", "ZLF"),
+      ID_MES == 12,
+      año >= 2010, año <= ANIO_FIN
+    ) |>
+    mutate(
+      serie     = if_else(CVE_ENT == "TOT", "Total", "ZLFN"),
+      emp_miles = emp_total / 1e3
+    )
+
+  emp_dif <- emp_dic |>
+    select(año, fecha, serie, emp_miles) |>
+    pivot_wider(names_from = serie, values_from = emp_miles) |>
+    mutate(
+      serie     = "Resto",
+      emp_miles = Total - ZLFN
+    ) |>
+    select(año, fecha, serie, emp_miles)
+
+  emp_plot <- bind_rows(emp_dic, emp_dif)
+
+  val_en <- function(serie_nombre, anio) {
+    emp_plot |>
+      filter(serie == serie_nombre, año == anio) |>
+      pull(emp_miles)
+  }
+
+  cagr <- function(v_fin, v_ini, n) ((v_fin / v_ini)^(1 / n) - 1) * 100
+
+  tot_10 <- val_en("Total", 2010);  tot_17 <- val_en("Total", 2017)
+  tot_24 <- val_en("Total", 2024)
+
+  zlf_10 <- val_en("ZLFN",  2010);  zlf_17 <- val_en("ZLFN",  2017)
+  zlf_24 <- val_en("ZLFN",  2024)
+
+  dif_10 <- val_en("Resto", 2010);  dif_17 <- val_en("Resto", 2017)
+  dif_24 <- val_en("Resto", 2024)
+
+  etiquetas_total <- tibble(
+    fecha = as.Date(c("2014-06-01", "2021-06-01")),
+    y_pos = c(tot_17 + 15, tot_24 - 30),
+    label = c(
+      paste0("TCAC Total 10-17: ", round(cagr(tot_17, tot_10, 7), 1), "%"),
+      paste0("TCAC Total 18-24: ", round(cagr(tot_24, tot_17, 7), 1), "%")
+    )
+  )
+
+  etiquetas_zlfn <- tibble(
+    fecha = as.Date(c("2014-06-01", "2021-06-01")),
+    y_pos = c(zlf_17 - 40, zlf_24 + 130),
+    label = c(
+      paste0("TCAC ZLFN 10-17: ", round(cagr(zlf_17, zlf_10, 7), 1), "%"),
+      paste0("TCAC ZLFN 18-24: ", round(cagr(zlf_24, zlf_17, 7), 1), "%")
+    )
+  )
+
+  etiquetas_dif <- tibble(
+    fecha = as.Date(c("2014-06-01", "2021-06-01")),
+    y_pos = c(dif_17 - 20, dif_24 - 20),
+    label = c(
+      paste0("TCAC Resto 10-17: ", round(cagr(dif_17, dif_10, 7), 1), "%"),
+      paste0("TCAC Resto 18-24: ", round(cagr(dif_24, dif_17, 7), 1), "%")
+    )
+  )
+
+  breaks_x <- as.Date(paste0(2010:ANIO_FIN, "-12-01"))   # fecha = día 1 del mes
+  labels_x <- as.character(2010:ANIO_FIN)
+
+  emp_plot |>
+    ggplot(aes(x = fecha, y = emp_miles, color = serie)) +
+    geom_line(linewidth = 1) +
+    geom_vline(
+      xintercept = as.Date("2018-12-01"),
+      linetype = "dotted", color = COL_HITO, linewidth = 0.7
+    ) +
+    geom_label(
+      data = etiquetas_total,
+      aes(x = fecha, y = y_pos, label = label),
+      inherit.aes = FALSE,
+      color = col_total, fill = "white", fontface = "bold", size = 3.5, linewidth = 0.4
+    ) +
+    geom_label(
+      data = etiquetas_zlfn,
+      aes(x = fecha, y = y_pos, label = label),
+      inherit.aes = FALSE,
+      color = col_zlfn, fill = "white", fontface = "bold", size = 3.5, linewidth = 0.4
+    ) +
+    geom_label(
+      data = etiquetas_dif,
+      aes(x = fecha, y = y_pos, label = label),
+      inherit.aes = FALSE,
+      color = col_dif, fill = "white", fontface = "bold", size = 3.5, linewidth = 0.4
+    ) +
+    scale_color_manual(
+      values = c("Total" = col_total, "ZLFN" = col_zlfn, "Resto" = col_dif)
+    ) +
+    scale_x_date(breaks = breaks_x, labels = labels_x) +
+    scale_y_continuous(labels = scales::comma) +
+    labs(
+      x = NULL, y = NULL, color = "",
+      caption = "Elaboración propia con base en INEGI — Estadística IMMEX."
+    ) +
+    theme_bw() +
+    theme(
+      legend.position  = "bottom",
+      panel.grid.minor = element_blank(),
+      axis.text.x      = element_text(angle = 90, vjust = 0.5)
+    )
+})
+p
+ggsave(here::here("Plots", "fig-immex-empleo_2024.pdf"), plot = p, width = 10, height = 6, device = cairo_pdf)
+ggsave(here::here("Plots", "fig-immex-empleo_2024.png"), plot = p, width = 10, height = 6, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: prep-mapa-immex-4periodos
+#| include: false
+#| eval: false
+
+# Participación estatal en el empleo IMMEX: Scripts/Prep07_immex.R
+immex_pct <- readRDS(here::here("RDS", "immex_pct.rds"))
+
+breaks_pp_immex       <- c(-Inf, -2, -0.5, 0.5, 2, Inf)
+labels_pp_immex       <- c("< −2 pp", "−2 a −0.5 pp", "±0.5 pp", "+0.5 a +2 pp", "> +2 pp")
+paleta_discreta_immex <- c(
+  "< −2 pp"      = "#FF9900",
+  "−2 a −0.5 pp" = "#FFCC33",
+  "±0.5 pp"      = "#FFF999",
+  "+0.5 a +2 pp" = "#7AAAC8",
+  "> +2 pp"      = "#35678F"
+)
+```
+
+```{r}
+#| label: save-mapa-immex-4periodos
+#| include: false
+#| eval: false
+
+pacman::p_load(sf, cowplot, ggrepel, patchwork)
+
+# Abreviaturas y nombres GADM de los estados: Scripts/Prep06_tcac_estados.R
+estados_lookup <- readRDS(here::here("RDS", "estados_lookup.rds"))
+
+p <- local({
+  mexico_sf <- readRDS(here::here("geodata", "gadm", "gadm41_MEX_1_pk.rds")) |>
+    terra::unwrap() |>
+    sf::st_as_sf() |>
+    mutate(
+      nombre_join = coalesce(unname(estados_lookup$gadm_a_nombre[NAME_1]), NAME_1)
+    )
+
+  abreviaturas <- estados_lookup$abreviaturas
+
+  centroides_sf <- suppressWarnings(
+    mexico_sf |>
+      sf::st_point_on_surface() |>
+      mutate(abrev = abreviaturas[nombre_join])
+  )
+
+  cambio_periodo <- function(año_ini, año_fin) {
+    immex_pct |>
+      filter(año %in% c(año_ini, año_fin)) |>
+      select(nombre, año, pct) |>
+      pivot_wider(names_from = año, values_from = pct, names_prefix = "y") |>
+      mutate(cambio_pp = (get(paste0("y", año_fin)) - get(paste0("y", año_ini))) * 100)
+  }
+
+  make_map <- function(año_ini, año_fin) {
+    mapa_data <- mexico_sf |>
+      left_join(cambio_periodo(año_ini, año_fin), by = c("nombre_join" = "nombre")) |>
+      mutate(
+        cat_cambio = cut(cambio_pp, breaks = breaks_pp_immex, labels = labels_pp_immex,
+                         include.lowest = TRUE, ordered_result = TRUE)
+      )
+
+    ggplot(mapa_data) +
+      geom_sf(aes(fill = cat_cambio), color = "grey25", linewidth = 0.35) +
+      ggrepel::geom_label_repel(
+        data               = centroides_sf,
+        aes(label          = abrev, geometry = geometry),
+        stat               = "sf_coordinates",
+        size               = 2.0,
+        label.size         = 0.15,
+        label.padding      = unit(0.12, "lines"),
+        min.segment.length = 0,
+        segment.color      = "grey40",
+        segment.size       = 0.3,
+        fill               = alpha("white", 0.7),
+        color              = "grey10",
+        fontface           = "plain",
+        max.overlaps       = Inf
+      ) +
+      scale_fill_manual(
+        values   = paleta_discreta_immex,
+        name     = NULL,
+        na.value = "grey85",
+        drop     = FALSE
+      ) +
+      labs(title = etiqueta_periodo(año_ini, año_fin)) +
+      guides(fill = guide_legend(nrow = 1, keywidth = unit(1.6, "cm"),
+                                 keyheight = unit(0.4, "cm"))) +
+      theme_void() +
+      theme(
+        plot.title      = element_text(face = "bold", size = 11, hjust = 0.5,
+                                       margin = margin(b = 4)),
+        legend.position = "none",
+        plot.margin     = margin(6, 6, 6, 6)
+      )
+  }
+
+  periodos <- list(c(2010, 2017), c(2017, 2024))   # 2º bloque (2018-2024) medido desde 2017
+  plots    <- map(periodos, \(pr) make_map(pr[1], pr[2]))
+
+  # Leyenda extraída de un gráfico auxiliar con los 5 niveles de categoría
+  # (misma escala que los mapas), en una sola columna para ubicarla a la derecha.
+  # No se extrae de un mapa: geom_sf solo dibuja la casilla de color de los
+  # niveles presentes en los datos del panel.
+  p_leyenda <- tibble(cat_cambio = factor(labels_pp_immex, levels = labels_pp_immex)) |>
+    ggplot(aes(x = 1, y = 1, fill = cat_cambio)) +
+    geom_tile() +
+    scale_fill_manual(values = paleta_discreta_immex, limits = labels_pp_immex,
+                      name = NULL, drop = FALSE) +
+    guides(fill = guide_legend(ncol = 1, keywidth = unit(0.5, "cm"),
+                               keyheight = unit(0.5, "cm"))) +
+    theme_void() +
+    theme(legend.position = "right", legend.text = element_text(size = 8),
+          legend.key.size = unit(0.5, "cm"))
+
+  leyenda <- cowplot::get_legend(p_leyenda)
+
+  # Layout 2x1: columna de mapas a la izquierda, leyenda vertical a la derecha
+  cowplot::plot_grid(
+    cowplot::plot_grid(plotlist = plots, ncol = 1),
+    leyenda,
+    ncol       = 2,
+    rel_widths = c(1, 0.16)
+  )
+})
+
+print(p)
+ggsave(here::here("Plots", "mapa_immex_2periodos_2024.pdf"),
+       plot = p, width = 11, height = 9, device = cairo_pdf)
+ggsave(here::here("Plots", "mapa_immex_2periodos_2024.png"),
+       plot = p, width = 11, height = 9, dpi = 150)
+rm(p, estados_lookup, breaks_pp_immex, labels_pp_immex, paleta_discreta_immex)
+```
+
+```{r}
+#| label: cleanup-immex
+#| include: false
+#| eval: false
+
+rm(immex, immex_pct)
+```
+
+## La inversión extranjera directa
+
+### IED total y por origen
+
+```{r}
+#| label: prep-save-fig-ied-total
+#| eval: false
+#| include: false
+#| code-summary: "IED total 2010-2024 y composición por país de origen (treemaps 2010 vs. 2024)"
+
+pacman::p_load(cowplot, treemapify, patchwork)
+
+local({
+
+  ied_por_origen <- readRDS(here::here("RDS", "ied_por_origen.rds"))
+
+  ied_anual <- ied_por_origen |>
+    filter(año >= 2010, año <= ANIO_FIN, trim == 4,
+           origen == "Total general") |>   # la hoja ya trae el total: no sumar orígenes
+    group_by(año) |>
+    summarise(ied_mdd = sum(ied_acum_mdd, na.rm = TRUE), .groups = "drop")
+
+  # Top 10 orígenes en 2024 (Q4 = año completo)
+  top10_nombres <- ied_por_origen |>
+    filter(año == ANIO_FIN, trim == 4) |>
+    group_by(origen) |>
+    summarise(total = sum(ied_acum_mdd, na.rm = TRUE), .groups = "drop") |>
+    filter(!origen %in% c("Total general", "Otro origen")) |>
+    slice_max(total, n = 10) |>
+    pull(origen)
+
+  nombres_cortos <- c(
+    "Estados Unidos de América" = "EUA",
+    "Japón"                     = "Japón",
+    "Canadá"                    = "Canadá",
+    "Alemania"                  = "Alemania",
+    "España"                    = "España",
+    "Países Bajos"              = "P. Bajos",
+    "Australia"                 = "Australia",
+    "Corea, República de"       = "Corea del Sur",
+    "Suiza"                     = "Suiza",
+    "Argentina"                 = "Argentina",
+    "Bélgica"                                                 = "Bélgica",
+    "China, República Popular de"                             = "China",
+    "Reino Unido de la Gran Bretaña e Irlanda del Norte"       = "R. Unido"
+  )
+
+  # Con el top 10 solo de 2024 puede entrar un origen sin nombre corto/continente
+  faltan <- setdiff(top10_nombres, names(nombres_cortos))
+  if (length(faltan) > 0)
+    stop("Orígenes sin nombre corto/continente: ", paste(faltan, collapse = ", "))
+
+  continentes <- tribble(
+    ~grupo,          ~continente,
+    "EUA",           "América",
+    "Canadá",        "América",
+    "Argentina",     "América",
+    "Japón",         "Asia",
+    "Corea del Sur", "Asia",
+    "Australia",     "Oceanía",
+    "Alemania",      "Europa",
+    "España",        "Europa",
+    "P. Bajos",      "Europa",
+    "Suiza",         "Europa",
+    "Bélgica",       "Europa",
+    "China",         "Asia",
+    "R. Unido",      "Europa",
+    "Resto",         "Resto"
+  )
+
+  # Treemap: recodificar orígenes, excluir negativos, colapsar Resto
+  prep_treemap <- function(anio, trimestre) {
+    ied_por_origen |>
+      filter(año == anio, trim == trimestre,
+             !origen %in% c("Total general", "Otro origen"),
+             ied_acum_mdd > 0) |>
+      group_by(origen) |>
+      summarise(ied_mdd = sum(ied_acum_mdd), .groups = "drop") |>
+      mutate(
+        grupo = if_else(origen %in% top10_nombres,
+                        recode(origen, !!!nombres_cortos),
+                        "Resto")
+      ) |>
+      group_by(grupo) |>
+      summarise(ied_mdd = sum(ied_mdd), .groups = "drop") |>
+      mutate(pct = ied_mdd / sum(ied_mdd) * 100) |>
+      left_join(continentes, by = "grupo")
+  }
+
+  tm_2010 <- prep_treemap(2010, 4)
+  tm_2024 <- prep_treemap(ANIO_FIN, 4)
+
+  # Tonos apagados por continente (sin relación con la paleta por país)
+  pal_cont <- c("#9db4c7", "#d9c08a", "#9fbf9f", "#c79aa8", "#b7a8cc", "#c9c9c9")
+
+  make_treemap <- function(dat, titulo) {
+    dat |>
+      ggplot(aes(
+        area     = ied_mdd,
+        fill     = continente,
+        label    = if_else(pct >= 1.5, paste0(grupo, "\n", round(pct, 1), "%"), ""),
+        subgroup = continente
+      )) +
+      geom_treemap(color = "white", size = 0.6, layout = "squarified") +
+      geom_treemap_subgroup_border(layout = "squarified", color = "black", size = 2) +
+      geom_treemap_text(
+        color = "black", place = "centre", grow = FALSE, reflow = TRUE,
+        fontface = "plain", min.size = 2, layout = "squarified"
+      ) +
+      scale_fill_manual(values = pal_cont) +
+      theme_void() +
+      theme(legend.position = "none") +
+      labs(title = titulo)
+  }
+
+  p_tm10 <- make_treemap(tm_2010, "2010")
+  p_tm24 <- make_treemap(tm_2024, "2024")
+
+  p_leyenda <- ggplot(tm_2024, aes(fill = continente, x = 1, y = 1)) +
+    geom_col() +
+    scale_fill_manual(values = pal_cont, name = "Continente") +
+    theme_void() +
+    theme(legend.position = "bottom", legend.direction = "horizontal")
+  leyenda <- cowplot::get_legend(p_leyenda)
+
+  p_serie <- ied_anual |>
+    ggplot(aes(x = año, y = ied_mdd / 1e3)) +
+    geom_line(color = paleta_pais[["México"]], linewidth = 0.9) +
+    geom_smooth(method = "loess", span = 0.75, se = FALSE, linetype = 3,
+            method.args = list(family = "symmetric")) +
+    geom_point(color = paleta_pais[["México"]], size = 2.2) +
+    scale_x_continuous(breaks = 2010:ANIO_FIN) +
+    scale_y_continuous(
+      labels = scales::label_number(suffix = " mmd", accuracy = 1),
+      limits = c(0, NA)
+    ) +
+    theme_bw() +
+    theme(panel.grid.minor = element_blank(), axis.text.x = element_text(angle = 0, hjust = 0.5)) +
+    labs(
+      x = NULL, y = "Miles de millones USD",
+      caption = "Elaboración propia con base en Secretaría de Economía. Línea punteada: tendencia, metodo LOESS robusto, span = 0.75 para reducir influencia de observaciones inusuales).")
+
+  fila_treemaps <- p_tm10 + plot_spacer() + p_tm24 + plot_layout(widths = c(1, 0.04, 1))
+
+  p <- p_serie / fila_treemaps / cowplot::plot_grid(leyenda) +
+    plot_layout(heights = c(1.2, 1.2, 0.15))
+
+  p
+  ggsave(here::here("Plots", "ied_total_origen_2024.pdf"), plot = p, width = 10, height = 9, device = cairo_pdf)
+  ggsave(here::here("Plots", "ied_total_origen_2024.png"), plot = p, width = 10, height = 9, dpi = 150)
+})
+```
+
+### IED como porcentaje del PIB y la formación bruta de capital fijo
+
+```{r}
+#| label: prep-save-fig-ied-ratios
+#| eval: false
+#| include: false
+
+pacman::p_load(patchwork)
+
+p <- local({
+  ied_pib_anual  <- readRDS(here::here("RDS", "ied_pib.rds"))  |>
+    filter(frecuencia == "anual", año >= 2010, año <= ANIO_FIN)
+
+  ied_fbkf_anual <- readRDS(here::here("RDS", "ied_fbkf.rds")) |>
+    filter(frecuencia == "anual", año >= 2010, año <= ANIO_FIN)
+
+  col_pib  <- paleta_pais[["México"]]
+  col_fbkf <- COL_SERIE
+
+  p_pib <- ied_pib_anual |>
+    ggplot(aes(x = año, y = ied_pib_pct)) +
+    geom_col(fill = col_pib, width = 0.7) +
+    scale_x_continuous(breaks = seq(2010, max(ied_pib_anual$año), by = 1)) +
+    scale_y_continuous(labels = scales::label_number(suffix = " %", accuracy = 0.1)) +
+    labs(x = NULL, y = "IED / PIB (%)") +
+    theme_bw() +
+    theme(panel.grid.minor = element_blank())
+
+  p_fbkf <- ied_fbkf_anual |>
+    ggplot(aes(x = año, y = ied_fbkf_pct)) +
+    geom_col(fill = col_fbkf, width = 0.7) +
+    scale_x_continuous(breaks = seq(2010, max(ied_fbkf_anual$año), by = 1)) +
+    scale_y_continuous(labels = scales::label_number(suffix = " %", accuracy = 0.1)) +
+    labs(x = NULL, y = "IED / FBKF (%)") +
+    theme_bw() +
+    theme(panel.grid.minor = element_blank())
+
+  p_pib / p_fbkf +
+    plot_layout(heights = c(1, 1))
+})
+
+ggsave(here::here("Plots", "ied_ratios_2024.pdf"), plot = p, width = 10, height = 8, device = cairo_pdf)
+ggsave(here::here("Plots", "ied_ratios_2024.png"), plot = p, width = 10, height = 8, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: save-fig-ied-pib-comparadores
+#| include: false
+#| eval: false
+#| code-summary: "Gráfico comparativo IED/PIB (WDI)"
+
+# Datos: Scripts/Query06_WDI_IED_PIB.R (descarga del World Bank, WDI;
+# indicador BX.KLT.DINV.WD.GD.ZS).
+ied_pib_comp <- readRDS(here::here("RDS", "ied_pib_wdi_comp.rds")) |>
+  filter(year <= ANIO_FIN)
+
+p <- local({
+  # Paleta fija por país (en la paleta se llama "R. Dominicana")
+  mi_paleta <- paleta_pais
+  names(mi_paleta)[names(mi_paleta) == "R. Dominicana"] <- "República Dominicana"
+
+  ggplot(ied_pib_comp, aes(x = year, y = ied_pib_pct, color = país)) +
+    geom_point(size = 3) +
+    geom_smooth(se = FALSE, method = lm) +
+    scale_color_manual(values = mi_paleta) +
+    scale_x_continuous(breaks = pretty_breaks(n = 8)) +
+    labs(
+      x       = NULL,
+      y       = "IED, flujos netos de entrada (% del PIB)",
+      color   = NULL,
+      caption = "Elaboración propia con base en World Bank, World Development Indicators (BX.KLT.DINV.WD.GD.ZS)."
+    ) +
+    theme_bw() +
+    theme(
+      legend.position  = "bottom",
+      panel.grid.minor = element_blank()
+    )
+})
+
+ggsave(here::here("Plots", "ied_pib_comparativo_wdi_2024.pdf"), plot = p, width = 9, height = 5.5, device = cairo_pdf)
+ggsave(here::here("Plots", "ied_pib_comparativo_wdi_2024.png"), plot = p, width = 9, height = 5.5, dpi = 150)
+rm(p, ied_pib_comp)
+```
+
+### Formación bruta de capital fijo
+
+```{r}
+#| label: save-fig-ied-fbcf
+#| include: false
+#| eval: false
+#| code-summary: "FBCF privada y pública; FBCF privada por tipo de bien (INEGI, precios de 2018)"
+
+# Datos: RDS/fbcf_inegi.rds (de Excel/FBCF_INEGI_OUT_13.xlsx, hoja Tabulado,
+# INEGI, Oferta y Utilización Trimestral, año base 2018). Ventana del Cap. 2:
+# hasta ANIO_FIN. (La ventana completa para el Cap. 3 la genera
+# Scripts/ied_plots_fbcf.R.)
+
+# `figs` es una lista con las dos figuras: local() devuelve la lista, así que
+# puede imprimirse (walk(figs, print)) antes de guardar.
+figs <- local({
+
+  fbcf <- readRDS(here::here("RDS", "fbcf_inegi.rds"))
+
+  # Series anuales a precios constantes de 2018 (miles de millones de pesos)
+  series_def <- tribble(
+    ~serie,                 ~concepto_cod, ~comprador,
+    "privada",              "P.51b",       "Privada",
+    "publica",              "P.51b",       "Pública",
+    "privada_construccion", "CT",          "Privada",
+    "privada_maquinaria",   "AN.113",      "Privada"
+  )
+
+  datos <- fbcf |>
+    filter(bloque_cod == "VCts18",
+           medida == "Millones de pesos a precios de 2018",
+           periodo == "Anual",
+           !is.na(valor)) |>
+    inner_join(series_def, by = c("concepto_cod", "comprador")) |>
+    transmute(serie, anio = año, mil_mdp = valor / 1000) |>
+    filter(anio >= 2010, anio <= ANIO_FIN)
+
+  # Promedios y variaciones citados en el texto (2010-2017 vs. 2022-2024)
+  prom <- function(s, a, b)
+    mean(datos$mil_mdp[datos$serie == s & datos$anio >= a & datos$anio <= b])
+
+  tibble(serie = series_def$serie) |>
+    mutate(prom_2010_17 = map_dbl(serie, prom, a = 2010, b = 2017),
+           prom_2022_24 = map_dbl(serie, prom, a = 2022, b = 2024),
+           crec_pct     = 100 * (prom_2022_24 / prom_2010_17 - 1)) |>
+    mutate(across(where(is.numeric), ~ round(.x, 1))) |>
+    print()
+
+  # Colores: todo de Scripts/funciones.R (sin colores escritos a mano).
+  # Privada = verde de México, pública = gris oscuro; construcción = azul
+  # pizarra de serie genérica, maquinaria = violeta apagado (tono reutilizado
+  # de la paleta, sin significado de país aquí).
+  col <- c(privada              = paleta_pais[["México"]],
+           publica              = COL_TOTAL,
+           privada_construccion = COL_SERIE,
+           privada_maquinaria   = paleta_pais[["Canadá"]])
+  etq <- c(privada = "FBCF privada", publica = "FBCF pública",
+           privada_construccion = "FBCF privada en construcción",
+           privada_maquinaria = "FBCF privada en maquinaria y equipo")
+
+  fig_fbcf <- function(series) {
+    datos |>
+      filter(serie %in% series) |>
+      mutate(serie = factor(serie, levels = series)) |>   # orden de la leyenda
+      ggplot(aes(anio, mil_mdp, colour = serie)) +
+      geom_line(linewidth = 0.9) +
+      geom_point(size = 1.8) +
+      scale_colour_manual(values = col, labels = etq) +
+      scale_x_continuous(breaks = 2010:ANIO_FIN) +
+      scale_y_continuous(breaks = scales::breaks_width(200),
+                         labels = scales::label_comma(),
+                         limits = c(0, NA),
+                         expand = expansion(mult = c(0, 0.06))) +
+      labs(x       = NULL,
+           y       = "Miles de millones de pesos de 2018",
+           colour  = NULL,
+           caption = "Elaboración propia con base en INEGI, Oferta y Utilización Trimestral (año base 2018).") +
+      theme_bw() +
+      theme(legend.position  = "bottom",
+            panel.grid.minor = element_blank(),
+            axis.text.x      = element_text(angle = 0, hjust = 0.5))
+  }
+
+  list(
+    ied_fbcf_privada_publica_2024       = fig_fbcf(c("privada", "publica")),
+    ied_fbcf_privada_por_tipo_bien_2024 = fig_fbcf(c("privada_construccion", "privada_maquinaria"))
+  )
+})
+
+walk(figs, print)
+
+iwalk(figs, \(p, nm) {
+  ggsave(here::here("Plots", paste0(nm, ".pdf")), plot = p,
+         width = 10, height = 5.5, device = cairo_pdf)
+  ggsave(here::here("Plots", paste0(nm, ".png")), plot = p,
+         width = 10, height = 5.5, dpi = 150)
+})
+rm(figs)
+```
+
+### La distribución sectorial de la IED
+
+```{r}
+#| label: save-fig-ied-actividad-combinado
+#| code-fold: true
+#| code-summary: "Preparación y guardado: IED por actividad — líneas + barras 100%"
+#| eval: false
+#| include: false
+
+p <- local({
+  ied_por_actividad <- readRDS(here::here("RDS", "ied_por_actividad.rds"))
+
+  col_total <- COL_TOTAL
+  col_manuf <- paleta_pais[["México"]]
+  col_resto <- COL_RESTO
+
+# ── Datos compartidos ────────────────────────────────────────────────────────
+datos_fig <- ied_por_actividad |>
+  filter(
+    (nivel == "total") |
+    (nivel == "sector" & codigo_scian == "31")
+    ) |>
+  filter(trim == 4) |>   # acumulado del año: T4 = año completo
+  group_by(año, nivel) |>
+  summarise(ied_mdd = sum(ied_acum_mdd, na.rm = TRUE), .groups = "drop") |>
+  filter(año >= 2010, año <= ANIO_FIN) |>
+  pivot_wider(names_from = nivel, values_from = ied_mdd) |>
+  rename(total = total, manuf = sector) |>
+  mutate(resto = total - manuf) |>
+  pivot_longer(
+    cols      = c(total, manuf, resto),
+    names_to  = "serie",
+    values_to = "ied_mdd"
+  ) |>
+  mutate(
+    serie = factor(serie,
+                   levels = c("total", "manuf", "resto"),
+                   labels = c("Total", "Manufactura (31-33)", "Resto"))
+  )
+
+  # ── Gráfica 1: líneas ─────────────────────────────────────────
+p1 <- ggplot(datos_fig, aes(x = año, y = ied_mdd, colour = serie)) +
+        geom_line(linewidth = 0.9) +
+        geom_point(size = 1.8) +
+      scale_colour_manual(
+        values = c("Total" = col_total,
+                 "Manufactura (31-33)" = col_manuf,
+                 "Resto" = col_resto),
+      name = NULL
+      ) +
+      scale_x_continuous(breaks = 2010:ANIO_FIN) +
+      scale_y_continuous(labels = scales::comma_format(suffix = " mdd")) +
+      labs(x = NULL, y = "Millones de dólares") +
+      theme_bw() +
+      theme(
+        legend.position  = "bottom",
+        panel.grid.minor = element_blank(),
+        axis.text.x      = element_text(angle = 0)
+      )
+
+# ── Gráfica 2: barras apiladas al 100% ───────────────────────────────────────
+
+datos_barras <- datos_fig |>
+    filter(serie != "Total") |>
+    group_by(año) |>
+    mutate(
+      pct      = ied_mdd / sum(ied_mdd),
+      etiqueta = paste0(round(pct * 100, 1), "%")
+    ) |>
+    ungroup()
+  
+p2 <- ggplot(datos_barras, aes(x = año, y = pct, fill = serie)) +
+        geom_col(position = "stack", width = 0.7) +
+        geom_text(
+        aes(label = etiqueta),
+          position = position_stack(vjust = 0.5),
+          size     = 2.8,
+          colour   = "white",
+          fontface = "bold"
+        ) +
+        scale_fill_manual(
+          values = c("Manufactura (31-33)" = col_manuf,
+                 "Resto" = col_resto),
+          name = NULL
+        ) +
+        scale_x_continuous(breaks = 2010:ANIO_FIN) +
+        scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+        labs(x = NULL, y = "Porcentaje del total") +
+        theme_bw() +
+        theme(
+          legend.position  = "bottom",
+          panel.grid.minor = element_blank(),
+          axis.text.x      = element_text(angle = 0)
+        )
+
+# ── Combinar 2×1 con patchwork ───────────────────────────────────────────────
+  p1 / p2
+})
+
+ggsave(here::here("Plots", "ied_actividad_combinado_2024.pdf"),
+       plot = p, width = 10, height = 10, device = cairo_pdf)
+ggsave(here::here("Plots", "ied_actividad_combinado_2024.png"),
+       plot = p, width = 10, height = 10, dpi = 150)
+rm(p)
+```
+
+```{r}
+#| label: save-fig-ied-manuf-subsector
+#| include: false
+#| eval: false
+
+# IED en manufactura (31), por subsector 333/334/335/336 + Resto.
+# Panel superior: líneas (Resto/Manufactura total destacada). Panel inferior:
+# barras apiladas al 100% (valores negativos se tratan como cero).
+
+ied_por_actividad <- readRDS(here::here("RDS", "ied_por_actividad.rds"))
+
+datos_fig_sub <- ied_por_actividad |>
+  filter(
+    (nivel == "sector"    & codigo_scian == "31") |
+    (nivel == "subsector" & codigo_scian %in% c("333", "334", "335", "336"))
+  ) |>
+  filter(trim == 4) |>   # acumulado del año: T4 = año completo
+  group_by(codigo_scian, año) |>
+  summarise(ied_mdd = sum(ied_acum_mdd, na.rm = TRUE), .groups = "drop") |>
+  filter(año >= 2010, año <= ANIO_FIN)
+
+total_3133 <- datos_fig_sub |>
+  filter(codigo_scian == "31") |>
+  select(año, total = ied_mdd)
+
+sub_sum <- datos_fig_sub |>
+  filter(codigo_scian %in% c("333", "334", "335", "336")) |>
+  group_by(año) |>
+  summarise(sub_total = sum(ied_mdd, na.rm = TRUE), .groups = "drop")
+
+resto_df <- total_3133 |>
+  left_join(sub_sum, by = "año") |>
+  mutate(ied_mdd = total - sub_total, codigo_scian = "Resto") |>
+  select(codigo_scian, año, ied_mdd)
+
+datos_combinados <- bind_rows(
+  datos_fig_sub |>
+    filter(codigo_scian == "31") |>
+    mutate(codigo_scian = "31-33"),
+  datos_fig_sub |> filter(codigo_scian != "31"),
+  resto_df
+) |>
+  mutate(
+    serie = factor(
+      codigo_scian,
+      levels = c("31-33", "333", "334", "335", "336", "Resto"),
+      labels = c(
+        "31-33 Total manufactura",
+        "333 Maquinaria y equipo",
+        "334 Cómputo y electrónico",
+        "335 Equipo eléctrico",
+        "336 Equipo de transporte",
+        "Resto 31-33"
+      )
+    )
+  )
+
+col_total <- COL_TOTAL
+col_333   <- "#5a6fa8"
+col_334   <- "#7fb069"
+col_335   <- "#d9a441"
+col_336   <- "#8e5572"
+col_resto <- COL_RESTO
+
+escala_col <- c(
+  "31-33 Total manufactura"   = col_total,
+  "333 Maquinaria y equipo"   = col_333,
+  "334 Cómputo y electrónico" = col_334,
+  "335 Equipo eléctrico"      = col_335,
+  "336 Equipo de transporte"  = col_336,
+  "Resto 31-33"               = col_resto
+)
+
+p <- local({
+
+  p1 <- ggplot(
+    datos_combinados,
+    aes(x = año, y = ied_mdd, colour = serie,
+        linewidth = (serie == "31-33 Total manufactura"),
+        alpha     = (serie == "31-33 Total manufactura"))
+  ) +
+    geom_line() +
+    geom_point(size = 1.8) +
+    scale_colour_manual(values = escala_col, name = NULL) +
+    scale_linewidth_manual(values = c(`TRUE` = 1.4, `FALSE` = 0.9), guide = "none") +
+    scale_alpha_manual(   values = c(`TRUE` = 1.0, `FALSE` = 0.85), guide = "none") +
+    scale_x_continuous(breaks = 2010:ANIO_FIN) +
+    scale_y_continuous(labels = scales::comma_format(suffix = " mdd")) +
+    labs(x = NULL, y = "Millones de dólares") +
+    theme_bw() +
+    theme(
+      legend.position  = "bottom",
+      legend.text      = element_text(size = 8),
+      panel.grid.minor = element_blank()
+    ) +
+    guides(colour = guide_legend(nrow = 2))
+
+  datos_barras <- datos_combinados |>
+    filter(serie != "31-33 Total manufactura") |>
+    mutate(ied_mdd_pos = pmax(ied_mdd, 0)) |>
+    group_by(año) |>
+    mutate(pct = ied_mdd_pos / sum(ied_mdd_pos, na.rm = TRUE)) |>
+    ungroup() |>
+    mutate(etiqueta = if_else(pct >= 0.04,
+                              scales::percent(pct, accuracy = 1),
+                              NA_character_))
+
+  p2 <- ggplot(datos_barras, aes(x = año, y = pct, fill = serie)) +
+    geom_col(position = "stack", width = 0.7) +
+    geom_text(
+      aes(label = etiqueta),
+      position = position_stack(vjust = 0.5),
+      size = 2.5, colour = "white", fontface = "bold", na.rm = TRUE
+    ) +
+    scale_fill_manual(
+      values = escala_col[names(escala_col) != "31-33 Total manufactura"],
+      name   = NULL
+    ) +
+    scale_x_continuous(breaks = 2010:ANIO_FIN) +
+    scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+    labs(x = NULL, y = "Participación en manufactura") +
+    theme_bw() +
+    theme(
+      legend.position  = "bottom",
+      legend.text      = element_text(size = 8),
+      panel.grid.minor = element_blank()
+    ) +
+    guides(fill = guide_legend(nrow = 2))
+
+  p1 / p2
+})
+
+ggsave(here::here("Plots", "ied_manuf_subsector_2024.pdf"), plot = p, width = 10, height = 10, device = cairo_pdf)
+ggsave(here::here("Plots", "ied_manuf_subsector_2024.png"), plot = p, width = 10, height = 10, dpi = 150)
+rm(p, ied_por_actividad, datos_fig_sub, total_3133, sub_sum, resto_df, datos_combinados,
+   col_total, col_333, col_334, col_335, col_336, col_resto, escala_col)
+```
+
+### Los anuncios de inversión
+
+### Desarrollo inmobiliario industrial
+
+### Otros indicadores
+
+## Síntesis y conclusiones
+
+## Anexos
+
+### Evolución y puntos de quiebre de tendencia de las principales exportaciones por partida
+
+### Disponibilidad de información de exportaciones por estado y sector
+
+### Tabla de correspondencias: nombres cortos y nomenclatura del SA
+
+### Cálculo de las tasas de crecimiento y de los cambios entre períodos
+
+#### Regla de cálculo
+
+#### Por qué la base es 2017
+
+#### Qué se calculó en cada figura y tabla
+
+#### Aclaraciones
+
+## Referencias

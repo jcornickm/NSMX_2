@@ -340,6 +340,7 @@ ggplot(acero, aes(fecha, valor_sa, colour = origen)) +
   theme_bw() +
   theme(panel.grid.minor = element_blank(), legend.position = "top")
 
+
 # 6. Exportaciones mexicanas de acero (232) a EUA, desde 2018 ----
 # Usa `acero` e `hitos` de la sección 5: la serie se desestacionaliza con toda
 # la historia y después se recorta.
@@ -360,3 +361,190 @@ acero |>
   ) +
   theme_bw() +
   theme(panel.grid.minor = element_blank())
+
+
+# 7. Ventaja arancelaria de México: arancel y participación, 2017 y 2024 ----
+# Datos: Query13. Imports for consumption, enero-octubre de cada año.
+# Arancel con canasta común: importaciones totales de EUA de 2017 (HS6); donde
+# falta la tasa de un país se usa la de HS4 y, si tampoco existe, la de HS2.
+pacman::p_load(tidyverse, here, lubridate, scales, ggrepel)
+source(here("Scripts", "funciones.R"))   # paleta_pais
+
+base <- readRDS(here("RDS", "imp_aranceles_paises_hs6.rds")) |>
+  filter(month(fecha) <= 10) |>
+  mutate(anio = year(fecha)) |>
+  filter(anio %in% c(2017, 2024))
+
+# Tasa de un país-año con ponderadores fijos (HS6; si falta, HS4 y luego HS2)
+tasa_canasta <- function(d, canasta) {
+  niveles <- map(c(6, 4, 2), function(n) {
+    r <- d |>
+      mutate(k = substr(Cod_subpartida, 1, n)) |>
+      summarise(v = sum(val_consumo), t = sum(derechos), .by = k) |>
+      filter(v > 0)
+    i <- match(substr(canasta$Cod_subpartida, 1, n), r$k)
+    r$t[i] / r$v[i]
+  })
+  weighted.mean(coalesce(!!!niveles), canasta$peso, na.rm = TRUE)
+}
+
+armar_panel <- function(d) {
+  canasta <- d |>
+    filter(Pais == "Mundo", anio == 2017) |>
+    summarise(peso = sum(val_consumo), .by = Cod_subpartida) |>
+    filter(peso > 0)
+  mundo <- d |>
+    filter(Pais == "Mundo") |>
+    summarise(total = sum(val_consumo), .by = anio)
+  d |>
+    filter(Pais != "Mundo") |>
+    nest(.by = c(Pais, anio)) |>
+    mutate(
+      arancel = map_dbl(data, \(x) tasa_canasta(x, canasta)),
+      valor   = map_dbl(data, \(x) sum(x$val_consumo))
+    ) |>
+    left_join(mundo, by = "anio") |>
+    mutate(participacion = valor / total) |>
+    select(Pais, anio, arancel, participacion)
+}
+
+posicion <- bind_rows(
+  "Total"                = armar_panel(base),
+  "Cap. 84, 85, 87 y 90" = armar_panel(
+    filter(base, substr(Cod_subpartida, 1, 2) %in% c("84", "85", "87", "90"))),
+  .id = "grupo"
+) |>
+  mutate(grupo = fct_inorder(grupo)) |>
+  arrange(grupo, Pais, anio)
+
+print(posicion, n = Inf)
+
+ggplot(posicion, aes(arancel, participacion, colour = Pais)) +
+  geom_path(aes(group = Pais), linewidth = 0.9,
+            arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
+  geom_point(aes(shape = factor(anio)), size = 2.8) +
+  geom_text_repel(data = filter(posicion, anio == 2024),
+                  aes(label = Pais), show.legend = FALSE) +
+  facet_wrap(~ grupo, scales = "free_y") +
+  scale_x_continuous(labels = label_percent(accuracy = 1)) +
+  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  scale_colour_manual(values = paleta_pais, guide = "none") +
+  scale_shape_manual(values = c("2017" = 1, "2024" = 16)) +
+  labs(
+    x = "Arancel con canasta común (importaciones totales de EUA, 2017)",
+    y = "Participación en las importaciones de EUA",
+    shape = NULL,
+    caption = "Elaboración propia con base en US Census Bureau. Imports for consumption, enero-octubre."
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+
+
+# 8. Tasa efectiva, tasa implícita y base gravable, 2017-2024 ----
+# Datos: Query13. Imports for consumption, enero-octubre de cada año.
+# Tasa efectiva = derechos / valor gravable; tasa implícita = derechos / valor
+# de consumo; base gravable = valor gravable / valor de consumo.
+# Izquierda: niveles. Derecha: brecha de cada competidor frente a México
+# (competidor menos México, puntos porcentuales), 2017 y 2024. Las brechas son
+# de lo pagado: incluyen diferencias en la canasta exportada por cada país.
+pacman::p_load(tidyverse, here, lubridate, scales, ggrepel, patchwork)
+source(here("Scripts", "funciones.R"))   # paleta_pais
+
+tasas_paises <- readRDS(here("RDS", "imp_aranceles_paises_hs6.rds")) |>
+  mutate(anio = year(fecha)) |>
+  filter(Pais != "Mundo", between(anio, 2017, 2024),
+         month(fecha) <= 10) |>
+  summarise(across(c(val_consumo, val_gravable, derechos), sum),
+            .by = c(Pais, anio)) |>
+  mutate(
+    efectiva  = derechos / val_gravable,
+    implicita = derechos / val_consumo,
+    base      = val_gravable / val_consumo
+  )
+
+competidores <- c("China", "Vietnam", "Taiwán")
+
+# Niveles: México destacado y países rotulados al final de la línea
+panel_niveles <- function(d, titulo, paso) {
+  ggplot(d, aes(anio, valor, colour = Pais)) +
+    geom_line(aes(linewidth = Pais == "México")) +
+    geom_point(data = filter(d, anio %in% c(2017, 2024)), size = 2.2) +
+    geom_text_repel(data = filter(d, anio == 2024), aes(label = Pais),
+                    direction = "y", hjust = 0, nudge_x = 0.25, size = 3.2,
+                    segment.colour = "grey75", seed = 1) +
+    scale_linewidth_manual(values = c("TRUE" = 0.9, "FALSE" = 0.8),
+                           guide = "none") +
+    scale_colour_manual(values = paleta_pais, guide = "none") +
+    scale_x_continuous(breaks = 2017:2024, limits = c(2017, 2025.1)) +
+    scale_y_continuous(breaks = seq(0, 1, paso), limits = c(0, NA),
+                       labels = label_percent(accuracy = 1),
+                       expand = expansion(mult = c(0.02, 0.06))) +
+    labs(title = titulo, x = NULL, y = NULL) +
+    theme_bw() +
+    theme(panel.grid.minor = element_blank(), panel.border = element_blank(),
+          axis.ticks = element_blank(),
+          plot.title = element_text(face = "bold", size = 11))
+}
+
+# Brecha frente a México: círculo hueco = 2017, lleno = 2024
+panel_brecha <- function(d, titulo) {
+  g <- d |>
+    filter(anio %in% c(2017, 2024)) |>
+    select(Pais, anio, valor) |>
+    pivot_wider(names_from = Pais, values_from = valor) |>
+    pivot_longer(all_of(competidores), names_to = "Pais", values_to = "otro") |>
+    mutate(brecha = 100 * (otro - `México`),
+           Pais = factor(Pais, levels = rev(competidores))) |>
+    select(Pais, anio, brecha)
+  ancho <- g |>
+    pivot_wider(names_from = anio, values_from = brecha, names_prefix = "a")
+
+  ggplot(g, aes(brecha, Pais, colour = Pais)) +
+    geom_vline(xintercept = 0, colour = paleta_pais[["México"]],
+               linewidth = 1.2) +
+    geom_segment(data = ancho, aes(x = a2017, xend = a2024, yend = Pais),
+                 linewidth = 1.4,
+                 arrow = arrow(length = unit(0.22, "cm"), type = "closed")) +
+    geom_point(aes(shape = factor(anio)), size = 3, fill = "white",
+               stroke = 1.1) +
+    # 2017 rotulado debajo del punto y 2024 encima
+    geom_text(aes(label = sprintf("%+.1f", brecha),
+                  vjust = if_else(anio == 2017, 2.1, -1.1),
+                  fontface = if_else(anio == 2024, "bold", "plain")),
+              size = 3.1, show.legend = FALSE) +
+    scale_shape_manual(values = c("2017" = 21, "2024" = 16), guide = "none") +
+    scale_colour_manual(values = paleta_pais, guide = "none") +
+    scale_x_continuous(expand = expansion(mult = c(0.08, 0.12))) +
+    scale_y_discrete(expand = expansion(add = 0.7)) +
+    labs(title = titulo, x = NULL, y = NULL) +
+    theme_minimal() +
+    theme(panel.grid = element_blank(), axis.text.x = element_blank(),
+          plot.title = element_text(size = 9, colour = "grey30"))
+}
+
+fila <- function(medida, titulo, paso, titulo_brecha = NULL) {
+  d <- tasas_paises |> select(Pais, anio, valor = all_of(medida))
+  list(panel_niveles(d, titulo, paso), panel_brecha(d, titulo_brecha))
+}
+
+encabezado <- "Brecha frente a México (pp)\n○ 2017  → ● 2024"
+paneles <- c(
+  fila("efectiva",  "Tasa efectiva",  0.02, encabezado),
+  fila("implicita", "Tasa implícita", 0.02),
+  fila("base",      "Base gravable",  0.10)
+)
+
+wrap_plots(paneles, ncol = 2, widths = c(2.4, 1)) +
+  plot_annotation(
+    title    = "Trump 1: la ventaja de México creció únicamente frente a China",
+    subtitle = "Aranceles pagados en EUA según origen, 2017-2024",
+    caption  = paste(
+      "Tasa efectiva: derechos arancelarios / valor gravable.",
+      "Tasa implícita: derechos arancelarios / valor total importado.",
+      "Base gravable: valor gravable / valor total importado.",
+      "Brecha: competidor menos México; incluye diferencias en la canasta exportada.",
+      "Elaboración propia con base en US Census Bureau. Imports for consumption, enero-octubre.",
+      sep = "\n"),
+    theme = theme(plot.title = element_text(face = "bold", size = 15),
+                  plot.caption = element_text(hjust = 0, colour = "grey35"))
+  )

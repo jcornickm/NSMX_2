@@ -281,7 +281,7 @@ Las figuras de C2 las genera cada chunk `save-*` (marcado `eval: false`, se corr
 |:-----------------------------|:----------------------------|:-----------------------|:----------|
 | `fig-ImpEUA-CHN-MEX_2024`, `fig-imp-cambio-pais_2024`, `imp_pais_perc_2024`, `dist_imp_pais` (sin sufijo; ningún chunk actual la genera) | `imp_por_pais`, `impPais_Perc` | chunks de C2 | C2 (las tres primeras) |
 | `impMex_sec_perc_2024`, `fig-imp-cambio-sec-mex_2024`, `fig-treemap-caps-seccion_2024` | `impMex_sec_pct`, `imp_mex_sec_cap` | chunks de C2 | C2 |
-| `fig-imp-cambio-sec-mex`, `impMex_sec_perc_periodos` | `impMex_sec_pct_acum` | chunks `save-fig-imp-cambio-sec-mex`, `save-tree-sec-periodos` | C2_C3 |
+| `fig-imp-cambio-sec-mex`, `treemaps_exMex_sec_2017-2024` | `impMex_sec_pct_acum` | chunks `save-fig-imp-cambio-sec-mex`, `save-tree-sec-periodos` | C2_C3 |
 | `panel_partidas_cap84_2024`, `…85_2024`, `…87_2024`, `…90_2024` | `partidas_tendencia`, `quiebres_partida` | chunk `save-top-partidas-paneles` de C2 | C2 (anexo) |
 | `mapa_xmex_2periodos_tcac_2024` (antes `mapa_xmex_3periodos_tcac`; solo dibuja 2010-2017 y 2018-2024, este último medido desde 2017) | `tcac_estados`, `estados_lookup`, `geodata/` | chunk `save-fig-tcac-estados` de C2 | C2 |
 | `fig-etef-sector-333_2024`, `…334_2024`, `…335_2024`, `…336_2024` (una figura por sector SCIAN; antes un solo arreglo `fig-etef-sectores-sa`) | `etef_tidy` | chunk `save-fig-scian-frontera` de C2 | C2 (`fig-scian-333` a `fig-scian-336`) |
